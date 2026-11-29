@@ -1,0 +1,71 @@
+import type { GlobalConfig } from 'payload'
+
+import { revalidateGlobal } from '@/hooks/revalidate'
+
+export const Footer: GlobalConfig = {
+  slug: 'footer',
+  admin: { group: 'Site' },
+  access: { read: () => true },
+  hooks: { afterChange: [revalidateGlobal] },
+  fields: [
+    {
+      type: 'row',
+      fields: [
+        { name: 'tagline', type: 'text', defaultValue: 'BRING COMFORT HOME' },
+        { name: 'subTagline', type: 'text', defaultValue: 'Where Quality Meets Style' },
+      ],
+    },
+    {
+      name: 'menus',
+      type: 'array',
+      maxRows: 2,
+      fields: [
+        { name: 'title', type: 'text', required: true },
+        {
+          name: 'links',
+          type: 'array',
+          dbName: 'footer_menu_links',
+          fields: [
+            {
+              type: 'row',
+              fields: [
+                { name: 'label', type: 'text', required: true },
+                { name: 'url', type: 'text', required: true },
+              ],
+            },
+          ],
+        },
+      ],
+    },
+    {
+      type: 'collapsible',
+      label: 'Contact column',
+      fields: [
+        { name: 'contactHeading', type: 'text', defaultValue: 'Contact' },
+        {
+          type: 'row',
+          fields: [
+            { name: 'phone', type: 'text', admin: { description: 'Defaults to the Site settings phone.' } },
+            { name: 'email', type: 'text', admin: { description: 'Defaults to the Site settings email.' } },
+          ],
+        },
+        { name: 'address', type: 'textarea' },
+        { name: 'followHeading', type: 'text', defaultValue: 'Follow us' },
+      ],
+    },
+    { name: 'copyright', type: 'text', defaultValue: 'Copyright ©Burning Desires. All Rights Reserved' },
+    {
+      name: 'legalLinks',
+      type: 'array',
+      fields: [
+        {
+          type: 'row',
+          fields: [
+            { name: 'label', type: 'text', required: true },
+            { name: 'url', type: 'text', required: true },
+          ],
+        },
+      ],
+    },
+  ],
+}
