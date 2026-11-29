@@ -159,7 +159,7 @@ export function PageHeader({ block, crumbs }: { block: PageHeaderBlock; crumbs: 
               </div>
             ) : null}
           </section>
-          {cards.length ? <div className="h-24 bg-white" /> : <div className="h-8 md:h-12" />}
+          {cards.length ? <div className="h-24 bg-white" /> : null}
         </>
       ) : null}
     </>

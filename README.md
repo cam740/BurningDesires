@@ -1,0 +1,129 @@
+# Burning Desires — Next.js + Payload CMS
+
+A rebuild of [burningdesires.co.uk](https://burningdesires.co.uk) on **Next.js 16** with **Payload CMS 3** as the CMS. The old site was a Next.js front end over a private headless WordPress, so nothing on it could be edited without a developer. Payload now runs inside the same Next.js app: the admin is at `/admin`, the REST API at `/api` and GraphQL at `/api/graphql`.
+
+## Stack
+
+| | |
+|---|---|
+| Framework | Next.js 16 (App Router, React 19) |
+| CMS | Payload 3 (admin, REST and GraphQL, Lexical rich text, drafts, live preview) |
+| Database | Postgres (`@payloadcms/db-postgres`) |
+| Media | Local disk in dev; Vercel Blob when `BLOB_READ_WRITE_TOKEN` is set |
+| Styling | Tailwind CSS v4 with the original site's colours (gold `#C79760`, sage, taupe), fonts (Cormorant Garamond, Plus Jakarta Sans, Josefin Sans, Cormorant Infant via `@fontsource`) and components |
+| Plugins | nested-docs (page hierarchy and URLs), SEO, form builder, redirects |
+
+## Getting started
+
+```bash
+cp .env.example .env          # set DATABASE_URI and PAYLOAD_SECRET
+npm install
+npm run dev                   # http://localhost:3104 — admin at /admin
+```
+
+The first visit to `/admin` asks you to create an admin user.
+
+### Importing the content from the live site
+
+The scraped content is committed to `scripts/import/data/content.json`. To load it into an empty database:
+
+```bash
+npm run import:seed
+```
+
+The seed downloads every image into the Media collection, converts the HTML to Lexical rich text and creates the pages, projects, area pages, products, posts, reviews, forms, header, footer, settings and redirects. You can safely run it again: existing documents are updated, not duplicated. `SEED_ONLY=pages,globals npm run import:seed` re-runs selected steps.
+
+To re-scrape the live site first (needs Python 3 with `beautifulsoup4` and `lxml`):
+
+```bash
+npm run import:scrape         # add -- --refresh to ignore the .scrape-cache download cache
+```
+
+How the scraper works: the live site has no public CMS API, so `scripts/import/scrape.py` reads the rendered pages from the sitemap (plus pages only linked from the menus). Most sections are client components whose props are embedded in the page's React Server Components payload, which gives the original structured section data (headings, columns, slides, FAQs, menus, posts, products). Server-rendered parts (category page headers, contact page, footer, reviews, forms) are parsed from the HTML. Images are downloaded through the live site's `/_next/image` endpoint because the WordPress media host is private.
+
+## Content model
+
+**Collections**
+
+- **Pages**: nested via `parent`, so URLs match the old site (for example `/gas-fires/inset-gas-fires`, `/brands/kalfire`). Each page is built from layout blocks. A *breadcrumb parent* puts "Products" in the breadcrumbs of `/gas-fires` without changing its URL.
+- **Projects** (`/projects/[slug]`): case studies built from the same layout blocks.
+- **Area pages** (`/locations/[slug]`): local landing pages built from the same layout blocks.
+- **Products** (`/product/[slug]`): outdoor stoves with price, gallery, description and warranty list.
+- **Posts** (`/blog/[slug]`), **Categories**
+- **Reviews**: customer reviews shown by every Reviews block (or pick specific ones per block).
+- **Media**, **Users**, **Forms** and **Form submissions** (form builder), **Redirects**
+
+**Globals**
+
+- **Header**: top bar links, main menu (dropdown lists or full-width image cards, as on "Products"), "Visit the showroom" button, mobile menu button
+- **Footer**: tagline, menus, contact column, copyright, legal links
+- **Site settings**, in tabs: company details, logos and socials; trust bar (Google rating and trust points); default SEO; blog headings and the Instagram strip; product page labels and the "Why our fireplaces…" strip; 404 page
+
+**Layout blocks.** Each one matches a section type of the old site:
+
+| Block | Used for |
+|---|---|
+| Hero | Static title with breadcrumbs and italic intro, or the full-screen home slider with the trust bar |
+| Page header | The category page header: breadcrumbs, title, buttons, wide banner and overlapping sub-category cards |
+| Text | Heading + copy, or the split layout (big intro, two columns, optional huge outline word) |
+| Columns | Image cards (with hover button), text-only cards, icon grids; optional carousel |
+| Display image, Call to action | Full-width image with big text; black panel + image |
+| Carousel | Two-per-view cards that reveal text on hover, or one large image per slide |
+| Two columns | Green/brown panel overlapping an image (boxed or full width) |
+| Image tiles | Two-per-row project tiles |
+| Gallery | Grid of three or large slider, with text and button |
+| Info panel | "Bespoke designs" tile beside text |
+| Reviews, FAQs | |
+| Form, Contact intro + form, Contact details strip, Appointment request | Forms (built in **Forms**) and the contact/visit pages |
+| Showroom, Map, Video + text, Link list | Area page showroom panel, map embeds, the Chester display video, the `/locations` list |
+
+Each page, project and area page also has sidebar switches for the "Latest from the Blog" and Instagram strips, and pages can be marked as landing pages (no header or footer, as on `/book-a-visit`).
+
+## Routes
+
+- `/` and `/[...slug]`: pages by full path. These also serve `/projects/[slug]` and `/locations/[slug]` and fall back to the Redirects collection.
+- `/product/[slug]`, `/blog`, `/blog/[slug]`
+- `/sitemap.xml`, `/robots.txt`
+- `/next/preview?path=…`: draft preview for logged-in editors. The "Preview" button in the admin uses it.
+
+Pages are statically generated and revalidated hourly. Saving in the CMS revalidates the affected paths straight away. Old URLs with a trailing slash redirect to the same path without it.
+
+## Editing content
+
+All visible text, images, links and forms are editable in `/admin`. There are no hardcoded copy strings in the components.
+
+| To change… | Go to |
+|---|---|
+| A page's sections (add, remove or reorder blocks) | **Pages** → page → *Layout* |
+| A case study / an area page | **Projects** / **Area pages** |
+| Product prices, images, warranty text | **Products** |
+| Menus, top bar, header buttons | **Header** |
+| Footer tagline, menus, contact details | **Footer** |
+| Phone, email, address, opening hours, socials, Google rating, Instagram images | **Site settings** |
+| Customer reviews | **Reviews** |
+| Form fields and confirmation messages | **Forms**. Submissions are in **Form submissions**. |
+| Old URLs to redirect | **Redirects** |
+
+- **Live preview:** pages, projects, area pages, products and posts autosave drafts while you type. The live preview pane updates on each save, and *Publish changes* makes the edits live.
+- **Readable names in the admin:** layout blocks are named after their heading, and list rows (menu items, columns, FAQs…) show their title. Editors can rename blocks.
+
+## Deploying (Vercel)
+
+The repo includes `vercel.json`, which builds with `scripts/vercel-build.sh` in the London region (`lhr1`). That script runs migrations, imports content when `SEED_ON_BUILD=1`, then runs `next build`.
+
+1. Connect a **Neon Postgres** database to the project: Vercel → *Storage* → *Create Database* → Neon, in the London region. The app reads `POSTGRES_URL` / `DATABASE_URL` automatically.
+2. Connect a **Vercel Blob** store. Media uploads go there via `BLOB_READ_WRITE_TOKEN`.
+3. Set `PAYLOAD_SECRET`. `NEXT_PUBLIC_SERVER_URL` is optional: it defaults to the Vercel production or branch URL, so set it when you add the custom domain.
+4. For the first deploy only, set `SEED_ON_BUILD=1`, plus `SEED_ADMIN_EMAIL` / `SEED_ADMIN_PASSWORD` to create the first admin. The build then imports all content and media (a few minutes). Remove `SEED_ON_BUILD` afterwards.
+
+Schema changes: edit the config locally (dev pushes the schema automatically), then run `npx payload migrate:create <name>` and commit the migration in `src/migrations`.
+
+## Not carried over
+
+- **Shop checkout.** The live product pages had an "Add to cart" button. The rebuild has no cart or payments; each product has an "Enquire now" button that links to the contact page (set in Site settings → Product pages).
+- **Form notification emails.** Submissions are stored in Payload. Add an email adapter (for example `@payloadcms/email-nodemailer` or Resend) in `payload.config.ts`, then set up emails on each form in the admin.
+- **Cookie consent banner, Google Tag Manager and the Meta pixel.** Add your consent tool and tracking IDs before going live.
+- **The newsletter "Subscribe" box** on the old placeholder blog posts (it had no working back end).
+- **Images that were already missing on the live site** (several carousel slides and the icons in "Why choose…" grids had no image in the old CMS). They show the same grey placeholder / default icon as before; upload images in the admin to fill them.
+- **Instagram feed.** The strip uses the seven static images the old site shipped (linking to placeholder posts). Replace them in Site settings, or add a live feed integration.
+- The ten older blog posts that only had a title and a one-line excerpt are imported as they were (they are hidden from the blog listing because they have no image, as on the live site).

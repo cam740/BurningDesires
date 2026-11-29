@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 
 import { buttonClass, SmartLink } from '@/components/CMSLink'
-import { Heart } from '@/components/Icons'
+import { Heart, TagIcon } from '@/components/Icons'
 import { Media } from '@/components/Media'
 import { RichText } from '@/components/RichText'
 import { SiteShell } from '@/components/SiteShell'
@@ -142,7 +142,7 @@ export default async function ProductPage({ params }: Args) {
                 {s.benefits.map((b) => (
                   <div key={b.id || b.title} className="w-1/2 md:w-1/3 lg:w-1/5 px-3 md:px-4 mb-6 md:mb-8 text-center">
                     <div className="w-16 h-16 mx-auto mb-1 lg:mb-4 flex items-center justify-center">
-                      <Media resource={b.icon} className="w-[30px] h-[30px] object-contain" />
+                      {media(b.icon) ? <Media resource={b.icon} className="w-[30px] h-[30px] object-contain" /> : <TagIcon />}
                     </div>
                     <h3 className="text-[16px] md:text-[20px] font-medium font-serif mb-2 uppercase text-black">{b.title}</h3>
                     {b.text ? <p className="text-[13px] font-sans">{b.text}</p> : null}

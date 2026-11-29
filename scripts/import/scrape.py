@@ -218,6 +218,8 @@ def clean_html(h):
     body = soup.body or soup
     for a in body.find_all('a', href=True):
         a['href'] = local_url(a['href'])
+        if a['href'].startswith('tel:'):
+            a['href'] = re.sub(r'\s+', '', a['href'])
     for im in body.find_all('img'):
         for attr in ('srcset', 'sizes', 'loading', 'decoding', 'class', 'width', 'height'):
             im.attrs.pop(attr, None)
@@ -415,7 +417,8 @@ def convert_block(b, el, page_path):
                         'content_html': clean_html(s.get('content')), 'link': link(s.get('link'))} for s in b.get('carousel') or []],
         }
     if t == 'reviews':
-        return {'blockType': 'reviews', 'heading': text_lines(b.get('heading')), 'content_html': clean_html(b.get('content')), 'link': link(b.get('button'))}
+        h2 = el.find('h2')  # the old theme falls back to a default heading when none is set
+        return {'blockType': 'reviews', 'heading': text_lines(b.get('heading')) or (h2.get_text(' ', strip=True) if h2 else ''), 'content_html': clean_html(b.get('content')), 'link': link(b.get('button'))}
     if t == 'frequently-asked-questions':
         return {
             'blockType': 'faqs',

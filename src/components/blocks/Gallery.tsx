@@ -17,13 +17,13 @@ export function Gallery({ block }: { block: GalleryBlock }) {
             {images.map((img, i) => {
               const next = images[(i + 1) % images.length]
               return (
-                <div key={img.id || i} className="relative h-full w-full p-6 md:p-12">
-                  <div className="absolute top-0 right-0 w-[calc(100%-2rem)] md:w-[85%] h-[410px] md:h-[480px] lg:h-[546px]">
-                    <Media resource={img.image} fill sizes="(min-width: 768px) 85vw, 100vw" className="object-cover" />
+                <div key={img.id || i} className="relative h-full w-full">
+                  <div className="absolute top-0 right-0 w-[calc(100%-2rem)] md:w-[90%] h-full">
+                    <Media resource={img.image} fill sizes="(min-width: 768px) 90vw, 100vw" className="object-cover" />
                   </div>
                   {images.length > 1 ? (
-                    <div className="relative hidden md:block w-[55%] h-[450px] lg:h-[407px] top-1/2 -translate-y-1/2 -ml-10 mt-[70px]">
-                      <Media resource={next.image} fill sizes="55vw" className="object-cover" />
+                    <div className="absolute left-0 top-1/2 -translate-y-1/2 hidden md:block w-[58%] h-[450px] lg:h-[407px] shadow-xl">
+                      <Media resource={next.image} fill sizes="58vw" className="object-cover" />
                     </div>
                   ) : null}
                 </div>

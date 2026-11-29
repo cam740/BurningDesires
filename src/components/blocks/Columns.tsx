@@ -161,7 +161,7 @@ export function Columns({ block }: { block: ColumnsBlock }) {
             <div className={cn('hidden md:grid md:grid-cols-2 gap-4 md:gap-6', lgCols[cols])}>{cards}</div>
           </>
         )}
-        <div className="mb-0 mt-12 h-px" />
+        <div className="mb-0 mt-12 h-px bg-[#E6E6E6]" />
       </div>
     </section>
   )

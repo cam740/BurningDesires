@@ -2,12 +2,12 @@ import path from 'path'
 import { fileURLToPath } from 'url'
 
 import { postgresAdapter } from '@payloadcms/db-postgres'
-import { formBuilderPlugin } from '@payloadcms/plugin-form-builder'
+import { fields as formFields, formBuilderPlugin } from '@payloadcms/plugin-form-builder'
 import { nestedDocsPlugin } from '@payloadcms/plugin-nested-docs'
 import { redirectsPlugin } from '@payloadcms/plugin-redirects'
 import { seoPlugin } from '@payloadcms/plugin-seo'
 import { vercelBlobStorage } from '@payloadcms/storage-vercel-blob'
-import { buildConfig } from 'payload'
+import { type Block, buildConfig } from 'payload'
 import sharp from 'sharp'
 
 import { authenticated } from './access'
@@ -31,6 +31,12 @@ const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
 
 const serverURL = getServerURL()
+
+/** Form builder inputs get an optional placeholder, as on the original forms. */
+const withPlaceholder = (block: Block): Block => ({
+  ...block,
+  fields: [...block.fields, { name: 'placeholder', type: 'text', admin: { description: 'Hint text shown inside the empty input.' } }],
+})
 
 export default buildConfig({
   serverURL,
@@ -93,7 +99,14 @@ export default buildConfig({
       overrides: { admin: { group: 'Site' } },
     }),
     formBuilderPlugin({
-      fields: { payment: false, state: false, country: false },
+      fields: {
+        payment: false,
+        state: false,
+        country: false,
+        text: withPlaceholder(formFields.text as Block),
+        email: withPlaceholder(formFields.email as Block),
+        textarea: withPlaceholder(formFields.textarea as Block),
+      },
       formOverrides: {
         admin: { group: 'Forms' },
         access: { read: () => true },

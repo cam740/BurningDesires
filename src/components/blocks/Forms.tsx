@@ -2,7 +2,7 @@ import Image from 'next/image'
 
 import { SmartLink } from '@/components/CMSLink'
 import { FormRenderer } from '@/components/Form/FormRenderer'
-import { ArrowLeft, SocialIcon } from '@/components/Icons'
+import { ArrowLeft, Mail, Phone, SocialIcon } from '@/components/Icons'
 import { RichText } from '@/components/RichText'
 import type { AppointmentBlock, ContactDetailsBlock, ContactFormBlock, Form, FormBlockType, Media, Setting } from '@/payload-types'
 import { mediaUrl, telHref } from '@/lib/utils'
@@ -76,12 +76,14 @@ export function ContactDetails({ block, settings }: { block: ContactDetailsBlock
             <div className="text-center md:text-left py-8 md:py-12 md:border-r border-[#808080] px-4 md:px-8">
               <h3 className="text-[14px] md:text-[16px] font-sans font-normal text-[#808080] uppercase mb-3">{block.contactLabel}</h3>
               {settings.phone ? (
-                <a href={telHref(settings.phone)} className="block text-[20px] md:text-[24px] font-cormorant-infant font-semibold text-black hover:text-beige">
+                <a href={telHref(settings.phone)} className="flex items-center justify-center md:justify-start gap-3 text-[20px] md:text-[24px] font-cormorant-infant font-semibold text-black hover:text-beige">
+                  <Phone className="w-5 h-5" />
                   {settings.phone}
                 </a>
               ) : null}
               {settings.email ? (
-                <a href={`mailto:${settings.email}`} className="block text-[16px] md:text-[18px] font-serif font-medium text-black hover:text-beige mt-2">
+                <a href={`mailto:${settings.email}`} className="flex items-center justify-center md:justify-start gap-3 text-[16px] md:text-[18px] font-serif font-medium text-black hover:text-beige mt-2">
+                  <Mail className="w-5 h-5" />
                   {settings.email}
                 </a>
               ) : null}

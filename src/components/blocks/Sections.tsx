@@ -241,7 +241,7 @@ export function Video({ block }: { block: VideoBlock }) {
           <div className="text-left bg-[#111111] text-white p-7 md:p-10 lg:p-12 border-l-4 border-beige" data-surface="dark">
             <RichText
               data={block.content}
-              className="rt !text-white/80 text-[14px] md:text-[16px] leading-[22px] md:leading-[27px] [&_h2]:!text-white [&_h3]:!text-white [&_strong]:text-white [&_b]:text-white"
+              className="rt !text-white/80 text-[14px] md:text-[16px] leading-[22px] md:leading-[27px] [&_h2]:!text-white [&_h2]:uppercase [&_h3]:!text-white [&_strong]:text-white [&_b]:text-white"
             />
             {block.link ? (
               <div className="mt-6">
@@ -273,12 +273,20 @@ export function TwoColumn({ block }: { block: TwoColumnBlock }) {
             data-surface="dark"
           >
             <div className="container-custom text-center w-full max-w-full">
-              {block.eyebrow ? (
-                <h2 className="text-[26px] md:text-[56px] leading-[31px] md:leading-[56px] font-serif font-medium mb-4 md:mb-6 uppercase whitespace-pre-line">{block.eyebrow}</h2>
+              {block.heading ? (
+                <h2 className="text-[26px] md:text-[56px] leading-[31px] md:leading-[56px] font-serif font-medium mb-4 md:mb-6 uppercase">
+                  {block.heading.split(/\s+/).map((w, i) => (
+                    <span key={i} className="block">
+                      {w}
+                    </span>
+                  ))}
+                </h2>
               ) : null}
-              <div className="w-full md:max-w-[66%] md:mx-auto mb-6 md:mb-8">
-                <Lines as="h3" text={block.heading} className="block text-[36px] md:text-[66px] leading-[36px] md:leading-[66px] font-serif font-light italic" />
-              </div>
+              {block.eyebrow ? (
+                <div className="w-full md:max-w-[66%] md:mx-auto mb-6 md:mb-8">
+                  <Lines as="h3" text={block.eyebrow} className="block text-[36px] md:text-[66px] leading-[36px] md:leading-[66px] font-serif font-light italic" />
+                </div>
+              ) : null}
               {block.link ? (
                 <CMSLink link={block.link} variant="none" className="inline-block px-8 py-3 border-2 border-white text-white hover:bg-white hover:text-beige font-serif font-bold uppercase text-[15px] leading-[20px] transition-all mb-8 md:mb-12" />
               ) : null}

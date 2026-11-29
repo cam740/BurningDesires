@@ -24,7 +24,7 @@ export function Breadcrumbs({ crumbs, className }: { crumbs: Crumb[]; className?
             <li key={c.url + i} className="flex items-center gap-2 whitespace-nowrap">
               {i > 0 ? <span className="text-gray-400"> &gt; </span> : null}
               {i < all.length - 1 ? (
-                <Link href={c.url} className="text-black hover:text-beige transition-colors font-serif text-[14px] leading-[20px] uppercase">
+                <Link href={c.url} className="inline-block text-black hover:text-beige transition-colors font-serif text-[14px] leading-[20px] uppercase">
                   {c.label}
                 </Link>
               ) : (
