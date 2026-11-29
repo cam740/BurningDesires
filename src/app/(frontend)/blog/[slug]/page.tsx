@@ -7,6 +7,7 @@ import { SiteShell } from '@/components/SiteShell'
 import { PostCard } from '@/components/blocks/Strips'
 import { Breadcrumbs } from '@/components/blocks/shared'
 import { buildMetadata } from '@/lib/metadata'
+import { redirectIfListed } from '@/lib/redirects'
 import { getGlobals, getLatestPosts, getPayloadClient, getPostBySlug } from '@/lib/payload'
 
 export const revalidate = 3600
@@ -33,7 +34,10 @@ export async function generateMetadata({ params }: Args): Promise<Metadata> {
 export default async function PostPage({ params }: Args) {
   const { slug } = await params
   const post = await getPostBySlug(slug)
-  if (!post) notFound()
+  if (!post) {
+    await redirectIfListed(`/blog/${slug}`)
+    notFound()
+  }
   const { settings } = await getGlobals()
   const related = await getLatestPosts(3, post.id)
   const date = post.publishedAt ? new Date(post.publishedAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) : null

@@ -1,11 +1,11 @@
 import type { Metadata } from 'next'
-import { notFound, permanentRedirect } from 'next/navigation'
+import { notFound } from 'next/navigation'
 
 import { LayoutDoc } from '@/components/LayoutDoc'
 import type { Crumb } from '@/components/blocks/shared'
 import { buildMetadata } from '@/lib/metadata'
 import { getBySlug, getPageByPath, getPayloadClient } from '@/lib/payload'
-import { localiseUrl, resolveHref } from '@/lib/utils'
+import { redirectIfListed } from '@/lib/redirects'
 import type { Location, Page, Project } from '@/payload-types'
 
 export const revalidate = 3600
@@ -75,24 +75,10 @@ export async function generateMetadata({ params }: Args): Promise<Metadata> {
   return { title: 'Page not found | Burning Desires' }
 }
 
-async function findRedirect(path: string) {
-  const payload = await getPayloadClient()
-  const { docs } = await payload.find({
-    collection: 'redirects',
-    where: { or: [{ from: { equals: path } }, { from: { equals: `${path}/` } }] },
-    limit: 1,
-    depth: 1,
-  })
-  const r = docs[0]
-  if (!r) return null
-  return resolveHref(r.to as Parameters<typeof resolveHref>[0])
-}
-
 export default async function CatchAll({ params }: Args) {
   const { slug } = await params
   const found = await resolveDoc(slug)
   if (found) return <LayoutDoc doc={found.doc} crumbs={found.crumbs} />
-  const to = await findRedirect(toPath(slug))
-  if (to) permanentRedirect(localiseUrl(to))
+  await redirectIfListed(toPath(slug))
   notFound()
 }

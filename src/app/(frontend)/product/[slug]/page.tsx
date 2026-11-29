@@ -9,6 +9,7 @@ import { SiteShell } from '@/components/SiteShell'
 import { ProductGallery } from '@/components/ProductGallery'
 import { Breadcrumbs } from '@/components/blocks/shared'
 import { buildMetadata } from '@/lib/metadata'
+import { redirectIfListed } from '@/lib/redirects'
 import { getBySlug, getGlobals, getPayloadClient } from '@/lib/payload'
 import { formatPrice, media } from '@/lib/utils'
 import type { Product } from '@/payload-types'
@@ -37,7 +38,10 @@ export async function generateMetadata({ params }: Args): Promise<Metadata> {
 export default async function ProductPage({ params }: Args) {
   const { slug } = await params
   const product = (await getBySlug('products', slug)) as Product | null
-  if (!product) notFound()
+  if (!product) {
+    await redirectIfListed(`/product/${slug}`)
+    notFound()
+  }
   const { settings } = await getGlobals()
   const s = settings.product
   const payload = await getPayloadClient()
