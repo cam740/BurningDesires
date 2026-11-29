@@ -507,6 +507,10 @@ async function main() {
   const pages = [...(data.pages as LayoutDocData[])].sort((a, b) => a.path.split('/').length - b.path.split('/').length)
   const pageIds: Record<string, number> = {}
   for (const pg of want('pages') ? pages : []) {
+    if (pg.parentPath && !pageIds[pg.parentPath]) {
+      log('  ! page skipped (parent missing)', pg.path)
+      continue
+    }
     try {
       const layout = cleanLayout((await resolve(pg.layout)) as Record<string, unknown>[])
       const doc = await upsert(
