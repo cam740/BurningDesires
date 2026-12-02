@@ -9,19 +9,16 @@ export type LinkData = Parameters<typeof resolveHref>[0] & {
   appearance?: string | null
 }
 
-/** Button styles used by the original site. */
+/** Button styles from the redesign (see globals.css). Keys match the link "appearance" options. */
 export const buttonClass = {
-  /** Thin black outline, used under most text sections */
-  outline:
-    'inline-block px-8 py-1.5 border-2 border-black text-black text-center font-serif font-bold text-[14px] md:text-[15px] uppercase tracking-wider hover:bg-black hover:text-white transition-colors',
-  /** Solid black */
-  dark: 'inline-block px-8 py-1.5 bg-black text-white text-center font-serif font-bold text-[14px] md:text-[15px] uppercase tracking-wider hover:bg-gray-800 transition-colors',
-  /** Gold */
-  primary:
-    'inline-block px-6 py-2 bg-beige text-white font-serif font-bold text-[15px] leading-[20px] uppercase transition-colors hover:bg-beige-300',
-  /** White outline on dark/image backgrounds */
-  light:
-    'inline-block px-8 py-2 border-2 border-white text-white hover:bg-white hover:text-black font-serif font-bold uppercase text-[15px] leading-[20px] transition-all',
+  /** Outline (bronze border on white) */
+  outline: 'btn-out',
+  /** Solid ink */
+  dark: 'btn-ink',
+  /** Gold, the main call to action */
+  primary: 'btn',
+  /** Sand outline on dark panels and images */
+  light: 'btn-out-dark',
 }
 
 export const hrefOf = (link?: LinkData | null) => {
