@@ -11,7 +11,7 @@ import { A, Br, starText, telOf } from './ui'
 export type Template = 'main' | 'services' | 'location' | 'about' | 'contact' | 'bloghub' | 'blogpost'
 
 /** Bump when public/design/css changes so browsers fetch the new file. */
-const CSS_VERSION = '5'
+const CSS_VERSION = '6'
 
 /** The design's stylesheet for one template (scoped to .tpl-<name>); React hoists it into <head>. */
 export function TemplateCss({ template }: { template: Template }) {
