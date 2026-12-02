@@ -175,6 +175,7 @@ export interface Page {
         | ContactFormBlock
         | ContactDetailsBlock
         | AppointmentBlock
+        | LogoStripBlock
       )[]
     | null;
   /**
@@ -288,6 +289,10 @@ export interface HeroBlock {
         id?: string | null;
       }[]
     | null;
+  /**
+   * Animated fire replaces the slide image with the looping fire scene from the redesign.
+   */
+  background?: ('image' | 'fire') | null;
   /**
    * Show the Google rating and trust points strip (edit them in Site settings).
    */
@@ -444,6 +449,7 @@ export interface Project {
         | ContactFormBlock
         | ContactDetailsBlock
         | AppointmentBlock
+        | LogoStripBlock
       )[]
     | null;
   /**
@@ -597,6 +603,7 @@ export interface Location {
         | ContactFormBlock
         | ContactDetailsBlock
         | AppointmentBlock
+        | LogoStripBlock
       )[]
     | null;
   /**
@@ -1505,6 +1512,10 @@ export interface FaqsBlock {
     url?: string | null;
     label?: string | null;
   };
+  /**
+   * Optional image shown under the heading (desktop).
+   */
+  image?: (number | null) | Media;
   id?: string | null;
   blockName?: string | null;
   blockType: 'faqs';
@@ -1903,6 +1914,59 @@ export interface AppointmentBlock {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "LogoStripBlock".
+ */
+export interface LogoStripBlock {
+  /**
+   * Press Enter for a line break.
+   */
+  heading?: string | null;
+  logos?:
+    | {
+        /**
+         * The logo’s alt text names the brand.
+         */
+        image: number | Media;
+        /**
+         * Optional link, e.g. /brands/kalfire
+         */
+        url?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  link?: {
+    type?: ('reference' | 'custom') | null;
+    newTab?: boolean | null;
+    reference?:
+      | ({
+          relationTo: 'pages';
+          value: number | Page;
+        } | null)
+      | ({
+          relationTo: 'posts';
+          value: number | Post;
+        } | null)
+      | ({
+          relationTo: 'projects';
+          value: number | Project;
+        } | null)
+      | ({
+          relationTo: 'locations';
+          value: number | Location;
+        } | null)
+      | ({
+          relationTo: 'products';
+          value: number | Product;
+        } | null);
+    url?: string | null;
+    label?: string | null;
+  };
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'logoStrip';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "users".
  */
 export interface User {
@@ -2124,6 +2188,7 @@ export interface PagesSelect<T extends boolean = true> {
         contactForm?: T | ContactFormBlockSelect<T>;
         contactDetails?: T | ContactDetailsBlockSelect<T>;
         appointment?: T | AppointmentBlockSelect<T>;
+        logoStrip?: T | LogoStripBlockSelect<T>;
       };
   slug?: T;
   path?: T;
@@ -2185,6 +2250,7 @@ export interface HeroBlockSelect<T extends boolean = true> {
             };
         id?: T;
       };
+  background?: T;
   showTrustBar?: T;
   removeBottomMargin?: T;
   id?: T;
@@ -2516,6 +2582,7 @@ export interface FaqsBlockSelect<T extends boolean = true> {
         url?: T;
         label?: T;
       };
+  image?: T;
   id?: T;
   blockName?: T;
 }
@@ -2640,6 +2707,31 @@ export interface AppointmentBlockSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "LogoStripBlock_select".
+ */
+export interface LogoStripBlockSelect<T extends boolean = true> {
+  heading?: T;
+  logos?:
+    | T
+    | {
+        image?: T;
+        url?: T;
+        id?: T;
+      };
+  link?:
+    | T
+    | {
+        type?: T;
+        newTab?: T;
+        reference?: T;
+        url?: T;
+        label?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "projects_select".
  */
 export interface ProjectsSelect<T extends boolean = true> {
@@ -2668,6 +2760,7 @@ export interface ProjectsSelect<T extends boolean = true> {
         contactForm?: T | ContactFormBlockSelect<T>;
         contactDetails?: T | ContactDetailsBlockSelect<T>;
         appointment?: T | AppointmentBlockSelect<T>;
+        logoStrip?: T | LogoStripBlockSelect<T>;
       };
   slug?: T;
   sortOrder?: T;
@@ -2715,6 +2808,7 @@ export interface LocationsSelect<T extends boolean = true> {
         contactForm?: T | ContactFormBlockSelect<T>;
         contactDetails?: T | ContactDetailsBlockSelect<T>;
         appointment?: T | AppointmentBlockSelect<T>;
+        logoStrip?: T | LogoStripBlockSelect<T>;
       };
   slug?: T;
   sortOrder?: T;
@@ -3168,6 +3262,16 @@ export interface Footer {
   email?: string | null;
   address?: string | null;
   followHeading?: string | null;
+  /**
+   * Logos shown in the footer, e.g. Gas Safe, HETAS, Google reviews.
+   */
+  accreditations?:
+    | {
+        image: number | Media;
+        url?: string | null;
+        id?: string | null;
+      }[]
+    | null;
   copyright?: string | null;
   legalLinks?:
     | {
@@ -3327,6 +3431,13 @@ export interface FooterSelect<T extends boolean = true> {
   email?: T;
   address?: T;
   followHeading?: T;
+  accreditations?:
+    | T
+    | {
+        image?: T;
+        url?: T;
+        id?: T;
+      };
   copyright?: T;
   legalLinks?:
     | T

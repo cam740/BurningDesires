@@ -53,6 +53,21 @@ export const Footer: GlobalConfig = {
         { name: 'followHeading', type: 'text', defaultValue: 'Follow us' },
       ],
     },
+    {
+      name: 'accreditations',
+      type: 'array',
+      labels: { singular: 'Logo', plural: 'Accreditation logos' },
+      admin: { description: 'Logos shown in the footer, e.g. Gas Safe, HETAS, Google reviews.' },
+      fields: [
+        {
+          type: 'row',
+          fields: [
+            { name: 'image', type: 'upload', relationTo: 'media', required: true },
+            { name: 'url', type: 'text' },
+          ],
+        },
+      ],
+    },
     { name: 'copyright', type: 'text', defaultValue: 'Copyright ©Burning Desires. All Rights Reserved' },
     {
       name: 'legalLinks',

@@ -63,6 +63,19 @@ export const Hero: Block = {
       ],
     },
     {
+      name: 'background',
+      type: 'select',
+      defaultValue: 'image',
+      admin: {
+        condition: (_, s) => s?.style === 'slider',
+        description: 'Animated fire replaces the slide image with the looping fire scene from the redesign.',
+      },
+      options: [
+        { label: 'Slide image', value: 'image' },
+        { label: 'Animated fire', value: 'fire' },
+      ],
+    },
+    {
       name: 'showTrustBar',
       type: 'checkbox',
       defaultValue: false,
@@ -261,6 +274,7 @@ export const Faqs: Block = {
       fields: [{ name: 'question', type: 'text', required: true }, content('answer')],
     },
     link({ name: 'link', label: 'Button' }),
+    image('image', 'Optional image shown under the heading (desktop).'),
   ],
 }
 
@@ -456,6 +470,25 @@ export const Appointment: Block = {
   ],
 }
 
+export const LogoStrip: Block = {
+  slug: 'logoStrip',
+  interfaceName: 'LogoStripBlock',
+  labels: { singular: 'Logo strip (brands or accreditations)', plural: 'Logo strips' },
+  fields: [
+    heading,
+    {
+      name: 'logos',
+      type: 'array',
+      admin: { initCollapsed: true },
+      fields: [
+        { name: 'image', type: 'upload', relationTo: 'media', required: true, admin: { description: 'The logo’s alt text names the brand.' } },
+        { name: 'url', type: 'text', admin: { description: 'Optional link, e.g. /brands/kalfire' } },
+      ],
+    },
+    link({ name: 'link', label: 'Button' }),
+  ],
+}
+
 export const layoutBlocks: Block[] = [
   Hero,
   PageHeader,
@@ -478,4 +511,5 @@ export const layoutBlocks: Block[] = [
   ContactForm,
   ContactDetails,
   Appointment,
+  LogoStrip,
 ]

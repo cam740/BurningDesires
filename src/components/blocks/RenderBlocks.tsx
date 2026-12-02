@@ -6,6 +6,7 @@ import { Faqs } from './FaqsSection'
 import { Appointment, ContactDetails, ContactForm, FormBlock } from './Forms'
 import { Gallery } from './Gallery'
 import { Hero, PageHeader } from './Heroes'
+import { LogoStrip } from './LogoStrip'
 import { Reviews } from './Reviews'
 import {
   CallToAction,
@@ -72,6 +73,8 @@ export function RenderBlocks({ blocks, crumbs = [], settings }: { blocks?: Block
             return <ContactDetails key={key} block={block} settings={settings} />
           case 'appointment':
             return <Appointment key={key} block={block} settings={settings} />
+          case 'logoStrip':
+            return <LogoStrip key={key} block={block} />
           default:
             return null
         }
