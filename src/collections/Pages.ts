@@ -39,6 +39,23 @@ const computePath: CollectionBeforeChangeHook = async ({ data, req, originalDoc 
 /** Sidebar switches for the site-wide strips shown under a page's own sections. */
 export const pageStripFields = (defaults: { posts: boolean; instagram: boolean }): Field[] => [
   {
+    name: 'template',
+    type: 'select',
+    defaultValue: 'none',
+    admin: {
+      position: 'sidebar',
+      description: 'Page design from the 2026 redesign. Use with the "(redesign)" layout blocks.',
+    },
+    options: [
+      { label: 'Standard', value: 'none' },
+      { label: 'Home', value: 'main' },
+      { label: 'Service / category', value: 'services' },
+      { label: 'Location', value: 'location' },
+      { label: 'About', value: 'about' },
+      { label: 'Contact', value: 'contact' },
+    ],
+  },
+  {
     name: 'showLatestPosts',
     type: 'checkbox',
     label: 'Show "Latest from the Blog" strip',

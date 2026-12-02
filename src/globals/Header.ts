@@ -62,6 +62,28 @@ export const Header: GlobalConfig = {
       ],
     },
     {
+      name: 'mobileNav',
+      type: 'array',
+      labels: { singular: 'Link', plural: 'Mobile menu' },
+      admin: { description: 'Menu on phones. Leave empty to use the main menu.' },
+      fields: navLink(),
+    },
+    {
+      name: 'mobileBar',
+      type: 'group',
+      label: 'Phone bar (sticky buttons at the bottom on phones)',
+      fields: [
+        {
+          type: 'row',
+          fields: [
+            { name: 'callLabel', type: 'text', defaultValue: 'Call' },
+            { name: 'label', type: 'text', defaultValue: 'Book a consultation' },
+            { name: 'url', type: 'text', defaultValue: '/contact-us' },
+          ],
+        },
+      ],
+    },
+    {
       type: 'row',
       fields: [
         { name: 'mobilePrimaryLabel', type: 'text', defaultValue: 'Request an appointment' },

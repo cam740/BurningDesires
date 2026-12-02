@@ -50,6 +50,12 @@ export const Footer: GlobalConfig = {
           ],
         },
         { name: 'address', type: 'textarea' },
+        {
+          name: 'hours',
+          type: 'array',
+          labels: { singular: 'Row', plural: 'Opening hours' },
+          fields: [{ type: 'row', fields: [{ name: 'label', type: 'text' }, { name: 'value', type: 'text' }] }],
+        },
         { name: 'followHeading', type: 'text', defaultValue: 'Follow us' },
       ],
     },
@@ -64,6 +70,7 @@ export const Footer: GlobalConfig = {
           fields: [
             { name: 'image', type: 'upload', relationTo: 'media', required: true },
             { name: 'url', type: 'text' },
+            { name: 'stars', type: 'checkbox', label: 'Show rating stars under it', defaultValue: false },
           ],
         },
       ],

@@ -176,6 +176,22 @@ export interface Page {
         | ContactDetailsBlock
         | AppointmentBlock
         | LogoStripBlock
+        | DHeroBlock
+        | DReviewsBlock
+        | DTrustBlock
+        | DCardsBlock
+        | DBrandsBlock
+        | DProjectsBlock
+        | DQuoteBlock
+        | DFeatureBlock
+        | DStepsBlock
+        | DTimelineBlock
+        | DStoryBlock
+        | DRangeBlock
+        | DShowroomBlock
+        | DFaqBlock
+        | DBlogBlock
+        | DInstagramBlock
       )[]
     | null;
   /**
@@ -190,6 +206,10 @@ export interface Page {
    * Optional page shown before this one in the breadcrumbs without changing the URL (e.g. Products › Gas fires).
    */
   breadcrumbParent?: (number | null) | Page;
+  /**
+   * Page design from the 2026 redesign. Use with the "(redesign)" layout blocks.
+   */
+  template?: ('none' | 'main' | 'services' | 'location' | 'about' | 'contact') | null;
   showLatestPosts?: boolean | null;
   showInstagram?: boolean | null;
   hideHeaderFooter?: boolean | null;
@@ -382,6 +402,15 @@ export interface Post {
   };
   author?: string | null;
   /**
+   * Optional link card under the "Help me choose" form beside the post.
+   */
+  sidebarCard?: {
+    image?: (number | null) | Media;
+    title?: string | null;
+    url?: string | null;
+    text?: string | null;
+  };
+  /**
    * URL segment. Generated from the title if left empty.
    */
   slug?: string | null;
@@ -450,6 +479,22 @@ export interface Project {
         | ContactDetailsBlock
         | AppointmentBlock
         | LogoStripBlock
+        | DHeroBlock
+        | DReviewsBlock
+        | DTrustBlock
+        | DCardsBlock
+        | DBrandsBlock
+        | DProjectsBlock
+        | DQuoteBlock
+        | DFeatureBlock
+        | DStepsBlock
+        | DTimelineBlock
+        | DStoryBlock
+        | DRangeBlock
+        | DShowroomBlock
+        | DFaqBlock
+        | DBlogBlock
+        | DInstagramBlock
       )[]
     | null;
   /**
@@ -457,6 +502,10 @@ export interface Project {
    */
   slug?: string | null;
   sortOrder?: number | null;
+  /**
+   * Page design from the 2026 redesign. Use with the "(redesign)" layout blocks.
+   */
+  template?: ('none' | 'main' | 'services' | 'location' | 'about' | 'contact') | null;
   showLatestPosts?: boolean | null;
   showInstagram?: boolean | null;
   meta?: {
@@ -604,6 +653,22 @@ export interface Location {
         | ContactDetailsBlock
         | AppointmentBlock
         | LogoStripBlock
+        | DHeroBlock
+        | DReviewsBlock
+        | DTrustBlock
+        | DCardsBlock
+        | DBrandsBlock
+        | DProjectsBlock
+        | DQuoteBlock
+        | DFeatureBlock
+        | DStepsBlock
+        | DTimelineBlock
+        | DStoryBlock
+        | DRangeBlock
+        | DShowroomBlock
+        | DFaqBlock
+        | DBlogBlock
+        | DInstagramBlock
       )[]
     | null;
   /**
@@ -611,6 +676,10 @@ export interface Location {
    */
   slug?: string | null;
   sortOrder?: number | null;
+  /**
+   * Page design from the 2026 redesign. Use with the "(redesign)" layout blocks.
+   */
+  template?: ('none' | 'main' | 'services' | 'location' | 'about' | 'contact') | null;
   showLatestPosts?: boolean | null;
   showInstagram?: boolean | null;
   meta?: {
@@ -1437,6 +1506,7 @@ export interface Review {
   name: string;
   rating?: number | null;
   content: string;
+  date?: string | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -1967,6 +2037,816 @@ export interface LogoStripBlock {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DHeroBlock".
+ */
+export interface DHeroBlock {
+  style?: ('home' | 'page') | null;
+  eyebrow?: string | null;
+  /**
+   * The page H1. Press Enter for a line break.
+   */
+  heading?: string | null;
+  /**
+   * Last breadcrumb label (defaults to the page title).
+   */
+  breadcrumbLabel?: string | null;
+  background?: ('image' | 'fire') | null;
+  /**
+   * Background photo.
+   */
+  image?: (number | null) | Media;
+  /**
+   * CSS background position, e.g. "center" or "70% center".
+   */
+  imagePosition?: string | null;
+  showRating?: boolean | null;
+  showHelpMeChoose?: boolean | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'dHero';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DReviewsBlock".
+ */
+export interface DReviewsBlock {
+  heading?: string | null;
+  /**
+   * Leave empty to show the first three reviews.
+   */
+  reviews?: (number | Review)[] | null;
+  showAllLink?: boolean | null;
+  showTrust?: boolean | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'dReviews';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DTrustBlock".
+ */
+export interface DTrustBlock {
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'dTrust';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DCardsBlock".
+ */
+export interface DCardsBlock {
+  style?: ('homeCats' | 'homeStyles' | 'benefits' | 'range') | null;
+  alt?: boolean | null;
+  heading?: string | null;
+  /**
+   * Optional line under the heading.
+   */
+  intro?: string | null;
+  items?:
+    | {
+        image?: (number | null) | Media;
+        title?: string | null;
+        text?: string | null;
+        /**
+         * e.g. /gas-fires, tel:… or https://…
+         */
+        url?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'dCards';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DBrandsBlock".
+ */
+export interface DBrandsBlock {
+  /**
+   * Press Enter for a line break.
+   */
+  heading?: string | null;
+  logos?:
+    | {
+        image?: (number | null) | Media;
+        /**
+         * e.g. /gas-fires, tel:… or https://…
+         */
+        url?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  link?: {
+    type?: ('reference' | 'custom') | null;
+    newTab?: boolean | null;
+    reference?:
+      | ({
+          relationTo: 'pages';
+          value: number | Page;
+        } | null)
+      | ({
+          relationTo: 'posts';
+          value: number | Post;
+        } | null)
+      | ({
+          relationTo: 'projects';
+          value: number | Project;
+        } | null)
+      | ({
+          relationTo: 'locations';
+          value: number | Location;
+        } | null)
+      | ({
+          relationTo: 'products';
+          value: number | Product;
+        } | null);
+    url?: string | null;
+    label?: string | null;
+  };
+  helpTitle?: string | null;
+  helpText?: string | null;
+  helpLink?: {
+    type?: ('reference' | 'custom') | null;
+    newTab?: boolean | null;
+    reference?:
+      | ({
+          relationTo: 'pages';
+          value: number | Page;
+        } | null)
+      | ({
+          relationTo: 'posts';
+          value: number | Post;
+        } | null)
+      | ({
+          relationTo: 'projects';
+          value: number | Project;
+        } | null)
+      | ({
+          relationTo: 'locations';
+          value: number | Location;
+        } | null)
+      | ({
+          relationTo: 'products';
+          value: number | Product;
+        } | null);
+    url?: string | null;
+    label?: string | null;
+  };
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'dBrands';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DProjectsBlock".
+ */
+export interface DProjectsBlock {
+  style?: ('home' | 'band') | null;
+  heading?: string | null;
+  links?:
+    | {
+        link?: {
+          type?: ('reference' | 'custom') | null;
+          newTab?: boolean | null;
+          reference?:
+            | ({
+                relationTo: 'pages';
+                value: number | Page;
+              } | null)
+            | ({
+                relationTo: 'posts';
+                value: number | Post;
+              } | null)
+            | ({
+                relationTo: 'projects';
+                value: number | Project;
+              } | null)
+            | ({
+                relationTo: 'locations';
+                value: number | Location;
+              } | null)
+            | ({
+                relationTo: 'products';
+                value: number | Product;
+              } | null);
+          url?: string | null;
+          label?: string | null;
+          appearance?: ('primary' | 'outline' | 'dark') | null;
+        };
+        id?: string | null;
+      }[]
+    | null;
+  panelEyebrow?: string | null;
+  panelTitle?: string | null;
+  /**
+   * e.g. /gas-fires, tel:… or https://…
+   */
+  panelUrl?: string | null;
+  panelText?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  panelLink?: {
+    type?: ('reference' | 'custom') | null;
+    newTab?: boolean | null;
+    reference?:
+      | ({
+          relationTo: 'pages';
+          value: number | Page;
+        } | null)
+      | ({
+          relationTo: 'posts';
+          value: number | Post;
+        } | null)
+      | ({
+          relationTo: 'projects';
+          value: number | Project;
+        } | null)
+      | ({
+          relationTo: 'locations';
+          value: number | Location;
+        } | null)
+      | ({
+          relationTo: 'products';
+          value: number | Product;
+        } | null);
+    url?: string | null;
+    label?: string | null;
+  };
+  items?:
+    | {
+        image?: (number | null) | Media;
+        title?: string | null;
+        text?: string | null;
+        /**
+         * e.g. /gas-fires, tel:… or https://…
+         */
+        url?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'dProjects';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DQuoteBlock".
+ */
+export interface DQuoteBlock {
+  /**
+   * Leave empty to use Site settings → Quote form.
+   */
+  heading?: string | null;
+  text?: string | null;
+  form?: (number | null) | Form;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'dQuote';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DFeatureBlock".
+ */
+export interface DFeatureBlock {
+  style?: ('home' | 'card') | null;
+  alt?: boolean | null;
+  image?: (number | null) | Media;
+  /**
+   * Press Enter for a line break.
+   */
+  heading?: string | null;
+  content?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  hoursTitle?: string | null;
+  hours?:
+    | {
+        label?: string | null;
+        value?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  links?:
+    | {
+        link?: {
+          type?: ('reference' | 'custom') | null;
+          newTab?: boolean | null;
+          reference?:
+            | ({
+                relationTo: 'pages';
+                value: number | Page;
+              } | null)
+            | ({
+                relationTo: 'posts';
+                value: number | Post;
+              } | null)
+            | ({
+                relationTo: 'projects';
+                value: number | Project;
+              } | null)
+            | ({
+                relationTo: 'locations';
+                value: number | Location;
+              } | null)
+            | ({
+                relationTo: 'products';
+                value: number | Product;
+              } | null);
+          url?: string | null;
+          label?: string | null;
+          appearance?: ('primary' | 'outline' | 'dark') | null;
+        };
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'dFeature';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DStepsBlock".
+ */
+export interface DStepsBlock {
+  style?: ('home' | 'why') | null;
+  heading?: string | null;
+  intro?: string | null;
+  items?:
+    | {
+        title?: string | null;
+        text?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'dSteps';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DTimelineBlock".
+ */
+export interface DTimelineBlock {
+  heading?: string | null;
+  intro?: string | null;
+  items?:
+    | {
+        title?: string | null;
+        text?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  panelTitle?: string | null;
+  panelContent?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  panelLink?: {
+    type?: ('reference' | 'custom') | null;
+    newTab?: boolean | null;
+    reference?:
+      | ({
+          relationTo: 'pages';
+          value: number | Page;
+        } | null)
+      | ({
+          relationTo: 'posts';
+          value: number | Post;
+        } | null)
+      | ({
+          relationTo: 'projects';
+          value: number | Project;
+        } | null)
+      | ({
+          relationTo: 'locations';
+          value: number | Location;
+        } | null)
+      | ({
+          relationTo: 'products';
+          value: number | Product;
+        } | null);
+    url?: string | null;
+    label?: string | null;
+  };
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'dTimeline';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DStoryBlock".
+ */
+export interface DStoryBlock {
+  heading?: string | null;
+  lead?: string | null;
+  link?: {
+    type?: ('reference' | 'custom') | null;
+    newTab?: boolean | null;
+    reference?:
+      | ({
+          relationTo: 'pages';
+          value: number | Page;
+        } | null)
+      | ({
+          relationTo: 'posts';
+          value: number | Post;
+        } | null)
+      | ({
+          relationTo: 'projects';
+          value: number | Project;
+        } | null)
+      | ({
+          relationTo: 'locations';
+          value: number | Location;
+        } | null)
+      | ({
+          relationTo: 'products';
+          value: number | Product;
+        } | null);
+    url?: string | null;
+    label?: string | null;
+  };
+  items?:
+    | {
+        text?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'dStory';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DRangeBlock".
+ */
+export interface DRangeBlock {
+  cardStyle?: ('cats' | 'pcards') | null;
+  heading?: string | null;
+  lead?: string | null;
+  asideTitle?: string | null;
+  asideText?: string | null;
+  pills?:
+    | {
+        label?: string | null;
+        /**
+         * e.g. /gas-fires, tel:… or https://…
+         */
+        url?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  asideImage?: (number | null) | Media;
+  asideContent?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  items?:
+    | {
+        image?: (number | null) | Media;
+        title?: string | null;
+        text?: {
+          root: {
+            type: string;
+            children: {
+              type: any;
+              version: number;
+              [k: string]: unknown;
+            }[];
+            direction: ('ltr' | 'rtl') | null;
+            format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+            indent: number;
+            version: number;
+          };
+          [k: string]: unknown;
+        } | null;
+        /**
+         * e.g. /gas-fires, tel:… or https://…
+         */
+        url?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  helpTitle?: string | null;
+  helpText?: string | null;
+  helpLink?: {
+    type?: ('reference' | 'custom') | null;
+    newTab?: boolean | null;
+    reference?:
+      | ({
+          relationTo: 'pages';
+          value: number | Page;
+        } | null)
+      | ({
+          relationTo: 'posts';
+          value: number | Post;
+        } | null)
+      | ({
+          relationTo: 'projects';
+          value: number | Project;
+        } | null)
+      | ({
+          relationTo: 'locations';
+          value: number | Location;
+        } | null)
+      | ({
+          relationTo: 'products';
+          value: number | Product;
+        } | null);
+    url?: string | null;
+    label?: string | null;
+  };
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'dRange';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DShowroomBlock".
+ */
+export interface DShowroomBlock {
+  style?: ('home' | 'flow') | null;
+  alt?: boolean | null;
+  heading?: string | null;
+  intro?: string | null;
+  /**
+   * Photo, or the map illustration.
+   */
+  image?: (number | null) | Media;
+  /**
+   * e.g. /gas-fires, tel:… or https://…
+   */
+  mapUrl?: string | null;
+  link?: {
+    type?: ('reference' | 'custom') | null;
+    newTab?: boolean | null;
+    reference?:
+      | ({
+          relationTo: 'pages';
+          value: number | Page;
+        } | null)
+      | ({
+          relationTo: 'posts';
+          value: number | Post;
+        } | null)
+      | ({
+          relationTo: 'projects';
+          value: number | Project;
+        } | null)
+      | ({
+          relationTo: 'locations';
+          value: number | Location;
+        } | null)
+      | ({
+          relationTo: 'products';
+          value: number | Product;
+        } | null);
+    url?: string | null;
+    label?: string | null;
+  };
+  cards?:
+    | {
+        title?: string | null;
+        content?: {
+          root: {
+            type: string;
+            children: {
+              type: any;
+              version: number;
+              [k: string]: unknown;
+            }[];
+            direction: ('ltr' | 'rtl') | null;
+            format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+            indent: number;
+            version: number;
+          };
+          [k: string]: unknown;
+        } | null;
+        hours?:
+          | {
+              label?: string | null;
+              value?: string | null;
+              id?: string | null;
+            }[]
+          | null;
+        links?:
+          | {
+              label?: string | null;
+              /**
+               * e.g. /gas-fires, tel:… or https://…
+               */
+              url?: string | null;
+              id?: string | null;
+            }[]
+          | null;
+        linksStyle?: ('inline' | 'list') | null;
+        link?: {
+          type?: ('reference' | 'custom') | null;
+          newTab?: boolean | null;
+          reference?:
+            | ({
+                relationTo: 'pages';
+                value: number | Page;
+              } | null)
+            | ({
+                relationTo: 'posts';
+                value: number | Post;
+              } | null)
+            | ({
+                relationTo: 'projects';
+                value: number | Project;
+              } | null)
+            | ({
+                relationTo: 'locations';
+                value: number | Location;
+              } | null)
+            | ({
+                relationTo: 'products';
+                value: number | Product;
+              } | null);
+          url?: string | null;
+          label?: string | null;
+        };
+        button?: {
+          type?: ('reference' | 'custom') | null;
+          newTab?: boolean | null;
+          reference?:
+            | ({
+                relationTo: 'pages';
+                value: number | Page;
+              } | null)
+            | ({
+                relationTo: 'posts';
+                value: number | Post;
+              } | null)
+            | ({
+                relationTo: 'projects';
+                value: number | Project;
+              } | null)
+            | ({
+                relationTo: 'locations';
+                value: number | Location;
+              } | null)
+            | ({
+                relationTo: 'products';
+                value: number | Product;
+              } | null);
+          url?: string | null;
+          label?: string | null;
+        };
+        id?: string | null;
+      }[]
+    | null;
+  chipsTitle?: string | null;
+  chips?:
+    | {
+        label?: string | null;
+        /**
+         * e.g. /gas-fires, tel:… or https://…
+         */
+        url?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  areasTitle?: string | null;
+  areas?:
+    | {
+        label?: string | null;
+        /**
+         * e.g. /gas-fires, tel:… or https://…
+         */
+        url?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  note?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'dShowroom';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DFaqBlock".
+ */
+export interface DFaqBlock {
+  style?: ('home' | 'flow') | null;
+  /**
+   * Press Enter for a line break.
+   */
+  heading?: string | null;
+  image?: (number | null) | Media;
+  imagePosition?: string | null;
+  questions?:
+    | {
+        question: string;
+        answer?: {
+          root: {
+            type: string;
+            children: {
+              type: any;
+              version: number;
+              [k: string]: unknown;
+            }[];
+            direction: ('ltr' | 'rtl') | null;
+            format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+            indent: number;
+            version: number;
+          };
+          [k: string]: unknown;
+        } | null;
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'dFaq';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DBlogBlock".
+ */
+export interface DBlogBlock {
+  heading?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'dBlog';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DInstagramBlock".
+ */
+export interface DInstagramBlock {
+  /**
+   * Images and handle come from Site settings → Blog & Instagram.
+   */
+  heading?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'dInstagram';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "users".
  */
 export interface User {
@@ -2189,10 +3069,27 @@ export interface PagesSelect<T extends boolean = true> {
         contactDetails?: T | ContactDetailsBlockSelect<T>;
         appointment?: T | AppointmentBlockSelect<T>;
         logoStrip?: T | LogoStripBlockSelect<T>;
+        dHero?: T | DHeroBlockSelect<T>;
+        dReviews?: T | DReviewsBlockSelect<T>;
+        dTrust?: T | DTrustBlockSelect<T>;
+        dCards?: T | DCardsBlockSelect<T>;
+        dBrands?: T | DBrandsBlockSelect<T>;
+        dProjects?: T | DProjectsBlockSelect<T>;
+        dQuote?: T | DQuoteBlockSelect<T>;
+        dFeature?: T | DFeatureBlockSelect<T>;
+        dSteps?: T | DStepsBlockSelect<T>;
+        dTimeline?: T | DTimelineBlockSelect<T>;
+        dStory?: T | DStoryBlockSelect<T>;
+        dRange?: T | DRangeBlockSelect<T>;
+        dShowroom?: T | DShowroomBlockSelect<T>;
+        dFaq?: T | DFaqBlockSelect<T>;
+        dBlog?: T | DBlogBlockSelect<T>;
+        dInstagram?: T | DInstagramBlockSelect<T>;
       };
   slug?: T;
   path?: T;
   breadcrumbParent?: T;
+  template?: T;
   showLatestPosts?: T;
   showInstagram?: T;
   hideHeaderFooter?: T;
@@ -2732,6 +3629,424 @@ export interface LogoStripBlockSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DHeroBlock_select".
+ */
+export interface DHeroBlockSelect<T extends boolean = true> {
+  style?: T;
+  eyebrow?: T;
+  heading?: T;
+  breadcrumbLabel?: T;
+  background?: T;
+  image?: T;
+  imagePosition?: T;
+  showRating?: T;
+  showHelpMeChoose?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DReviewsBlock_select".
+ */
+export interface DReviewsBlockSelect<T extends boolean = true> {
+  heading?: T;
+  reviews?: T;
+  showAllLink?: T;
+  showTrust?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DTrustBlock_select".
+ */
+export interface DTrustBlockSelect<T extends boolean = true> {
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DCardsBlock_select".
+ */
+export interface DCardsBlockSelect<T extends boolean = true> {
+  style?: T;
+  alt?: T;
+  heading?: T;
+  intro?: T;
+  items?:
+    | T
+    | {
+        image?: T;
+        title?: T;
+        text?: T;
+        url?: T;
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DBrandsBlock_select".
+ */
+export interface DBrandsBlockSelect<T extends boolean = true> {
+  heading?: T;
+  logos?:
+    | T
+    | {
+        image?: T;
+        url?: T;
+        id?: T;
+      };
+  link?:
+    | T
+    | {
+        type?: T;
+        newTab?: T;
+        reference?: T;
+        url?: T;
+        label?: T;
+      };
+  helpTitle?: T;
+  helpText?: T;
+  helpLink?:
+    | T
+    | {
+        type?: T;
+        newTab?: T;
+        reference?: T;
+        url?: T;
+        label?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DProjectsBlock_select".
+ */
+export interface DProjectsBlockSelect<T extends boolean = true> {
+  style?: T;
+  heading?: T;
+  links?:
+    | T
+    | {
+        link?:
+          | T
+          | {
+              type?: T;
+              newTab?: T;
+              reference?: T;
+              url?: T;
+              label?: T;
+              appearance?: T;
+            };
+        id?: T;
+      };
+  panelEyebrow?: T;
+  panelTitle?: T;
+  panelUrl?: T;
+  panelText?: T;
+  panelLink?:
+    | T
+    | {
+        type?: T;
+        newTab?: T;
+        reference?: T;
+        url?: T;
+        label?: T;
+      };
+  items?:
+    | T
+    | {
+        image?: T;
+        title?: T;
+        text?: T;
+        url?: T;
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DQuoteBlock_select".
+ */
+export interface DQuoteBlockSelect<T extends boolean = true> {
+  heading?: T;
+  text?: T;
+  form?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DFeatureBlock_select".
+ */
+export interface DFeatureBlockSelect<T extends boolean = true> {
+  style?: T;
+  alt?: T;
+  image?: T;
+  heading?: T;
+  content?: T;
+  hoursTitle?: T;
+  hours?:
+    | T
+    | {
+        label?: T;
+        value?: T;
+        id?: T;
+      };
+  links?:
+    | T
+    | {
+        link?:
+          | T
+          | {
+              type?: T;
+              newTab?: T;
+              reference?: T;
+              url?: T;
+              label?: T;
+              appearance?: T;
+            };
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DStepsBlock_select".
+ */
+export interface DStepsBlockSelect<T extends boolean = true> {
+  style?: T;
+  heading?: T;
+  intro?: T;
+  items?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DTimelineBlock_select".
+ */
+export interface DTimelineBlockSelect<T extends boolean = true> {
+  heading?: T;
+  intro?: T;
+  items?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+        id?: T;
+      };
+  panelTitle?: T;
+  panelContent?: T;
+  panelLink?:
+    | T
+    | {
+        type?: T;
+        newTab?: T;
+        reference?: T;
+        url?: T;
+        label?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DStoryBlock_select".
+ */
+export interface DStoryBlockSelect<T extends boolean = true> {
+  heading?: T;
+  lead?: T;
+  link?:
+    | T
+    | {
+        type?: T;
+        newTab?: T;
+        reference?: T;
+        url?: T;
+        label?: T;
+      };
+  items?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DRangeBlock_select".
+ */
+export interface DRangeBlockSelect<T extends boolean = true> {
+  cardStyle?: T;
+  heading?: T;
+  lead?: T;
+  asideTitle?: T;
+  asideText?: T;
+  pills?:
+    | T
+    | {
+        label?: T;
+        url?: T;
+        id?: T;
+      };
+  asideImage?: T;
+  asideContent?: T;
+  items?:
+    | T
+    | {
+        image?: T;
+        title?: T;
+        text?: T;
+        url?: T;
+        id?: T;
+      };
+  helpTitle?: T;
+  helpText?: T;
+  helpLink?:
+    | T
+    | {
+        type?: T;
+        newTab?: T;
+        reference?: T;
+        url?: T;
+        label?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DShowroomBlock_select".
+ */
+export interface DShowroomBlockSelect<T extends boolean = true> {
+  style?: T;
+  alt?: T;
+  heading?: T;
+  intro?: T;
+  image?: T;
+  mapUrl?: T;
+  link?:
+    | T
+    | {
+        type?: T;
+        newTab?: T;
+        reference?: T;
+        url?: T;
+        label?: T;
+      };
+  cards?:
+    | T
+    | {
+        title?: T;
+        content?: T;
+        hours?:
+          | T
+          | {
+              label?: T;
+              value?: T;
+              id?: T;
+            };
+        links?:
+          | T
+          | {
+              label?: T;
+              url?: T;
+              id?: T;
+            };
+        linksStyle?: T;
+        link?:
+          | T
+          | {
+              type?: T;
+              newTab?: T;
+              reference?: T;
+              url?: T;
+              label?: T;
+            };
+        button?:
+          | T
+          | {
+              type?: T;
+              newTab?: T;
+              reference?: T;
+              url?: T;
+              label?: T;
+            };
+        id?: T;
+      };
+  chipsTitle?: T;
+  chips?:
+    | T
+    | {
+        label?: T;
+        url?: T;
+        id?: T;
+      };
+  areasTitle?: T;
+  areas?:
+    | T
+    | {
+        label?: T;
+        url?: T;
+        id?: T;
+      };
+  note?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DFaqBlock_select".
+ */
+export interface DFaqBlockSelect<T extends boolean = true> {
+  style?: T;
+  heading?: T;
+  image?: T;
+  imagePosition?: T;
+  questions?:
+    | T
+    | {
+        question?: T;
+        answer?: T;
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DBlogBlock_select".
+ */
+export interface DBlogBlockSelect<T extends boolean = true> {
+  heading?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DInstagramBlock_select".
+ */
+export interface DInstagramBlockSelect<T extends boolean = true> {
+  heading?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "projects_select".
  */
 export interface ProjectsSelect<T extends boolean = true> {
@@ -2761,9 +4076,26 @@ export interface ProjectsSelect<T extends boolean = true> {
         contactDetails?: T | ContactDetailsBlockSelect<T>;
         appointment?: T | AppointmentBlockSelect<T>;
         logoStrip?: T | LogoStripBlockSelect<T>;
+        dHero?: T | DHeroBlockSelect<T>;
+        dReviews?: T | DReviewsBlockSelect<T>;
+        dTrust?: T | DTrustBlockSelect<T>;
+        dCards?: T | DCardsBlockSelect<T>;
+        dBrands?: T | DBrandsBlockSelect<T>;
+        dProjects?: T | DProjectsBlockSelect<T>;
+        dQuote?: T | DQuoteBlockSelect<T>;
+        dFeature?: T | DFeatureBlockSelect<T>;
+        dSteps?: T | DStepsBlockSelect<T>;
+        dTimeline?: T | DTimelineBlockSelect<T>;
+        dStory?: T | DStoryBlockSelect<T>;
+        dRange?: T | DRangeBlockSelect<T>;
+        dShowroom?: T | DShowroomBlockSelect<T>;
+        dFaq?: T | DFaqBlockSelect<T>;
+        dBlog?: T | DBlogBlockSelect<T>;
+        dInstagram?: T | DInstagramBlockSelect<T>;
       };
   slug?: T;
   sortOrder?: T;
+  template?: T;
   showLatestPosts?: T;
   showInstagram?: T;
   meta?:
@@ -2809,9 +4141,26 @@ export interface LocationsSelect<T extends boolean = true> {
         contactDetails?: T | ContactDetailsBlockSelect<T>;
         appointment?: T | AppointmentBlockSelect<T>;
         logoStrip?: T | LogoStripBlockSelect<T>;
+        dHero?: T | DHeroBlockSelect<T>;
+        dReviews?: T | DReviewsBlockSelect<T>;
+        dTrust?: T | DTrustBlockSelect<T>;
+        dCards?: T | DCardsBlockSelect<T>;
+        dBrands?: T | DBrandsBlockSelect<T>;
+        dProjects?: T | DProjectsBlockSelect<T>;
+        dQuote?: T | DQuoteBlockSelect<T>;
+        dFeature?: T | DFeatureBlockSelect<T>;
+        dSteps?: T | DStepsBlockSelect<T>;
+        dTimeline?: T | DTimelineBlockSelect<T>;
+        dStory?: T | DStoryBlockSelect<T>;
+        dRange?: T | DRangeBlockSelect<T>;
+        dShowroom?: T | DShowroomBlockSelect<T>;
+        dFaq?: T | DFaqBlockSelect<T>;
+        dBlog?: T | DBlogBlockSelect<T>;
+        dInstagram?: T | DInstagramBlockSelect<T>;
       };
   slug?: T;
   sortOrder?: T;
+  template?: T;
   showLatestPosts?: T;
   showInstagram?: T;
   meta?:
@@ -2875,6 +4224,14 @@ export interface PostsSelect<T extends boolean = true> {
   excerpt?: T;
   content?: T;
   author?: T;
+  sidebarCard?:
+    | T
+    | {
+        image?: T;
+        title?: T;
+        url?: T;
+        text?: T;
+      };
   slug?: T;
   publishedAt?: T;
   categories?: T;
@@ -2908,6 +4265,7 @@ export interface ReviewsSelect<T extends boolean = true> {
   name?: T;
   rating?: T;
   content?: T;
+  date?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -3225,6 +4583,24 @@ export interface Header {
    * Image-card button text.
    */
   viewAllLabel?: string | null;
+  /**
+   * Menu on phones. Leave empty to use the main menu.
+   */
+  mobileNav?:
+    | {
+        label: string;
+        /**
+         * e.g. /gas-fires
+         */
+        url?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  mobileBar?: {
+    callLabel?: string | null;
+    label?: string | null;
+    url?: string | null;
+  };
   mobilePrimaryLabel?: string | null;
   mobilePrimaryUrl?: string | null;
   updatedAt?: string | null;
@@ -3261,6 +4637,13 @@ export interface Footer {
    */
   email?: string | null;
   address?: string | null;
+  hours?:
+    | {
+        label?: string | null;
+        value?: string | null;
+        id?: string | null;
+      }[]
+    | null;
   followHeading?: string | null;
   /**
    * Logos shown in the footer, e.g. Gas Safe, HETAS, Google reviews.
@@ -3269,6 +4652,7 @@ export interface Footer {
     | {
         image: number | Media;
         url?: string | null;
+        stars?: boolean | null;
         id?: string | null;
       }[]
     | null;
@@ -3361,6 +4745,66 @@ export interface Setting {
       | null;
     postsHeading?: string | null;
   };
+  ratingLabel?: string | null;
+  reviewsLinkLabel?: string | null;
+  trustStrip?:
+    | {
+        value: string;
+        label?: string | null;
+        url?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Step 1 uses the form's "fuel" field, step 2 its "chimney" and "budget" fields, step 3 the contact fields and "nextStep". Labels and options come from the form.
+   */
+  helpMeChoose?: {
+    form?: (number | null) | Form;
+    title?: string | null;
+    step2Title?: string | null;
+    step3Title?: string | null;
+    nextLabel?: string | null;
+    backLabel?: string | null;
+    callLabel?: string | null;
+    sendAnotherLabel?: string | null;
+    /**
+     * As in "1 of 3".
+     */
+    ofLabel?: string | null;
+    lastStepLabel?: string | null;
+    doneLabel?: string | null;
+    firstStep?: ('dropdown' | 'tiles') | null;
+    /**
+     * Images for the image-tile first step, by fuel option value.
+     */
+    tileImages?:
+      | {
+          value: string;
+          image?: (number | null) | Media;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  quote?: {
+    heading?: string | null;
+    text?: string | null;
+    form?: (number | null) | Form;
+    callLabel?: string | null;
+    note?: string | null;
+  };
+  blogEyebrow?: string | null;
+  /**
+   * Blog page H1 (the breadcrumb uses Blog pages → Heading).
+   */
+  blogPageTitle?: string | null;
+  /**
+   * Reviews heading under blog posts.
+   */
+  reviewsHeading?: string | null;
+  /**
+   * Google Maps link for "Get directions".
+   */
+  mapUrl?: string | null;
   notFound?: {
     heading?: string | null;
     text?: string | null;
@@ -3400,6 +4844,20 @@ export interface HeaderSelect<T extends boolean = true> {
   ctaLabel?: T;
   ctaUrl?: T;
   viewAllLabel?: T;
+  mobileNav?:
+    | T
+    | {
+        label?: T;
+        url?: T;
+        id?: T;
+      };
+  mobileBar?:
+    | T
+    | {
+        callLabel?: T;
+        label?: T;
+        url?: T;
+      };
   mobilePrimaryLabel?: T;
   mobilePrimaryUrl?: T;
   updatedAt?: T;
@@ -3430,12 +4888,20 @@ export interface FooterSelect<T extends boolean = true> {
   phone?: T;
   email?: T;
   address?: T;
+  hours?:
+    | T
+    | {
+        label?: T;
+        value?: T;
+        id?: T;
+      };
   followHeading?: T;
   accreditations?:
     | T
     | {
         image?: T;
         url?: T;
+        stars?: T;
         id?: T;
       };
   copyright?: T;
@@ -3524,6 +4990,52 @@ export interface SettingsSelect<T extends boolean = true> {
             };
         postsHeading?: T;
       };
+  ratingLabel?: T;
+  reviewsLinkLabel?: T;
+  trustStrip?:
+    | T
+    | {
+        value?: T;
+        label?: T;
+        url?: T;
+        id?: T;
+      };
+  helpMeChoose?:
+    | T
+    | {
+        form?: T;
+        title?: T;
+        step2Title?: T;
+        step3Title?: T;
+        nextLabel?: T;
+        backLabel?: T;
+        callLabel?: T;
+        sendAnotherLabel?: T;
+        ofLabel?: T;
+        lastStepLabel?: T;
+        doneLabel?: T;
+        firstStep?: T;
+        tileImages?:
+          | T
+          | {
+              value?: T;
+              image?: T;
+              id?: T;
+            };
+      };
+  quote?:
+    | T
+    | {
+        heading?: T;
+        text?: T;
+        form?: T;
+        callLabel?: T;
+        note?: T;
+      };
+  blogEyebrow?: T;
+  blogPageTitle?: T;
+  reviewsHeading?: T;
+  mapUrl?: T;
   notFound?:
     | T
     | {

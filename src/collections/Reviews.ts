@@ -13,5 +13,6 @@ export const Reviews: CollectionConfig = {
     { name: 'name', type: 'text', required: true },
     { name: 'rating', type: 'number', min: 1, max: 5, defaultValue: 5 },
     { name: 'content', type: 'textarea', required: true },
+    { name: 'date', type: 'date', admin: { date: { pickerAppearance: 'dayOnly', displayFormat: 'd MMMM yyyy' } } },
   ],
 }

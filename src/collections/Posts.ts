@@ -38,6 +38,16 @@ export const Posts: CollectionConfig = {
     { name: 'excerpt', type: 'textarea' },
     { name: 'content', type: 'richText', required: true },
     { name: 'author', type: 'text', admin: { position: 'sidebar' } },
+    {
+      name: 'sidebarCard',
+      type: 'group',
+      admin: { description: 'Optional link card under the "Help me choose" form beside the post.' },
+      fields: [
+        { name: 'image', type: 'upload', relationTo: 'media' },
+        { type: 'row', fields: [{ name: 'title', type: 'text' }, { name: 'url', type: 'text' }] },
+        { name: 'text', type: 'textarea' },
+      ],
+    },
     slugField(),
     {
       name: 'publishedAt',

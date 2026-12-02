@@ -1,5 +1,6 @@
 import type { Block, Field } from 'payload'
 
+import { designBlocks } from '@/blocks/design'
 import { link, linkArray } from '@/fields/link'
 
 /**
@@ -512,4 +513,5 @@ export const layoutBlocks: Block[] = [
   ContactDetails,
   Appointment,
   LogoStrip,
+  ...designBlocks,
 ]

@@ -169,6 +169,103 @@ export const Settings: GlobalConfig = {
           ],
         },
         {
+          label: 'Redesign',
+          description: 'Shared copy for the redesigned pages: rating, trust strip, "Help me choose" and the quote form panel.',
+          fields: [
+            {
+              type: 'row',
+              fields: [
+                { name: 'ratingLabel', type: 'text', defaultValue: 'Rated on Google' },
+                { name: 'reviewsLinkLabel', type: 'text', defaultValue: 'Read all reviews on' },
+              ],
+            },
+            {
+              name: 'trustStrip',
+              type: 'array',
+              labels: { singular: 'Item', plural: 'Trust strip' },
+              fields: [{ type: 'row', fields: [{ name: 'value', type: 'text', required: true }, { name: 'label', type: 'text' }, { name: 'url', type: 'text' }] }],
+            },
+            {
+              name: 'helpMeChoose',
+              type: 'group',
+              label: '"Help me choose" form',
+              admin: {
+                description:
+                  'Step 1 uses the form\'s "fuel" field, step 2 its "chimney" and "budget" fields, step 3 the contact fields and "nextStep". Labels and options come from the form.',
+              },
+              fields: [
+                { name: 'form', type: 'relationship', relationTo: 'forms' },
+                {
+                  type: 'row',
+                  fields: [
+                    { name: 'title', type: 'text', defaultValue: 'Help me choose' },
+                    { name: 'step2Title', type: 'text', defaultValue: 'Tell us about your home' },
+                    { name: 'step3Title', type: 'text', defaultValue: 'Where should we send your ideas?' },
+                  ],
+                },
+                {
+                  type: 'row',
+                  fields: [
+                    { name: 'nextLabel', type: 'text', defaultValue: 'Next' },
+                    { name: 'backLabel', type: 'text', defaultValue: 'Back' },
+                    { name: 'callLabel', type: 'text', defaultValue: 'or call' },
+                    { name: 'sendAnotherLabel', type: 'text', defaultValue: 'Send another' },
+                  ],
+                },
+                {
+                  type: 'row',
+                  fields: [
+                    { name: 'ofLabel', type: 'text', defaultValue: 'of', admin: { description: 'As in "1 of 3".' } },
+                    { name: 'lastStepLabel', type: 'text', defaultValue: 'Last step' },
+                    { name: 'doneLabel', type: 'text', defaultValue: 'Done' },
+                  ],
+                },
+                {
+                  name: 'firstStep',
+                  type: 'select',
+                  defaultValue: 'dropdown',
+                  options: [
+                    { label: 'Dropdown', value: 'dropdown' },
+                    { label: 'Image tiles', value: 'tiles' },
+                  ],
+                },
+                {
+                  name: 'tileImages',
+                  type: 'array',
+                  admin: { description: 'Images for the image-tile first step, by fuel option value.' },
+                  fields: [{ type: 'row', fields: [{ name: 'value', type: 'text', required: true }, { name: 'image', type: 'upload', relationTo: 'media' }] }],
+                },
+              ],
+            },
+            {
+              name: 'quote',
+              type: 'group',
+              label: 'Quote form panel',
+              fields: [
+                { name: 'heading', type: 'textarea', admin: { rows: 2 } },
+                { name: 'text', type: 'textarea' },
+                { name: 'form', type: 'relationship', relationTo: 'forms' },
+                {
+                  type: 'row',
+                  fields: [
+                    { name: 'callLabel', type: 'text', defaultValue: 'Call' },
+                    { name: 'note', type: 'text' },
+                  ],
+                },
+              ],
+            },
+            {
+              type: 'row',
+              fields: [
+                { name: 'blogEyebrow', type: 'text', defaultValue: 'News and advice' },
+                { name: 'blogPageTitle', type: 'text', admin: { description: 'Blog page H1 (the breadcrumb uses Blog pages → Heading).' } },
+                { name: 'reviewsHeading', type: 'text', defaultValue: 'Hear from our fireplace customers', admin: { description: 'Reviews heading under blog posts.' } },
+                { name: 'mapUrl', type: 'text', admin: { description: 'Google Maps link for "Get directions".' } },
+              ],
+            },
+          ],
+        },
+        {
           label: '404 page',
           fields: [
             {
