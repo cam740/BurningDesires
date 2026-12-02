@@ -5,6 +5,8 @@ import { SiteShell } from '@/components/SiteShell'
 import { DBlog, DQuote, DReviews, Hmc, monthYear, type Ctx } from '@/components/design/blocks'
 import { ICal, IUser } from '@/components/design/icons'
 import { A, DImg, DProse } from '@/components/design/ui'
+import { JsonLd } from '@/components/JsonLd'
+import { breadcrumbJsonLd, postJsonLd } from '@/lib/jsonld'
 import { buildMetadata } from '@/lib/metadata'
 import { redirectIfListed } from '@/lib/redirects'
 import { getGlobals, getPayloadClient, getPostBySlug } from '@/lib/payload'
@@ -27,7 +29,7 @@ export async function generateMetadata({ params }: Args): Promise<Metadata> {
   const { slug } = await params
   const post = await getPostBySlug(slug)
   if (!post) return {}
-  return buildMetadata(post.meta, post.title, `/blog/${slug}`, post.featuredImage)
+  return buildMetadata(post.meta, post.title, `/blog/${slug}`, post.featuredImage, { description: post.excerpt, type: 'article' })
 }
 
 /** Blog post from the redesign (BlogPost template). */
@@ -45,6 +47,15 @@ export default async function PostPage({ params }: Args) {
   const ctx: Ctx = { settings, crumbs: [], title: post.title }
   return (
     <SiteShell template="blogpost">
+      <JsonLd
+        data={[
+          postJsonLd(post, settings, `/blog/${slug}`),
+          breadcrumbJsonLd([
+            { label: blogLabel, url: '/blog' },
+            { label: post.title, url: `/blog/${slug}` },
+          ]),
+        ]}
+      />
       <article>
         <header className="phead alt">
           <div className="wrap">

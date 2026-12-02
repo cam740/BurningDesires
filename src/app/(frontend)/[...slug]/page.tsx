@@ -1,7 +1,9 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 
+import { JsonLd } from '@/components/JsonLd'
 import { LayoutDoc } from '@/components/LayoutDoc'
+import { breadcrumbJsonLd, faqJsonLd, faqsFromLayout } from '@/lib/jsonld'
 import type { Crumb } from '@/components/blocks/shared'
 import { buildMetadata } from '@/lib/metadata'
 import { getBySlug, getPageByPath, getPayloadClient } from '@/lib/payload'
@@ -73,13 +75,19 @@ export async function generateMetadata({ params }: Args): Promise<Metadata> {
   const { slug } = await params
   const found = await resolveDoc(slug)
   if (found) return buildMetadata(found.doc.meta, found.doc.title, toPath(slug))
-  return { title: 'Page not found | Burning Desires' }
+  return { title: 'Page not found | Burning Desires', robots: { index: false, follow: false } }
 }
 
 export default async function CatchAll({ params }: Args) {
   const { slug } = await params
   const found = await resolveDoc(slug)
-  if (found) return <LayoutDoc doc={found.doc} crumbs={found.crumbs} area={found.area} />
+  if (found)
+    return (
+      <>
+        <LayoutDoc doc={found.doc} crumbs={found.crumbs} area={found.area} />
+        <JsonLd data={[breadcrumbJsonLd(found.crumbs), faqJsonLd(faqsFromLayout(found.doc.layout))]} />
+      </>
+    )
   await redirectIfListed(toPath(slug))
   notFound()
 }

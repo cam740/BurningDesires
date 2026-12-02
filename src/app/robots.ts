@@ -1,10 +1,12 @@
 import type { MetadataRoute } from 'next'
-import { getServerURL } from '@/lib/serverURL'
 
+import { getSiteURL, isIndexable } from '@/lib/site'
+
+/** Staging and previews block every crawler; SITE_INDEXABLE=true (at launch) opens the site. */
 export default function robots(): MetadataRoute.Robots {
-  const base = getServerURL()
+  if (!isIndexable()) return { rules: [{ userAgent: '*', disallow: '/' }] }
   return {
     rules: [{ userAgent: '*', allow: '/', disallow: ['/admin', '/api', '/next'] }],
-    sitemap: `${base}/sitemap.xml`,
+    sitemap: `${getSiteURL()}/sitemap.xml`,
   }
 }

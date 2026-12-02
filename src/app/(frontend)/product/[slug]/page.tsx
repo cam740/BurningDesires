@@ -7,6 +7,8 @@ import { RichText } from '@/components/RichText'
 import { SiteShell } from '@/components/SiteShell'
 import { ProductGallery } from '@/components/ProductGallery'
 import { Breadcrumbs } from '@/components/blocks/shared'
+import { JsonLd } from '@/components/JsonLd'
+import { breadcrumbJsonLd, productJsonLd } from '@/lib/jsonld'
 import { buildMetadata } from '@/lib/metadata'
 import { redirectIfListed } from '@/lib/redirects'
 import { getBySlug, getGlobals, getPayloadClient } from '@/lib/payload'
@@ -55,6 +57,15 @@ export default async function ProductPage({ params }: Args) {
   const enquireUrl = s?.enquireUrl || '/contact-us'
   return (
     <SiteShell showInstagram showLatestPosts latestPostsHeading={s?.postsHeading}>
+      <JsonLd
+        data={[
+          productJsonLd(product, settings, `/product/${slug}`),
+          breadcrumbJsonLd([
+            { label: 'Products', url: '/products' },
+            { label: product.title, url: `/product/${slug}` },
+          ]),
+        ]}
+      />
       <section className="bg-cream pt-6 md:pt-8">
         <Breadcrumbs crumbs={[{ label: 'Products', url: '/products' }, { label: product.title, url: `/product/${slug}` }]} />
       </section>
