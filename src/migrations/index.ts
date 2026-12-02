@@ -10,6 +10,7 @@ import * as migration_20261202_160000_location_design_layouts from './20261202_1
 import * as migration_20261202_205626_audit_fields from './20261202_205626_audit_fields';
 import * as migration_20261203_100000_enquiry_emails from './20261203_100000_enquiry_emails';
 import * as migration_20261203_110000_repair_overwritten_media from './20261203_110000_repair_overwritten_media';
+import * as migration_20261203_120000_restore_missing_pages from './20261203_120000_restore_missing_pages';
 
 export const migrations = [
   {
@@ -71,5 +72,10 @@ export const migrations = [
     up: migration_20261203_110000_repair_overwritten_media.up,
     down: migration_20261203_110000_repair_overwritten_media.down,
     name: '20261203_110000_repair_overwritten_media',
+  },
+  {
+    up: migration_20261203_120000_restore_missing_pages.up,
+    down: migration_20261203_120000_restore_missing_pages.down,
+    name: '20261203_120000_restore_missing_pages',
   },
 ];
