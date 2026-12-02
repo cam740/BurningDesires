@@ -2,9 +2,14 @@
 
 import { Children, type ReactNode } from 'react'
 
+import { ArrowSmall } from '@/components/Icons'
 import { cn } from '@/lib/utils'
 
 import { usePerView, useSlider } from './useSlider'
+
+/** Round arrow button from the redesign (ink circle, gold arrow). */
+export const circle = (dark = true) =>
+  cn('flex h-[46px] w-[46px] items-center justify-center rounded-full transition-colors', dark ? 'bg-ink text-gold hover:bg-ink-2' : 'bg-white/90 text-ink hover:bg-white')
 
 /**
  * Horizontal slider showing N items per view (per breakpoint), with arrows underneath.
@@ -46,14 +51,12 @@ export function TrackSlider({
         </div>
       </div>
       {items.length > n ? (
-        <div className={cn('flex justify-center items-center gap-4 mt-8', arrowsClassName)}>
-          <button type="button" onClick={prev} aria-label="Previous" className="w-10 h-10 rounded-full flex items-center justify-center hover:opacity-70">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={dark ? '/theme/arrow-left-black.svg' : '/theme/arrow-left.svg'} alt="" className="w-8 h-8" />
+        <div className={cn('mt-6 flex items-center justify-center gap-3', arrowsClassName)}>
+          <button type="button" onClick={prev} aria-label="Previous" className={circle(dark)}>
+            <ArrowSmall className="h-5 w-5 rotate-180" />
           </button>
-          <button type="button" onClick={next} aria-label="Next" className="w-10 h-10 rounded-full flex items-center justify-center hover:opacity-70">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={dark ? '/theme/arrow-right-black.svg' : '/theme/arrow-right.svg'} alt="" className="w-8 h-8" />
+          <button type="button" onClick={next} aria-label="Next" className={circle(dark)}>
+            <ArrowSmall className="h-5 w-5" />
           </button>
         </div>
       ) : null}

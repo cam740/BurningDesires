@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 
-import { Check } from '@/components/Icons'
+import { Star } from '@/components/Icons'
 import type { Setting } from '@/payload-types'
 import { cn } from '@/lib/utils'
 
@@ -13,22 +13,32 @@ export function Lines({ text, className, as: Tag = 'span' }: { text?: string | n
   return <Tag className={cn('whitespace-pre-line', className)}>{text}</Tag>
 }
 
-export function Breadcrumbs({ crumbs, className }: { crumbs: Crumb[]; className?: string }) {
+/** Breadcrumb trail (design: small Jakarta text, underlined links, muted current page). */
+export function Breadcrumbs({ crumbs, className, dark }: { crumbs: Crumb[]; className?: string; dark?: boolean }) {
   if (!crumbs.length) return null
   const all = [{ label: 'Home', url: '/' }, ...crumbs]
   return (
-    <nav aria-label="Breadcrumb" className={cn('container-custom', className)}>
+    <nav aria-label="Breadcrumb" className={cn('wrap', className)}>
       <div className="overflow-x-auto scrollbar-hide">
-        <ol className="flex items-center justify-center md:justify-start gap-2 text-sm min-w-max px-4 md:px-0">
+        <ol className="flex min-w-max items-center gap-2 text-[13px] leading-[22px] md:text-[14px]">
           {all.map((c, i) => (
             <li key={c.url + i} className="flex items-center gap-2 whitespace-nowrap">
-              {i > 0 ? <span className="text-gray-400"> &gt; </span> : null}
+              {i > 0 ? (
+                <span aria-hidden className={cn('text-[11px]', dark ? 'text-white/70' : 'text-muted')}>
+                  {' > '}
+                </span>
+              ) : null}
               {i < all.length - 1 ? (
-                <Link href={c.url} className="inline-block text-black hover:text-beige transition-colors font-serif text-[14px] leading-[20px] uppercase">
+                <Link
+                  href={c.url}
+                  className={cn('underline underline-offset-[3px] transition-colors', dark ? 'text-white hover:text-sand' : 'text-ink-2 hover:text-bronze')}
+                >
                   {c.label}
                 </Link>
               ) : (
-                <span className="text-[#888] font-serif text-[14px] leading-[20px] uppercase">{c.label}</span>
+                <span aria-current="page" className={dark ? 'text-white/80' : 'text-muted'}>
+                  {c.label}
+                </span>
               )}
             </li>
           ))}
@@ -38,37 +48,76 @@ export function Breadcrumbs({ crumbs, className }: { crumbs: Crumb[]; className?
   )
 }
 
-/** Google rating and trust points strip (content from Site settings). */
-export function TrustBar({ settings, className }: { settings: Setting; className?: string }) {
+const Stars = ({ rating, className }: { rating: number; className?: string }) => (
+  <span className={cn('flex items-center gap-[2px]', className)} aria-hidden>
+    {Array.from({ length: 5 }).map((_, i) => (
+      <Star key={i} className={cn('h-[14px] w-[14px]', i >= Math.round(rating) && 'opacity-30')} />
+    ))}
+  </span>
+)
+
+/**
+ * Google rating and trust points (content from Site settings), drawn as the redesign's
+ * strip of four cells divided by thin rules.
+ */
+export function TrustBar({ settings, className, compact }: { settings: Setting; className?: string; compact?: boolean }) {
   const rating = settings.googleRating
   const count = settings.googleReviewCount
   const ratingEl = (
-    <div className="flex items-center gap-[10px]">
-      <span className="flex flex-col leading-[1.2]">
-        <span className="text-[14px] font-bold">{rating != null ? `${rating.toFixed(1)} on Google` : 'Google reviews'}</span>
-        {count ? <span className="text-[13px] opacity-85">{count} reviews</span> : null}
-      </span>
-      <Image src="/theme/google-reviews.png" alt="Google Reviews" width={58} height={46} className="h-[46px] w-[58px] object-contain" />
-    </div>
-  )
-  return (
-    <div className={cn('flex flex-wrap items-center justify-center gap-x-[12px] gap-y-[6px] font-sans text-[#3a3632] md:gap-x-[40px]', className)}>
-      {settings.googleReviewsUrl ? (
-        <a href={settings.googleReviewsUrl} target="_blank" rel="noopener noreferrer">
-          {ratingEl}
-        </a>
-      ) : (
-        ratingEl
-      )}
-      {(settings.trustPoints || []).map((t) => (
-        <span key={t.id || t.text} className="flex items-center gap-[6px] text-[14px]">
-          <Check className="shrink-0" />
-          {t.text}
+    <span className="flex items-center justify-center gap-3">
+      <Image src="/theme/google-reviews.png" alt="Google Reviews" width={58} height={46} className="h-[38px] w-[48px] object-contain" />
+      <span className="flex flex-col items-start leading-tight">
+        <span className="font-display text-[22px] leading-[1.1] text-ink">{rating != null ? `${rating.toFixed(1)} on Google` : 'Google reviews'}</span>
+        <span className="mt-1 flex items-center gap-2">
+          {rating != null ? <Stars rating={rating} /> : null}
+          {count ? <span className="text-[12px] font-bold uppercase tracking-[0.02em] text-ink">{count} reviews</span> : null}
         </span>
+      </span>
+    </span>
+  )
+  const cell = cn('relative flex items-center justify-center px-4 py-4 text-center', !compact && 'trust-cell')
+  const points = settings.trustPoints || []
+  return (
+    <div className={cn('grid grid-cols-1 sm:grid-cols-2', !compact && points.length >= 3 && 'md:grid-cols-4', className)}>
+      <div className={cell}>
+        {settings.googleReviewsUrl ? (
+          <a href={settings.googleReviewsUrl} target="_blank" rel="noopener noreferrer" className="hover:opacity-80">
+            {ratingEl}
+          </a>
+        ) : (
+          ratingEl
+        )}
+      </div>
+      {points.map((t) => (
+        <div key={t.id || t.text} className={cell}>
+          <span className="font-display text-[22px] leading-[1.15] text-ink">{t.text}</span>
+        </div>
       ))}
     </div>
   )
 }
 
-/** Thin grey rule used between sections. */
-export const Divider = ({ className }: { className?: string }) => <div className={cn('h-px bg-[#E6E6E6]', className)} />
+/** Thin rule used between sections. */
+export const Divider = ({ className }: { className?: string }) => <div className={cn('h-px bg-line', className)} />
+
+/** Section heading block: optional eyebrow, display heading, optional intro. */
+export function SectionHead({
+  heading,
+  as = 'h2',
+  className,
+  headingClassName,
+  center,
+}: {
+  heading?: string | null
+  as?: 'h1' | 'h2' | 'h3' | 'div' | 'p'
+  className?: string
+  headingClassName?: string
+  center?: boolean
+}) {
+  if (!heading) return null
+  return (
+    <div className={cn(center && 'text-center', className)}>
+      <Lines as={as} text={heading} className={cn('block t-h2', headingClassName)} />
+    </div>
+  )
+}

@@ -6,24 +6,23 @@ import { cn } from '@/lib/utils'
 
 import { FadeSlider } from './FadeSlider'
 
+/** Grid of three photographs, or a large cross-fading slider, with optional text and button. */
 export function Gallery({ block }: { block: GalleryBlock }) {
   const images = (block.images || []).filter((i) => i.image)
   const text = hasContent(block.intro) || block.link
   return (
-    <section className={cn('section-padding bg-white', !block.removeBottomMargin && 'mb-8 md:mb-12')}>
-      <div className="container-custom">
+    <section className={cn('bg-cream', block.removeBottomMargin ? 'pb-6 pt-14 lg:pt-[88px]' : 'sec')}>
+      <div className="wrap">
         {block.style === 'slider' ? (
-          <FadeSlider className="relative min-h-[410px] md:min-h-[480px] lg:min-h-[546px]" autoplayMs={6000}>
+          <FadeSlider className="relative h-[300px] bg-panel md:h-[480px] lg:h-[600px]" autoplayMs={6000}>
             {images.map((img, i) => {
               const next = images[(i + 1) % images.length]
               return (
                 <div key={img.id || i} className="relative h-full w-full">
-                  <div className="absolute top-0 right-0 w-[calc(100%-2rem)] md:w-[90%] h-full">
-                    <Media resource={img.image} fill sizes="(min-width: 768px) 90vw, 100vw" className="object-cover" />
-                  </div>
+                  <Media resource={img.image} fill sizes="(min-width: 1240px) 1160px, 100vw" className="object-cover" />
                   {images.length > 1 ? (
-                    <div className="absolute left-0 top-1/2 -translate-y-1/2 hidden md:block w-[58%] h-[450px] lg:h-[407px] shadow-xl">
-                      <Media resource={next.image} fill sizes="58vw" className="object-cover" />
+                    <div className="absolute bottom-6 right-6 hidden h-[150px] w-[220px] border-4 border-white shadow-[var(--shadow-card)] md:block">
+                      <Media resource={next.image} fill sizes="220px" className="object-cover" />
                     </div>
                   ) : null}
                 </div>
@@ -31,21 +30,21 @@ export function Gallery({ block }: { block: GalleryBlock }) {
             })}
           </FadeSlider>
         ) : (
-          <div className={cn('grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 md:gap-6', text && 'mb-8 md:mb-12')}>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 md:gap-6">
             {images.map((img, i) => (
-              <div key={img.id || i} className="relative h-[300px] md:h-[350px] lg:h-[400px] overflow-hidden">
-                <Media resource={img.image} fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover" />
+              <div key={img.id || i} className="relative aspect-[4/3] overflow-hidden bg-panel md:aspect-[3/4] lg:aspect-[4/5]">
+                <Media resource={img.image} fill sizes="(min-width: 768px) 380px, 100vw" className="object-cover" />
               </div>
             ))}
           </div>
         )}
         {text ? (
-          <div className={cn('px-4 md:px-0 max-w-4xl mx-auto', block.style === 'slider' && 'mt-8 md:mt-12')}>
-            <div className="flex flex-col md:flex-row md:items-center gap-8 md:gap-12">
+          <div className="mx-auto mt-10 max-w-[1000px] md:mt-12">
+            <div className="flex flex-col gap-8 md:flex-row md:items-center md:gap-12">
               <RichText data={block.intro} className="rt flex-1 [&_h2]:!mt-0" />
               {block.link ? (
-                <div className="flex-shrink-0 flex justify-center">
-                  <CMSLink link={block.link} variant="dark" />
+                <div className="flex-shrink-0">
+                  <CMSLink link={block.link} variant="primary" />
                 </div>
               ) : null}
             </div>

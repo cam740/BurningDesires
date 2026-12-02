@@ -14,8 +14,8 @@ export function ProductGallery({ images }: { images: Img[] }) {
   if (!current) return <div />
   return (
     <div className="flex flex-col gap-4">
-      <div className="relative w-full aspect-[4/3] bg-[#f9f9f9] rounded overflow-hidden">
-        <Image src={mediaUrl(current.url)} alt={current.alt} fill priority sizes="(min-width: 768px) 50vw, 100vw" className="object-contain" />
+      <div className="relative aspect-[4/3] w-full overflow-hidden border border-line bg-white">
+        <Image src={mediaUrl(current.url)} alt={current.alt} fill priority sizes="(min-width: 768px) 50vw, 100vw" className="object-contain p-4" />
       </div>
       {images.length > 1 ? (
         <div className="grid grid-cols-5 gap-2 md:gap-4 mt-2">
@@ -24,7 +24,8 @@ export function ProductGallery({ images }: { images: Img[] }) {
               key={img.url + i}
               type="button"
               onClick={() => setActive(i)}
-              className={cn('relative aspect-square rounded border-2 transition-all overflow-hidden bg-[#f9f9f9]', i === active ? 'border-black' : 'border-transparent hover:border-gray-300')}
+              aria-pressed={i === active}
+              className={cn('relative aspect-square overflow-hidden border-2 bg-white transition-colors', i === active ? 'border-bronze' : 'border-line hover:border-gold')}
               aria-label={`Show image ${i + 1}`}
             >
               <Image src={mediaUrl(img.url)} alt={img.alt} fill sizes="120px" className="object-cover" />

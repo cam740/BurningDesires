@@ -17,6 +17,8 @@ type Props = {
   /** Rendered under the submit button (e.g. the trust bar). */
   afterSubmit?: ReactNode
   className?: string
+  /** Light labels for forms on the dark panel. */
+  dark?: boolean
 }
 
 type FormField = NonNullable<Form['fields']>[number]
@@ -29,7 +31,7 @@ const User = (p: { className?: string }) => (
 )
 
 /** Renders a Payload form-builder form and posts to /api/form-submissions. */
-export function FormRenderer({ form, variant = 'contact', privacyUrl = '/privacy-policy', afterSubmit, className }: Props) {
+export function FormRenderer({ form, variant = 'contact', privacyUrl = '/privacy-policy', afterSubmit, className, dark }: Props) {
   const router = useRouter()
   const [status, setStatus] = useState<'idle' | 'loading' | 'done' | 'error'>('idle')
   const [error, setError] = useState<string | null>(null)
@@ -67,9 +69,14 @@ export function FormRenderer({ form, variant = 'contact', privacyUrl = '/privacy
 
   if (status === 'done') {
     return (
-      <div className={cn('border border-[#ded9d5] bg-[#f7f2ed] p-6 text-black font-sans text-sm', className)}>
+      <div role="status" className={cn('flex gap-4 border border-line-2 bg-white p-5 text-[15px] text-body', className)}>
+        <span aria-hidden className="flex h-10 w-10 flex-none items-center justify-center rounded-full bg-ink text-gold">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} className="h-5 w-5">
+            <path d="M20 6 9 17l-5-5" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </span>
         {form.confirmationMessage ? (
-          <LexicalRichText data={form.confirmationMessage as SerializedEditorState} className="rt !text-black" />
+          <LexicalRichText data={form.confirmationMessage as SerializedEditorState} className="rt" />
         ) : (
           <p className="mb-0">Thank you – we will be in touch shortly.</p>
         )}
@@ -84,15 +91,16 @@ export function FormRenderer({ form, variant = 'contact', privacyUrl = '/privacy
 
   const label = (f: FormField, id: string) =>
     'label' in f && f.label ? (
-      <label htmlFor={id} className={appt ? 'block text-[16px] font-serif text-black mb-1' : 'block text-[13px] md:text-[14px] font-serif font-medium text-black mb-2 uppercase'}>
+      <label htmlFor={id} className={cn('mb-[6px] block text-[14px] font-bold leading-[22px]', dark ? 'text-white' : 'text-ink')}>
         {f.label}
-        {'required' in f && f.required ? <span className={appt ? 'text-red-500' : 'text-black ml-1'}>*</span> : null}
+        {'required' in f && f.required ? <span className={cn('ml-1', dark ? 'text-sand' : 'text-bronze')}>*</span> : null}
       </label>
     ) : null
 
-  const inputClass = appt
-    ? 'w-full pl-12 pr-4 py-3 border border-gray-300 text-[16px] font-sans text-black placeholder:text-gray-400 focus:outline-none focus:ring-1 focus:ring-gray-400 bg-white'
-    : 'w-full px-4 py-3 border border-[#ded9d5] bg-white text-black font-sans text-[13px] md:text-[14px] placeholder:text-gray-400 focus:outline-none focus:border-black transition-colors'
+  const inputClass = cn(
+    'w-full min-h-[50px] border border-input bg-white py-[10px] text-[16px] text-ink placeholder:text-muted/80 focus:border-ink focus:outline-[3px] focus:outline-offset-1 focus:outline-gold',
+    appt ? 'pl-12 pr-4' : 'px-[14px]',
+  )
 
   const renderInput = (f: FormField, i: number) => {
     const name = 'name' in f ? f.name : `f${i}`
@@ -126,7 +134,7 @@ export function FormRenderer({ form, variant = 'contact', privacyUrl = '/privacy
         {label(f, id)}
         {appt && f.blockType !== 'textarea' && f.blockType !== 'select' ? (
           <div className="relative">
-            <div className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400">
+            <div className="absolute left-4 top-1/2 -translate-y-1/2 text-muted">
               {type === 'email' ? <Mail className="w-5 h-5" /> : type === 'tel' ? <Phone className="w-5 h-5" /> : <User className="w-5 h-5" />}
             </div>
             {control}
@@ -140,19 +148,19 @@ export function FormRenderer({ form, variant = 'contact', privacyUrl = '/privacy
 
   return (
     <form onSubmit={onSubmit} className={cn(appt && 'max-w-[800px] mx-auto', className)}>
-      <div className={cn('grid grid-cols-1 md:grid-cols-2 mb-6', appt ? 'gap-6' : 'gap-4 md:gap-6')}>{inputs.map(renderInput)}</div>
+      <div className={cn('mb-6 grid grid-cols-1 md:grid-cols-2', appt ? 'gap-5' : 'gap-x-[14px] gap-y-4')}>{inputs.map(renderInput)}</div>
       {checkboxes.map((f, i) => {
         const name = 'name' in f ? f.name : `c${i}`
         const text = 'label' in f ? f.label || '' : ''
         const parts = text.split(/(Privacy Policy)/)
         return (
           <div key={name} className="mb-6">
-            <label className="flex items-start gap-3 text-[13px] md:text-[14px] font-sans text-[#4A4A4A]">
-              <input type="checkbox" name={name} required={'required' in f ? Boolean(f.required) : false} className="mt-1 h-4 w-4 border border-[#ded9d5] accent-black" />
+            <label className={cn('flex items-start gap-3 text-[14px]', dark ? 'text-on-dark' : 'text-body')}>
+              <input type="checkbox" name={name} required={'required' in f ? Boolean(f.required) : false} className="mt-1 h-4 w-4 flex-none accent-[var(--color-bronze)]" />
               <span>
                 {parts.map((p, j) =>
                   p === 'Privacy Policy' ? (
-                    <a key={j} href={privacyUrl} className="underline hover:no-underline text-black">
+                    <a key={j} href={privacyUrl} className={cn('font-bold underline underline-offset-[3px]', dark ? 'text-white' : 'text-bronze')}>
                       {p}
                     </a>
                   ) : (
@@ -170,7 +178,7 @@ export function FormRenderer({ form, variant = 'contact', privacyUrl = '/privacy
           <button
             type="submit"
             disabled={status === 'loading'}
-            className="w-full bg-black text-white py-4 px-8 text-[16px] font-serif hover:bg-gray-800 transition-colors flex items-center justify-center gap-3 group disabled:opacity-50"
+            className="btn group w-full disabled:opacity-50"
           >
             <span>{status === 'loading' ? 'Sending…' : form.submitButtonLabel || 'Submit'}</span>
             <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
@@ -178,18 +186,22 @@ export function FormRenderer({ form, variant = 'contact', privacyUrl = '/privacy
           {afterSubmit}
         </div>
       ) : (
-        <div className="flex justify-center md:justify-start">
+        <div className="flex">
           <button
             type="submit"
             disabled={status === 'loading'}
-            className="flex items-center justify-between px-8 py-3 bg-black text-white font-serif font-bold text-sm uppercase hover:bg-[#333] transition-colors disabled:opacity-50"
+            className={cn(dark ? 'btn-sand' : 'btn', 'w-full justify-between sm:w-auto sm:min-w-[268px] disabled:opacity-50')}
           >
             <span>{status === 'loading' ? 'Sending…' : form.submitButtonLabel || 'Submit'}</span>
             <ArrowRight className="w-4 h-4 ml-4" />
           </button>
         </div>
       )}
-      {error ? <p className="mt-4 text-sm font-bold text-red-600">{error}</p> : null}
+      {error ? (
+        <p role="alert" className={cn('mt-4 text-sm font-bold', dark ? 'text-[#ffb4a8]' : 'text-[#b3261e]')}>
+          {error}
+        </p>
+      ) : null}
     </form>
   )
 }

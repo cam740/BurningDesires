@@ -2,7 +2,10 @@
 
 import { Children, type ReactNode } from 'react'
 
+import { ArrowSmall } from '@/components/Icons'
 import { cn } from '@/lib/utils'
+
+import { circle } from './TrackSlider'
 
 import { useSlider } from './useSlider'
 
@@ -25,7 +28,7 @@ export function FadeSlider({
   return (
     <div className={cn('relative overflow-hidden', className)}>
       {slides.map((s, i) => (
-        <div key={i} className={cn('absolute inset-0 transition-opacity duration-500', i === index ? 'opacity-100 z-[1]' : 'opacity-0 pointer-events-none')} aria-hidden={i !== index}>
+        <div key={i} className={cn('absolute inset-0 transition-opacity duration-500', i === index ? 'opacity-100 z-[1]' : 'opacity-0 pointer-events-none')} aria-hidden={i !== index} inert={i !== index}>
           {s}
         </div>
       ))}
@@ -36,28 +39,28 @@ export function FadeSlider({
             onClick={prev}
             aria-label="Previous slide"
             className={cn(
-              'absolute z-20 w-10 h-10 rounded-full flex items-center justify-center transition-all hover:opacity-80',
+              'absolute z-20',
+              circle(false),
               arrowPosition === 'sides-mobile-bottom'
                 ? 'bottom-8 left-1/2 -translate-x-1/2 -ml-12 md:bottom-auto md:top-1/2 md:left-8 md:-translate-y-1/2 md:translate-x-0 md:ml-0'
                 : 'top-1/2 left-4 md:left-8 -translate-y-1/2',
             )}
           >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/theme/arrow-left.svg" alt="" className="w-8 h-8" />
+            <ArrowSmall className="h-5 w-5 rotate-180" />
           </button>
           <button
             type="button"
             onClick={next}
             aria-label="Next slide"
             className={cn(
-              'absolute z-20 w-10 h-10 rounded-full flex items-center justify-center transition-all hover:opacity-80',
+              'absolute z-20',
+              circle(false),
               arrowPosition === 'sides-mobile-bottom'
                 ? 'bottom-8 left-1/2 -translate-x-1/2 ml-4 md:bottom-auto md:top-1/2 md:left-auto md:right-8 md:-translate-y-1/2 md:translate-x-0 md:ml-0'
                 : 'top-1/2 right-4 md:right-8 -translate-y-1/2',
             )}
           >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/theme/arrow-right.svg" alt="" className="w-8 h-8" />
+            <ArrowSmall className="h-5 w-5" />
           </button>
         </>
       ) : null}
