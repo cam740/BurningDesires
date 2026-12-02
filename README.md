@@ -107,6 +107,14 @@ All visible text, images, links and forms are editable in `/admin`. There are no
 - **Live preview:** pages, projects, area pages, products and posts autosave drafts while you type. The live preview pane updates on each save, and *Publish changes* makes the edits live.
 - **Readable names in the admin:** layout blocks are named after their heading, and list rows (menu items, columns, FAQs…) show their title. Editors can rename blocks.
 
+## 2026 redesign
+
+The seven designed pages (home, `/gas-fires`, `/locations/manchester`, `/about`, `/contact-us`, `/blog` and the "What should you burn on a log-burning stove?" post) use the designer's templates. Pages pick a design with the **Template** select in the sidebar and are built from the "(redesign)" layout blocks. Shared copy (trust strip, "Help me choose", quote form panel, rating) is in **Site settings → Redesign**; the two quote forms are form-builder forms ("Help me choose", "Quote request").
+
+- Template CSS: `public/design/css/<template>.css`, ported from the designer's `*.dc.html` files and scoped to `.tpl-<template>`. Design images: `public/design/home`.
+- Content: `scripts/design/content.ts` → `npm run design:build` → `src/migrations/data/design-content.json`, loaded by the data migration `20261202_120000_design_content` (uploads the images to Media and updates the pages, post, reviews, forms and globals; safe to re-run). Edits made in /admin afterwards are not overwritten unless that migration is run again.
+- Other pages keep their content and blocks, inside the redesign header and footer.
+
 ## Deploying (Vercel)
 
 The repo includes `vercel.json`, which builds with `scripts/vercel-build.sh` in the London region (`lhr1`). That script runs migrations, imports content when `SEED_ON_BUILD=1`, then runs `next build`.
