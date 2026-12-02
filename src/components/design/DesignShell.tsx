@@ -4,6 +4,8 @@ import { getGlobals } from '@/lib/payload'
 import type { Media } from '@/payload-types'
 import { media as asMedia, mediaUrl } from '@/lib/utils'
 
+import { ConsentBanner, CookieSettingsButton } from '@/components/tracking/ConsentBanner'
+
 import { DesignHeader, type DNav } from './DesignHeader'
 import { IPhone, ISocial } from './icons'
 import { A, Br, starText, telOf } from './ui'
@@ -11,7 +13,7 @@ import { A, Br, starText, telOf } from './ui'
 export type Template = 'main' | 'services' | 'location' | 'about' | 'contact' | 'bloghub' | 'blogpost'
 
 /** Bump when public/design/css changes so browsers fetch the new file. */
-const CSS_VERSION = '7'
+const CSS_VERSION = '9'
 
 /** The design's stylesheet for one template (scoped to .tpl-<name>); React hoists it into <head>. */
 export function TemplateCss({ template }: { template: Template }) {
@@ -55,16 +57,24 @@ async function Footer({ template }: { template: Template }) {
   const flow = template !== 'main'
   const { footer, settings } = await getGlobals()
   const logo = asMedia(settings.logoLight) as Media | null
-  const phone = footer.phone || settings.phone || ''
-  const email = footer.email || settings.email || ''
-  const address = footer.address || settings.address || ''
+  // One source for contact details: Site settings (the footer's own fields are no longer used)
+  const phone = settings.phone || ''
+  const email = settings.email || ''
+  const address = settings.address || ''
+  const groups = (footer.linkGroups || []).filter((g) => g.links?.length)
   return (
     <footer className="ft">
       <div className="wrap">
         <div className="ft-grid">
           <div>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={logo?.url ? mediaUrl(logo.url) : '/theme/logo.svg'} alt={settings.siteName || 'Burning Desires'} style={{ width: 182, height: 'auto' }} />
+            <img
+              src={logo?.url ? mediaUrl(logo.url) : '/theme/logo.svg'}
+              alt={settings.siteName || 'Burning Desires'}
+              style={{ width: 182, height: 'auto' }}
+              loading="lazy"
+              decoding="async"
+            />
             {footer.tagline ? (
               <p style={{ marginTop: 12, fontFamily: "'Cormorant Garamond', serif", fontWeight: 600, fontSize: 24, lineHeight: '28.6px', color: '#FFFFFF' }}>{footer.tagline}</p>
             ) : null}
@@ -74,7 +84,7 @@ async function Footer({ template }: { template: Template }) {
           </div>
           {(footer.menus || []).map((m, i) => (
             <nav key={m.id || m.title} aria-label={i === 0 ? 'Footer menu' : m.title}>
-              <h3>{m.title}</h3>
+              <h2 className="ft-h">{m.title}</h2>
               <ul>
                 {(m.links || []).map((l) => (
                   <li key={l.id || l.url + l.label}>
@@ -85,7 +95,7 @@ async function Footer({ template }: { template: Template }) {
             </nav>
           ))}
           <div>
-            <h3>{footer.contactHeading || 'Contact'}</h3>
+            <h2 className="ft-h">{footer.contactHeading || 'Contact'}</h2>
             {address ? (
               <p style={{ lineHeight: '24px' }}>
                 <Br text={address} />
@@ -121,7 +131,7 @@ async function Footer({ template }: { template: Template }) {
                 : badgePos[i] || { position: 'relative', display: 'block', marginTop: 12 }
               const imgStyle: CSSProperties = a.stars ? (flow ? { width: 'auto', height: 22 } : { width: 71, height: 'auto' }) : a.url ? { width: '100%', height: '100%' } : pos
               // eslint-disable-next-line @next/next/no-img-element
-              const img = <img src={mediaUrl(m.url)} alt={m.alt || ''} style={imgStyle} />
+              const img = <img src={mediaUrl(m.url)} alt={m.alt || ''} style={imgStyle} loading="lazy" decoding="async" />
               const stars = a.stars ? (
                 <span className="gstars" aria-hidden="true" style={flow ? undefined : { fontSize: 14 }}>
                   {starText(settings.googleRating)}
@@ -138,6 +148,22 @@ async function Footer({ template }: { template: Template }) {
             })}
           </div>
         </div>
+        {groups.length ? (
+          <div className="ft-groups">
+            {groups.map((g) => (
+              <nav key={g.id || g.title} aria-label={g.title} className="ft-group">
+                <h2 className="ft-h">{g.title}</h2>
+                <ul>
+                  {(g.links || []).map((l) => (
+                    <li key={l.id || l.url}>
+                      <A href={l.url}>{l.label}</A>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            ))}
+          </div>
+        ) : null}
         <div className="ft-bot">
           <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
             <span style={{ fontWeight: 700, color: '#FFFFFF', fontSize: 16 }}>{footer.followHeading || 'Follow us'}</span>
@@ -147,11 +173,26 @@ async function Footer({ template }: { template: Template }) {
               </a>
             ))}
           </div>
-          <p style={{ fontSize: 14, lineHeight: '22.4px', color: '#A39A90' }}>{footer.copyright}</p>
+          <div className="ft-legal">
+            {(footer.legalLinks || []).map((l) => (
+              <A key={l.id || l.url} href={l.url}>
+                {l.label}
+              </A>
+            ))}
+            {settings.consent?.settingsLinkLabel ? <CookieSettingsButton label={settings.consent.settingsLinkLabel} /> : null}
+            <p style={{ fontSize: 14, lineHeight: '22.4px', color: '#A39A90' }}>{footer.copyright}</p>
+          </div>
         </div>
       </div>
     </footer>
   )
+}
+
+async function Consent() {
+  const { settings } = await getGlobals()
+  const c = settings.consent
+  if (!c) return null
+  return <ConsentBanner copy={c} />
 }
 
 async function MobileBar() {
@@ -184,9 +225,12 @@ export async function DesignShell({ template, children, full }: { template: Temp
       <div className={cls}>
         <TemplateCss template={template} />
         <DesignHeader {...hp} />
-        <main className="v3">{children}</main>
+        <main className="v3" id="main" tabIndex={-1}>
+          {children}
+        </main>
         <Footer template={template} />
         <MobileBar />
+        <Consent />
       </div>
     )
   }
@@ -200,6 +244,7 @@ export async function DesignShell({ template, children, full }: { template: Temp
       <div className={cls}>
         <Footer template={template} />
         <MobileBar />
+        <Consent />
       </div>
     </>
   )

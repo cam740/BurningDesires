@@ -85,23 +85,23 @@ export function AreaPage({ doc, crumbs, settings }: { doc: Location; crumbs: Cru
             <div className="wrap">
               <div className="show-grid">
                 {b.mapEmbedUrl ? (
-                  <iframe src={b.mapEmbedUrl} title="Map" className="area-map" loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen />
+                  <iframe src={b.mapEmbedUrl} title={`Map: ${settings.siteName || 'Burning Desires'} showroom`} className="area-map" loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen />
                 ) : null}
                 <div className="info">
                   <div className="icard">
                     <div>
                       {b.contactLabel ? <h3>{b.contactLabel}</h3> : null}
-                      {b.phone ? (
+                      {settings.phone ? (
                         <p>
-                          <a href={telHref(b.phone)} className="area-tel">
+                          <a href={telHref(settings.phone)} className="area-tel">
                             <IPhone />
-                            {b.phone}
+                            {settings.phone}
                           </a>
                         </p>
                       ) : null}
-                      {b.email ? (
-                        <a className="lnk" href={`mailto:${b.email}`} style={{ fontSize: 16 }}>
-                          {b.email}
+                      {settings.email ? (
+                        <a className="lnk" href={`mailto:${settings.email}`} style={{ fontSize: 16 }}>
+                          {settings.email}
                         </a>
                       ) : null}
                       {b.link ? <DLink className="btn" link={b.link} style={{ marginTop: 16 }} /> : null}

@@ -2,7 +2,7 @@ import { CMSLink } from '@/components/CMSLink'
 import { GoogleG, Star } from '@/components/Icons'
 import { hasContent, RichText } from '@/components/RichText'
 import type { Review, ReviewsBlock } from '@/payload-types'
-import { getReviews } from '@/lib/payload'
+import { getReviews, visibleReviews } from '@/lib/payload'
 
 import { Lines } from './shared'
 import { TrackSlider } from './TrackSlider'
@@ -33,7 +33,7 @@ const Card = ({ r }: { r: Review }) => (
 )
 
 export async function Reviews({ block }: { block: ReviewsBlock }) {
-  const picked = (block.reviews || []).filter((r): r is Review => typeof r === 'object' && r !== null)
+  const picked = visibleReviews((block.reviews || []).filter((r): r is Review => typeof r === 'object' && r !== null))
   const reviews = picked.length ? picked : await getReviews()
   if (!reviews.length) return null
   return (

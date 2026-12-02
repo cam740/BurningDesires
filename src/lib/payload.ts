@@ -75,9 +75,12 @@ export const getLatestPosts = cache(async (limit = 3, exclude?: number | string)
   return res.docs
 })
 
+/** Reviews ticked "Show on site". */
+export const visibleReviews = <T extends { showOnSite?: boolean | null }>(r: T[]) => r.filter((x) => x.showOnSite !== false)
+
 export const getReviews = cache(async () => {
   const payload = await getPayloadClient()
-  const res = await payload.find({ collection: 'reviews', depth: 0, limit: 12, sort: 'createdAt' })
+  const res = await payload.find({ collection: 'reviews', depth: 0, limit: 12, sort: 'createdAt', where: { showOnSite: { not_equals: false } } })
   return res.docs
 })
 

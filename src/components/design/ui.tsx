@@ -5,7 +5,7 @@ import { Fragment, type CSSProperties } from 'react'
 
 import { converters as baseConverters } from '@/components/RichText'
 import type { Media } from '@/payload-types'
-import { media as asMedia, mediaUrl } from '@/lib/utils'
+import { media as asMedia, mediaUrl, telHref } from '@/lib/utils'
 
 export { A, DLink } from './links'
 
@@ -66,6 +66,27 @@ export const bgUrl = (resource: unknown, width = 1920) => {
   const src = mediaUrl(m.url)
   if (src.endsWith('.svg')) return src
   return getImageProps({ src, alt: '', width: m.width || width, height: m.height || 1080, sizes: '100vw' }).props.src
+}
+
+/** Props for a full-bleed hero photo <img> (responsive srcset, high fetch priority, eager). */
+export const heroImg = (resource: unknown) => {
+  const m = asMedia(resource) as Media | null
+  if (!m?.url) return null
+  const src = mediaUrl(m.url)
+  if (src.endsWith('.svg')) return { src, fetchPriority: 'high' as const, loading: 'eager' as const }
+  const { props } = getImageProps({
+    src,
+    alt: '',
+    width: m.width || 1920,
+    height: m.height || 1080,
+    sizes: '100vw',
+    fetchPriority: 'high',
+    loading: 'eager',
+  })
+  const { alt: _alt, style: _style, ...rest } = props
+  void _alt
+  void _style
+  return rest
 }
 
 const checksConverters: JSXConvertersFunction = (args) => {
@@ -131,4 +152,5 @@ export const starText = (rating?: number | null) => {
   return '★'.repeat(r) + '☆'.repeat(5 - r)
 }
 
-export const telOf = (phone?: string | null) => `tel:+44${(phone || '').replace(/\s+/g, '').replace(/^0/, '')}`
+/** tel: link for a displayed phone number (see telHref). */
+export const telOf = (phone?: string | null) => telHref(phone)

@@ -21,14 +21,15 @@ import type {
   Review,
   Setting,
 } from '@/payload-types'
-import { getLatestPosts, getReviews } from '@/lib/payload'
-import { media as asMedia, mediaUrl } from '@/lib/utils'
+import { getLatestPosts, getReviews, visibleReviews } from '@/lib/payload'
+import { media as asMedia, instagramReady, mediaUrl } from '@/lib/utils'
 
 import type { Crumb } from '@/components/blocks/shared'
 
 import { HelpMeChoose, type HmcCopy, QuoteForm } from './Forms'
+import { HeroFireMedia } from './HeroFire'
 import { IArrow, IChev, IGoogle, IPin } from './icons'
-import { A, bgUrl, Br, DImg, DLink, DRich, starText, telOf } from './ui'
+import { A, Br, DImg, DLink, DRich, heroImg, starText, telOf } from './ui'
 
 /** swapHero: location pages put the place name in a small H1 and the eyebrow line in the big display type. */
 export type Ctx = { settings: Setting; crumbs: Crumb[]; title: string; swapHero?: boolean }
@@ -205,21 +206,20 @@ export function DHero({ block, ctx, lead }: { block: DHeroBlock; ctx: Ctx; lead?
   const home = block.style === 'home'
   const swap = Boolean(ctx.swapHero && !home && block.eyebrow)
   const fire = block.background === 'fire'
-  const bg = !fire ? bgUrl(block.image) : null
+  const bg = !fire ? heroImg(block.image) : null
+  // The photo is an <img> (LCP: high fetch priority, responsive) behind the text, styled like the
+  // template's cover background; the template's default CSS background is switched off.
   const style = {
     '--hero-tint': 'rgba(26,23,21,0)',
-    ...(bg ? { backgroundImage: `url('${bg}')`, backgroundPosition: block.imagePosition || 'center' } : {}),
+    ...(bg ? { backgroundImage: 'none' } : {}),
   } as CSSProperties
   return (
     <section className={[home ? 'hero h3' : 'hero short h3', block.overlay && 'ov', block.textColor === 'light' && 'light'].filter(Boolean).join(' ')} style={style}>
-      {fire ? (
-        <div className="hero-media" aria-hidden="true">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className="hm-still" src="/design/home/hero-fire-poster.jpg" alt="" fetchPriority="high" />
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className="hm-fire" src="/design/home/hero-fire.webp" alt="" />
-        </div>
+      {bg ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img {...bg} alt="" aria-hidden="true" className="hero-bg" style={{ objectPosition: block.imagePosition || 'center' }} />
       ) : null}
+      {fire ? <HeroFireMedia poster="/design/home/hero-fire-poster.jpg" /> : null}
       <div className="fx">
         <div className="hero-txt" style={{ left: 142, top: 136 }}>
           {!home && ctx.crumbs.length ? <Crumbs crumbs={ctx.crumbs} last={block.breadcrumbLabel} /> : null}
@@ -253,9 +253,16 @@ export function DHero({ block, ctx, lead }: { block: DHeroBlock; ctx: Ctx; lead?
 }
 
 export async function DReviews({ block, ctx }: { block: DReviewsBlock; ctx: Ctx }) {
-  const picked = (block.reviews || []).filter((r): r is Review => typeof r === 'object' && r !== null)
+  const picked = visibleReviews((block.reviews || []).filter((r): r is Review => typeof r === 'object' && r !== null))
   const reviews = (picked.length ? picked : await getReviews()).slice(0, 3)
   const s = ctx.settings
+  // No review is ticked "Show on site": no reviews section (the trust strip stays on its own)
+  if (!reviews.length)
+    return block.showTrust ? (
+      <section className="trust-only">
+        <TrustFlow settings={s} />
+      </section>
+    ) : null
   return (
     <section className="s3" style={{ height: 559 }}>
       <div className="fx">
@@ -274,15 +281,15 @@ export async function DReviews({ block, ctx }: { block: DReviewsBlock; ctx: Ctx 
                   {r.date ? <p className="rev-date">{reviewDate(r.date)}</p> : null}
                 </div>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/design/home/google-g.png" alt="Google review" className="rv3g" />
+                <img src="/design/home/google-g.png" alt="Google review" className="rv3g" loading="lazy" />
               </div>
               <div className="rev-stars" role="img" aria-label={`${r.rating || 5} out of 5 stars`}>
                 {Array.from({ length: r.rating || 5 }).map((_, i) => (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img key={i} src="/design/home/star.png" alt="" />
+                  <img key={i} src="/design/home/star.png" alt="" loading="lazy" />
                 ))}
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img className="vf" src="/design/home/verified.png" alt="" />
+                <img className="vf" src="/design/home/verified.png" alt="" loading="lazy" />
               </div>
               <blockquote>“{r.content}”</blockquote>
             </figure>
@@ -292,7 +299,7 @@ export async function DReviews({ block, ctx }: { block: DReviewsBlock; ctx: Ctx 
           <A className="rv3all" style={{ left: 134.5, top: 347 }} href={s.googleReviewsUrl}>
             <span>{s.reviewsLinkLabel}</span>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/design/home/google.svg" alt="Google" />
+            <img src="/design/home/google.svg" alt="Google" loading="lazy" />
             <span className="gstars" aria-hidden="true">
               {starText(s.googleRating)}
             </span>
@@ -413,7 +420,13 @@ export function DBrands({ block }: { block: DBrandsBlock }) {
           return (
             <A key={l.id || i} className="logo3" style={logoPos[i] || { left: 461 + i * 210, top: 100 }} href={l.url}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={m?.url ? mediaUrl(m.url) : ''} alt={m?.alt || ''} style={{ width: m?.width || undefined, height: m?.height || undefined }} />
+              <img
+                src={m?.url ? mediaUrl(m.url) : ''}
+                alt={m?.alt || ''}
+                style={{ width: m?.width || undefined, height: m?.height || undefined }}
+                loading="lazy"
+                decoding="async"
+              />
             </A>
           )
         })}
@@ -1046,6 +1059,7 @@ export async function DBlog({ block, ctx, exclude }: { block: DBlogBlock; ctx: C
 export function DInstagram({ block, ctx }: { block: DInstagramBlock; ctx: Ctx }) {
   const ig = ctx.settings.instagram
   const images = (ig?.images || []).filter((i) => i.image && typeof i.image === 'object').slice(0, 7)
+  if (!instagramReady(ig?.images)) return null
   return (
     <section className="s3" style={{ height: 366 }}>
       <div className="fx">
@@ -1061,7 +1075,7 @@ export function DInstagram({ block, ctx }: { block: DInstagramBlock; ctx: Ctx })
           <div className="insta">
             {images.map((img, i) => (
               <A key={img.id || i} href={img.url || ig?.url}>
-                <DImg resource={img.image} className="cover" sizes="160px" alt={(img.image as Media).alt || 'Instagram post'} />
+                <DImg resource={img.image} className="cover" sizes="160px" alt={(img.image as Media).alt || ''} />
               </A>
             ))}
           </div>

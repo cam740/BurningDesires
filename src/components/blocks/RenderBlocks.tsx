@@ -76,7 +76,7 @@ export function RenderBlocks({
           case 'formBlock':
             return <FormBlock key={key} block={block} />
           case 'locationShowroom':
-            return <LocationShowroom key={key} block={block} />
+            return <LocationShowroom key={key} block={block} settings={settings} />
           case 'map':
             return <MapEmbed key={key} block={block} />
           case 'video':

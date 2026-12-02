@@ -12,6 +12,7 @@ import type {
   TextBlockType,
   TwoColumnBlock,
   TwoColumnRepeaterBlock,
+  Setting,
   VideoBlock,
 } from '@/payload-types'
 import { cn, media, telHref, youtubeId } from '@/lib/utils'
@@ -217,7 +218,7 @@ export function MapEmbed({ block }: { block: MapBlock }) {
     <section className="u-sec-tight bg-cream">
       <div className="u-wrap">
         <div className="h-[380px] w-full overflow-hidden border border-line bg-panel md:h-[520px]">
-          <iframe src={block.embedUrl} title="Map" className="h-full w-full border-0" loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen />
+          <iframe src={block.embedUrl} title="Map of the Burning Desires showroom" className="h-full w-full border-0" loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen />
         </div>
       </div>
     </section>
@@ -314,7 +315,8 @@ export function TwoColumn({ block }: { block: TwoColumnBlock }) {
               <h2 className={cn('mb-4 whitespace-pre-line font-display text-[38px] leading-[0.98] md:text-[52px]', dark ? 'text-white' : 'text-ink')}>{block.eyebrow}</h2>
             ) : null}
             <Lines
-              as="h3"
+              // A heading under an eyebrow H2 is a sub-heading; on its own it is the section's H2
+              as={block.eyebrow ? 'h3' : 'h2'}
               text={block.heading}
               className={cn(
                 'mb-6 block font-display',
@@ -372,7 +374,10 @@ export function TwoColumnRepeater({ block }: { block: TwoColumnRepeaterBlock }) 
 }
 
 /** Showroom: photograph beside the map and contact cards (the redesign's "Visit our showroom"). */
-export function LocationShowroom({ block }: { block: LocationShowroomBlock }) {
+export function LocationShowroom({ block, settings }: { block: LocationShowroomBlock; settings: Setting }) {
+  // Contact details always come from Site settings (one source for the whole site)
+  const phone = settings.phone
+  const email = settings.email
   const card = 'bg-panel px-6 py-6'
   return (
     <section className="u-sec-tight bg-cream">
@@ -384,22 +389,22 @@ export function LocationShowroom({ block }: { block: LocationShowroomBlock }) {
           <div className="flex flex-col gap-4">
             {block.mapEmbedUrl ? (
               <div className="h-[260px] w-full overflow-hidden bg-panel md:h-[300px]">
-                <iframe src={block.mapEmbedUrl} title="Map" className="h-full w-full border-0" loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen />
+                <iframe src={block.mapEmbedUrl} title={`Map: ${settings.siteName || 'Burning Desires'} showroom`} className="h-full w-full border-0" loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen />
               </div>
             ) : null}
             <div className={card}>
               {block.contactLabel ? <p className="text-[18px] font-bold text-ink">{block.contactLabel}</p> : null}
               <div className="mt-2 flex flex-col gap-1">
-                {block.phone ? (
-                  <a href={telHref(block.phone)} className="inline-flex items-center gap-2 text-[22px] font-bold text-ink hover:text-bronze">
+                {phone ? (
+                  <a href={telHref(phone)} className="inline-flex items-center gap-2 text-[22px] font-bold text-ink hover:text-bronze">
                     <PhoneSolid className="h-[18px] w-[18px]" />
-                    {block.phone}
+                    {phone}
                   </a>
                 ) : null}
-                {block.email ? (
-                  <a href={`mailto:${block.email}`} className="inline-flex items-center gap-2 break-all font-semibold text-bronze underline underline-offset-[3px] hover:text-ink">
+                {email ? (
+                  <a href={`mailto:${email}`} className="inline-flex items-center gap-2 break-all font-semibold text-bronze underline underline-offset-[3px] hover:text-ink">
                     <Mail className="h-[18px] w-[18px] flex-none" />
-                    {block.email}
+                    {email}
                   </a>
                 ) : null}
               </div>

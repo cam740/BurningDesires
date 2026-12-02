@@ -3,6 +3,7 @@ import { Media } from '@/components/Media'
 import { hasContent, RichText } from '@/components/RichText'
 import type { HeroBlock, PageHeaderBlock, Setting } from '@/payload-types'
 import { CategoryHero } from '@/components/design/CategoryHero'
+import { HeroFireMedia } from '@/components/design/HeroFire'
 import type { Ctx as DCtx } from '@/components/design/blocks'
 import { cn, media } from '@/lib/utils'
 
@@ -11,14 +12,7 @@ import { Breadcrumbs, type Crumb, Lines, TrustBar } from './shared'
 
 /** The redesign's animated hero background: a still poster with a looping fire placed over the fireplace. */
 export function HeroFire() {
-  return (
-    <div className="hero-media" aria-hidden>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img className="hm-still" src="/design/hero-fire-poster.jpg" alt="" fetchPriority="high" />
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img className="hm-fire" src="/design/hero-fire.webp" alt="" />
-    </div>
-  )
+  return <HeroFireMedia poster="/design/hero-fire-poster.jpg" />
 }
 
 /** Left-to-right wash that keeps hero text readable over photography. */
@@ -107,7 +101,8 @@ export function PageHeader({ block, crumbs, ctx }: { block: PageHeaderBlock; cru
       </span>
       <span className="flex flex-col pt-4">
         {block.cardEyebrow ? <p className="order-2 mt-1 text-[14px] text-muted">{block.cardEyebrow}</p> : null}
-        <h3 className="order-1 font-display text-[26px] leading-[1.08] text-ink transition-colors group-hover:text-bronze md:text-[28px]">{c.title}</h3>
+        {/* Sub-category cards follow the page H1 directly, so they are the page's H2s */}
+        <h2 className="order-1 font-display text-[26px] leading-[1.08] text-ink transition-colors group-hover:text-bronze md:text-[28px]">{c.title}</h2>
         <span className="u-lnk order-3 mt-2 text-[15px]">{c.link?.label || 'View Category'}</span>
       </span>
     </CMSLink>

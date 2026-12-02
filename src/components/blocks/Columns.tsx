@@ -20,7 +20,7 @@ const lgCols: Record<string, string> = {
  * Image card from the redesign ("Fireplaces and stoves for every home"): photograph,
  * serif title underneath and a text link. "Text only" items are a centred title + button.
  */
-function ImageCard({ item, cols }: { item: Item; cols: string }) {
+function ImageCard({ item, cols, level = 'h3' }: { item: Item; cols: string; level?: 'h2' | 'h3' }) {
   if (item.style === 'content') {
     return (
       <div className="u-card flex h-full flex-col items-start justify-center px-6 py-10 md:px-10">
@@ -45,7 +45,7 @@ function ImageCard({ item, cols }: { item: Item; cols: string }) {
         {item.badge ? <span className="u-pill absolute left-4 top-4 z-10 !bg-ink !text-sand">{item.badge}</span> : null}
       </span>
       <span className="block pt-4">
-        <Lines as="h3" text={item.heading} className="block font-display text-[24px] leading-[1.08] text-ink transition-colors group-hover:text-bronze md:text-[28px]" />
+        <Lines as={level} text={item.heading} className="block font-display text-[24px] leading-[1.08] text-ink transition-colors group-hover:text-bronze md:text-[28px]" />
         {item.link?.label ? <span className="u-lnk mt-1 text-[15px]">{item.link.label}</span> : null}
       </span>
     </>
@@ -135,7 +135,8 @@ export function Columns({ block }: { block: ColumnsBlock }) {
   }
 
   // Image cards are rendered twice (phone list or carousel, and the tablet/desktop grid), as before
-  const cards = items.map((it, i) => <ImageCard key={it.id || i} item={it} cols={cols} />)
+  // Without a section heading the card titles are the section's headings (no H1 → H3 jump)
+  const cards = items.map((it, i) => <ImageCard key={it.id || i} item={it} cols={cols} level={block.heading ? 'h3' : 'h2'} />)
   return (
     <section className={cn('bg-cream', block.removeBottomMargin ? 'pb-6 pt-14 lg:pt-[88px]' : 'u-sec')}>
       <div className="u-wrap">
