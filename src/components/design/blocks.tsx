@@ -189,6 +189,7 @@ const reviewDate = (d?: string | null) =>
 
 export function DHero({ block, ctx, lead }: { block: DHeroBlock; ctx: Ctx; lead?: React.ReactNode }) {
   const home = block.style === 'home'
+  const swap = Boolean(ctx.swapHero && !home && block.eyebrow)
   const fire = block.background === 'fire'
   const bg = !fire ? bgUrl(block.image) : null
   const style = {
@@ -208,7 +209,7 @@ export function DHero({ block, ctx, lead }: { block: DHeroBlock; ctx: Ctx; lead?
       <div className="fx">
         <div className="hero-txt" style={{ left: 142, top: 136 }}>
           {!home && ctx.crumbs.length ? <Crumbs crumbs={ctx.crumbs} last={block.breadcrumbLabel} /> : null}
-          {ctx.swapHero && !home && block.eyebrow ? (
+          {swap ? (
             <>
               <h1 className="eyebrow">{block.heading || ctx.title}</h1>
               <p className="hdisp">
@@ -224,8 +225,13 @@ export function DHero({ block, ctx, lead }: { block: DHeroBlock; ctx: Ctx; lead?
             </>
           )}
           {lead}
+          {swap && block.showRating ? (
+            <div className="gpill-flow">
+              <GooglePill settings={ctx.settings} />
+            </div>
+          ) : null}
         </div>
-        {block.showRating ? <GooglePill settings={ctx.settings} /> : null}
+        {!swap && block.showRating ? <GooglePill settings={ctx.settings} /> : null}
         {block.showHelpMeChoose ? <Hmc settings={ctx.settings} firstStep={block.firstStep} /> : null}
       </div>
     </section>
