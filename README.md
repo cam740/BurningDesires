@@ -82,11 +82,11 @@ Each page, project and area page also has sidebar switches for the "Latest from 
 ## Routes
 
 - `/` and `/[...slug]`: pages by full path. These also serve `/projects/[slug]` and `/locations/[slug]` and fall back to the Redirects collection.
-- `/product/[slug]`, `/blog`, `/blog/[slug]`
-- `/sitemap.xml`, `/robots.txt`
+- `/product/[slug]`, `/blog` (static), `/blog/page/[n]`, `/blog/category/[slug]`, `/blog/[slug]`
+- `/sitemap.xml`, `/robots.txt` (see *Search engines and going live*)
 - `/next/preview?path=…`: draft preview for logged-in editors. The "Preview" button in the admin uses it.
 
-Pages are statically generated and revalidated hourly. Saving in the CMS revalidates the affected paths straight away. Old URLs with a trailing slash redirect to the same path without it.
+Pages are statically generated and revalidated hourly. Saving in the CMS revalidates the affected paths straight away. `src/proxy.ts` redirects old URLs with a trailing slash or capital letters to the lower-case path without the slash in one hop, straight to the final URL when that path is listed in **Redirects** (e.g. `/contact/` → `/contact-us`).
 
 ## Editing content
 
@@ -98,9 +98,12 @@ All visible text, images, links and forms are editable in `/admin`. There are no
 | A case study / an area page | **Projects** / **Area pages** |
 | Product prices, images, warranty text | **Products** |
 | Menus, top bar, header buttons | **Header** |
-| Footer tagline, menus, contact details | **Footer** |
-| Phone, email, address, opening hours, socials, Google rating, Instagram images | **Site settings** |
-| Customer reviews | **Reviews** |
+| Footer tagline, menus, "Areas we cover" / "Our projects" link groups | **Footer** |
+| Phone, email, address, opening hours, socials, Google rating, Instagram images (shown everywhere, including the footer and area pages) | **Site settings** |
+| Business details for search engines (structured data), default share image | **Site settings → SEO** |
+| Cookie banner text, GTM / GA4 / Meta Pixel IDs | **Site settings → Tracking & cookies** |
+| Where enquiries are emailed | **Site settings → Enquiry notification email**, and each form's **Emails** tab |
+| Customer reviews (untick *Show on site* to hide one; with none shown the review sections disappear) | **Reviews** |
 | Form fields and confirmation messages | **Forms**. Submissions are in **Form submissions**. |
 | Old URLs to redirect | **Redirects** |
 
@@ -121,17 +124,56 @@ The repo includes `vercel.json`, which builds with `scripts/vercel-build.sh` in 
 
 1. Connect a **Neon Postgres** database to the project: Vercel → *Storage* → *Create Database* → Neon, in the London region. The app reads `POSTGRES_URL` / `DATABASE_URL` automatically.
 2. Connect a **Vercel Blob** store. Media uploads go there via `BLOB_READ_WRITE_TOKEN`.
-3. Set `PAYLOAD_SECRET`. `NEXT_PUBLIC_SERVER_URL` is optional: it defaults to the Vercel production or branch URL, so set it when you add the custom domain.
+3. Set `PAYLOAD_SECRET`. `NEXT_PUBLIC_SERVER_URL` is optional: it defaults to the Vercel production or branch URL. Public URLs use `NEXT_PUBLIC_SITE_URL` (see the table below).
 4. For the first deploy only, set `SEED_ON_BUILD=1`, plus `SEED_ADMIN_EMAIL` / `SEED_ADMIN_PASSWORD` to create the first admin. The build then imports all content and media (a few minutes). Remove `SEED_ON_BUILD` afterwards.
+
+### Environment variables
+
+| Variable | Where | What it does |
+|---|---|---|
+| `DATABASE_URI` / `POSTGRES_URL` / `DATABASE_URL` | all | Postgres connection |
+| `PAYLOAD_SECRET` | all | Signs admin sessions |
+| `BLOB_READ_WRITE_TOKEN` | Vercel | Media in Vercel Blob (local disk without it) |
+| `NEXT_PUBLIC_SERVER_URL` | optional | Origin Payload's admin/API run on (`serverURL`, CORS, live preview). Defaults to the deployment URL; leave it on the deployment host so `/admin` keeps working on the vercel.app URL |
+| `NEXT_PUBLIC_SITE_URL` | Production | Public origin for canonicals, og:url, `metadataBase`, the sitemap, robots.txt and JSON-LD, e.g. `https://burningdesires.co.uk`. Falls back to the deployment URL; a Vercel production build without it prints a warning |
+| `SITE_INDEXABLE` | Production, **at launch only** | `true` lets search engines index the site and loads GTM/GA4/Meta Pixel. Anything else (unset) = staging: see below |
+| `RESEND_API_KEY` | Production | Sends enquiry notification emails through [Resend](https://resend.com). Without it emails are only logged to the server console |
+| `EMAIL_FROM` | Production | Sender address for those emails (default `noreply@burningdesires.co.uk`); the domain must be verified in Resend. Replies go to the visitor's email address |
+
+### Enquiry emails
+
+Every form-builder form (Contact, Book a visit, Project enquiry, Quote request, Help me choose) has one notification email under **Forms → (form) → Emails**: To = the address from **Site settings → Enquiry notification email** at the time migration `20261203_100000_enquiry_emails` ran, subject "New enquiry: <form title>", and a table of every submitted field (`{{*:table}}`). Change the address on each form, or add more emails (cc, a copy to the visitor…), in the admin.
+
+### Search engines and going live
+
+Until `SITE_INDEXABLE=true` is set, the site cannot be indexed even if Vercel's login protection is turned off or a share link leaks:
+
+- `robots.txt` is `User-agent: *` / `Disallow: /` with no `Sitemap:` line (`/sitemap.xml` still works for reviewers);
+- every response (pages, sitemap, images, files) carries `X-Robots-Tag: noindex, nofollow` (`next.config.ts` `headers()`, decided at build time);
+- every page has `<meta name="robots" content="noindex, nofollow">` (root layout and `buildMetadata()`, so no page can switch itself back to index);
+- Google Tag Manager, GA4 and the Meta Pixel do **not** load, so reviewers' visits never reach the real analytics or ad accounts. The cookie banner still shows. To test the tags on staging, open any page with `?debug-tracking=1` (remembered for the browser session; `?debug-tracking=0` turns it off).
+
+With `SITE_INDEXABLE=true` the site behaves normally: robots.txt allows `/` (disallowing `/admin`, `/api`, `/next`) with a `Sitemap:` line on `NEXT_PUBLIC_SITE_URL`, pages with *Hide from search engines (noindex)* stay noindex, and the tags load (Google Consent Mode v2 defaults to denied; the Meta Pixel loads only after marketing consent; the visitor's choice is kept in the first-party `bd_consent` cookie).
+
+**Going live checklist**
+
+1. In Vercel → Settings → Environment Variables (Production): set `SITE_INDEXABLE=true`, check `NEXT_PUBLIC_SITE_URL=https://burningdesires.co.uk`, and set `RESEND_API_KEY` / `EMAIL_FROM`.
+2. Move the domains (`burningdesires.co.uk`, `www`) to this project, then redeploy production (environment variables are read at build time).
+3. Verify:
+   ```bash
+   curl -sI https://burningdesires.co.uk/ | grep -i x-robots-tag     # nothing (no noindex header)
+   curl -s https://burningdesires.co.uk/robots.txt                     # Allow: / … Sitemap: https://burningdesires.co.uk/sitemap.xml
+   curl -s https://burningdesires.co.uk/ | grep -o '<meta name="robots"[^>]*>'   # nothing
+   curl -s https://burningdesires.co.uk/ | grep -o 'rel="canonical" href="[^"]*"'
+   ```
+4. Submit the sitemap in Google Search Console and check GTM's preview mode against the live site.
 
 Schema changes: edit the config locally (dev pushes the schema automatically), then run `npx payload migrate:create <name>` and commit the migration in `src/migrations`.
 
 ## Not carried over
 
 - **Shop checkout.** The live product pages had an "Add to cart" button. The rebuild has no cart or payments; each product has an "Enquire now" button that links to the contact page (set in Site settings → Product pages).
-- **Form notification emails.** Submissions are stored in Payload. Add an email adapter (for example `@payloadcms/email-nodemailer` or Resend) in `payload.config.ts`, then set up emails on each form in the admin.
-- **Cookie consent banner, Google Tag Manager and the Meta pixel.** Add your consent tool and tracking IDs before going live.
 - **The newsletter "Subscribe" box** on the old placeholder blog posts (it had no working back end).
 - **Images that were already missing on the live site** (several carousel slides and the icons in "Why choose…" grids had no image in the old CMS). They show the same grey placeholder / default icon as before; upload images in the admin to fill them.
-- **Instagram feed.** The strip uses the seven static images the old site shipped (linking to placeholder posts). Replace them in Site settings, or add a live feed integration.
-- The ten older blog posts that only had a title and a one-line excerpt are imported as they were (they are hidden from the blog listing because they have no image, as on the live site).
+- **Instagram feed.** The old site shipped seven static images linking to placeholder posts (`instagram.com/p/example1`…). The strip stays hidden until every image in Site settings links to a real post.
+- The ten older blog posts that only had a title and a one-line excerpt: the two with a matching project (Gilpin Hotel, Northcote) are unpublished and redirect to it; the other eight are noindex and out of the sitemap (and hidden from the blog listing because they have no image, as on the live site).
