@@ -11,11 +11,16 @@ import { A, Br, starText, telOf } from './ui'
 export type Template = 'main' | 'services' | 'location' | 'about' | 'contact' | 'bloghub' | 'blogpost'
 
 /** Bump when public/design/css changes so browsers fetch the new file. */
-const CSS_VERSION = '4'
+const CSS_VERSION = '5'
 
 /** The design's stylesheet for one template (scoped to .tpl-<name>); React hoists it into <head>. */
 export function TemplateCss({ template }: { template: Template }) {
-  return <link rel="stylesheet" href={`/design/css/${template}.css?v=${CSS_VERSION}`} precedence="design" />
+  return (
+    <>
+      <link rel="stylesheet" href={`/design/css/${template}.css?v=${CSS_VERSION}`} precedence="design" />
+      <link rel="stylesheet" href={`/design/css/overrides.css?v=${CSS_VERSION}`} precedence="design-overrides" />
+    </>
+  )
 }
 
 async function headerProps() {
