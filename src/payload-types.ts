@@ -1507,6 +1507,10 @@ export interface Review {
   rating?: number | null;
   content: string;
   date?: string | null;
+  /**
+   * Untick to hide this review everywhere. When no review is shown, the reviews sections are hidden (the Google rating pill stays).
+   */
+  showOnSite?: boolean | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -4272,6 +4276,7 @@ export interface ReviewsSelect<T extends boolean = true> {
   rating?: T;
   content?: T;
   date?: T;
+  showOnSite?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -4635,13 +4640,16 @@ export interface Footer {
     | null;
   contactHeading?: string | null;
   /**
-   * Defaults to the Site settings phone.
+   * No longer used: the footer shows the Site settings phone.
    */
   phone?: string | null;
   /**
-   * Defaults to the Site settings email.
+   * No longer used: the footer shows the Site settings email.
    */
   email?: string | null;
+  /**
+   * No longer used: the footer shows the Site settings address.
+   */
   address?: string | null;
   hours?:
     | {
@@ -4651,6 +4659,22 @@ export interface Footer {
       }[]
     | null;
   followHeading?: string | null;
+  /**
+   * Extra link lists under the footer columns, e.g. "Areas we cover" and "Our projects".
+   */
+  linkGroups?:
+    | {
+        title: string;
+        links?:
+          | {
+              label: string;
+              url: string;
+              id?: string | null;
+            }[]
+          | null;
+        id?: string | null;
+      }[]
+    | null;
   /**
    * Logos shown in the footer, e.g. Gas Safe, HETAS, Google reviews.
    */
@@ -4680,8 +4704,21 @@ export interface Footer {
 export interface Setting {
   id: number;
   siteName?: string | null;
+  /**
+   * Shown everywhere on the site (header, footer, area pages).
+   */
   phone?: string | null;
+  /**
+   * The one contact email shown everywhere on the site.
+   */
   email?: string | null;
+  /**
+   * Where new enquiries are emailed (each form's "Emails" tab is set to this address by default). Leave empty to use the contact email above.
+   */
+  enquiryEmail?: string | null;
+  /**
+   * One line per row, e.g. "137–141 Garstang Road", "Fulwood", "Preston PR2 3EB".
+   */
   address?: string | null;
   openingHours?: string | null;
   /**
@@ -4709,7 +4746,39 @@ export interface Setting {
       }[]
     | null;
   defaultMetaDescription?: string | null;
+  /**
+   * Share image (og:image) for every page that has no image of its own. 1200×630 or larger works best.
+   */
   defaultMetaImage?: (number | null) | Media;
+  /**
+   * Used in the LocalBusiness structured data. Name, phone, logo and social links come from the Company tab; opening hours from the rows below.
+   */
+  business?: {
+    streetAddress?: string | null;
+    addressLocality?: string | null;
+    addressRegion?: string | null;
+    postalCode?: string | null;
+    latitude?: number | null;
+    longitude?: number | null;
+    openingHours?:
+      | {
+          days: ('Monday' | 'Tuesday' | 'Wednesday' | 'Thursday' | 'Friday' | 'Saturday' | 'Sunday')[];
+          /**
+           * 24h, e.g. 09:00
+           */
+          opens?: string | null;
+          /**
+           * 24h, e.g. 17:00
+           */
+          closes?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+    /**
+     * Towns and counties served, one per line.
+     */
+    areaServed?: string | null;
+  };
   latestPostsHeading?: string | null;
   blog?: {
     heading?: string | null;
@@ -4723,11 +4792,14 @@ export interface Setting {
     heading?: string | null;
     handle?: string | null;
     url?: string | null;
+    /**
+     * The Instagram strip is only shown when EVERY row links to a real post (https://www.instagram.com/p/… or /reel/…). Placeholder links such as instagram.com/p/example1 hide the whole strip.
+     */
     images?:
       | {
           image: number | Media;
           /**
-           * Link to the Instagram post.
+           * Link to the Instagram post, e.g. https://www.instagram.com/p/AbC123xyz/
            */
           url?: string | null;
           id?: string | null;
@@ -4826,6 +4898,29 @@ export interface Setting {
    * Google Maps link for "Get directions".
    */
   mapUrl?: string | null;
+  gtmId?: string | null;
+  ga4Id?: string | null;
+  metaPixelId?: string | null;
+  consent?: {
+    heading?: string | null;
+    text?: string | null;
+    acceptLabel?: string | null;
+    rejectLabel?: string | null;
+    manageLabel?: string | null;
+    saveLabel?: string | null;
+    necessaryLabel?: string | null;
+    necessaryText?: string | null;
+    analyticsLabel?: string | null;
+    analyticsText?: string | null;
+    marketingLabel?: string | null;
+    marketingText?: string | null;
+    policyLabel?: string | null;
+    policyUrl?: string | null;
+    /**
+     * Footer link that reopens the banner.
+     */
+    settingsLinkLabel?: string | null;
+  };
   notFound?: {
     heading?: string | null;
     text?: string | null;
@@ -4917,6 +5012,19 @@ export interface FooterSelect<T extends boolean = true> {
         id?: T;
       };
   followHeading?: T;
+  linkGroups?:
+    | T
+    | {
+        title?: T;
+        links?:
+          | T
+          | {
+              label?: T;
+              url?: T;
+              id?: T;
+            };
+        id?: T;
+      };
   accreditations?:
     | T
     | {
@@ -4945,6 +5053,7 @@ export interface SettingsSelect<T extends boolean = true> {
   siteName?: T;
   phone?: T;
   email?: T;
+  enquiryEmail?: T;
   address?: T;
   openingHours?: T;
   logo?: T;
@@ -4967,6 +5076,25 @@ export interface SettingsSelect<T extends boolean = true> {
       };
   defaultMetaDescription?: T;
   defaultMetaImage?: T;
+  business?:
+    | T
+    | {
+        streetAddress?: T;
+        addressLocality?: T;
+        addressRegion?: T;
+        postalCode?: T;
+        latitude?: T;
+        longitude?: T;
+        openingHours?:
+          | T
+          | {
+              days?: T;
+              opens?: T;
+              closes?: T;
+              id?: T;
+            };
+        areaServed?: T;
+      };
   latestPostsHeading?: T;
   blog?:
     | T
@@ -5068,6 +5196,28 @@ export interface SettingsSelect<T extends boolean = true> {
   blogPageTitle?: T;
   reviewsHeading?: T;
   mapUrl?: T;
+  gtmId?: T;
+  ga4Id?: T;
+  metaPixelId?: T;
+  consent?:
+    | T
+    | {
+        heading?: T;
+        text?: T;
+        acceptLabel?: T;
+        rejectLabel?: T;
+        manageLabel?: T;
+        saveLabel?: T;
+        necessaryLabel?: T;
+        necessaryText?: T;
+        analyticsLabel?: T;
+        analyticsText?: T;
+        marketingLabel?: T;
+        marketingText?: T;
+        policyLabel?: T;
+        policyUrl?: T;
+        settingsLinkLabel?: T;
+      };
   notFound?:
     | T
     | {

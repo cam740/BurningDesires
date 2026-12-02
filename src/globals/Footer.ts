@@ -45,11 +45,28 @@ export const Footer: GlobalConfig = {
         {
           type: 'row',
           fields: [
-            { name: 'phone', type: 'text', admin: { description: 'Defaults to the Site settings phone.' } },
-            { name: 'email', type: 'text', admin: { description: 'Defaults to the Site settings email.' } },
+            {
+              name: 'phone',
+              type: 'text',
+              admin: { hidden: true, description: 'No longer used: the footer shows the Site settings phone.' },
+            },
+            {
+              name: 'email',
+              type: 'text',
+              admin: { hidden: true, description: 'No longer used: the footer shows the Site settings email.' },
+            },
           ],
         },
-        { name: 'address', type: 'textarea' },
+        {
+          name: 'address',
+          type: 'textarea',
+          admin: { hidden: true, description: 'No longer used: the footer shows the Site settings address.' },
+        },
+        {
+          type: 'ui',
+          name: 'contactNote',
+          admin: { components: { Field: '/components/admin/Note#SettingsNote' } },
+        },
         {
           name: 'hours',
           type: 'array',
@@ -57,6 +74,32 @@ export const Footer: GlobalConfig = {
           fields: [{ type: 'row', fields: [{ name: 'label', type: 'text' }, { name: 'value', type: 'text' }] }],
         },
         { name: 'followHeading', type: 'text', defaultValue: 'Follow us' },
+      ],
+    },
+    {
+      name: 'linkGroups',
+      type: 'array',
+      labels: { singular: 'Link group', plural: 'Link groups' },
+      admin: {
+        description: 'Extra link lists under the footer columns, e.g. "Areas we cover" and "Our projects".',
+        initCollapsed: true,
+      },
+      fields: [
+        { name: 'title', type: 'text', required: true },
+        {
+          name: 'links',
+          type: 'array',
+          dbName: 'footer_link_group_links',
+          fields: [
+            {
+              type: 'row',
+              fields: [
+                { name: 'label', type: 'text', required: true },
+                { name: 'url', type: 'text', required: true },
+              ],
+            },
+          ],
+        },
       ],
     },
     {

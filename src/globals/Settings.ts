@@ -23,11 +23,20 @@ export const Settings: GlobalConfig = {
               type: 'row',
               fields: [
                 { name: 'siteName', type: 'text', defaultValue: 'Burning Desires' },
-                { name: 'phone', type: 'text' },
-                { name: 'email', type: 'text' },
+                { name: 'phone', type: 'text', admin: { description: 'Shown everywhere on the site (header, footer, area pages).' } },
+                { name: 'email', type: 'text', admin: { description: 'The one contact email shown everywhere on the site.' } },
               ],
             },
-            { name: 'address', type: 'textarea' },
+            {
+              name: 'enquiryEmail',
+              type: 'text',
+              label: 'Enquiry notification email',
+              admin: {
+                description:
+                  'Where new enquiries are emailed (each form\'s "Emails" tab is set to this address by default). Leave empty to use the contact email above.',
+              },
+            },
+            { name: 'address', type: 'textarea', admin: { description: 'One line per row, e.g. "137–141 Garstang Road", "Fulwood", "Preston PR2 3EB".' } },
             { name: 'openingHours', type: 'textarea' },
             {
               type: 'row',
@@ -80,7 +89,65 @@ export const Settings: GlobalConfig = {
           label: 'SEO',
           fields: [
             { name: 'defaultMetaDescription', type: 'textarea' },
-            { name: 'defaultMetaImage', type: 'upload', relationTo: 'media' },
+            {
+              name: 'defaultMetaImage',
+              type: 'upload',
+              relationTo: 'media',
+              admin: { description: 'Share image (og:image) for every page that has no image of its own. 1200×630 or larger works best.' },
+            },
+            {
+              name: 'business',
+              type: 'group',
+              label: 'Business details for search engines (structured data)',
+              admin: {
+                description:
+                  'Used in the LocalBusiness structured data. Name, phone, logo and social links come from the Company tab; opening hours from the rows below.',
+              },
+              fields: [
+                {
+                  type: 'row',
+                  fields: [
+                    { name: 'streetAddress', type: 'text' },
+                    { name: 'addressLocality', type: 'text', label: 'Town' },
+                    { name: 'addressRegion', type: 'text', label: 'County' },
+                    { name: 'postalCode', type: 'text' },
+                  ],
+                },
+                {
+                  type: 'row',
+                  fields: [
+                    { name: 'latitude', type: 'number' },
+                    { name: 'longitude', type: 'number' },
+                  ],
+                },
+                {
+                  name: 'openingHours',
+                  type: 'array',
+                  labels: { singular: 'Opening hours row', plural: 'Opening hours' },
+                  fields: [
+                    {
+                      type: 'row',
+                      fields: [
+                        {
+                          name: 'days',
+                          type: 'select',
+                          hasMany: true,
+                          required: true,
+                          options: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'].map((d) => ({ label: d, value: d })),
+                        },
+                        { name: 'opens', type: 'text', admin: { description: '24h, e.g. 09:00' } },
+                        { name: 'closes', type: 'text', admin: { description: '24h, e.g. 17:00' } },
+                      ],
+                    },
+                  ],
+                },
+                {
+                  name: 'areaServed',
+                  type: 'textarea',
+                  admin: { description: 'Towns and counties served, one per line.' },
+                },
+              ],
+            },
           ],
         },
         {
@@ -121,9 +188,13 @@ export const Settings: GlobalConfig = {
                   name: 'images',
                   type: 'array',
                   maxRows: 14,
+                  admin: {
+                    description:
+                      'The Instagram strip is only shown when EVERY row links to a real post (https://www.instagram.com/p/… or /reel/…). Placeholder links such as instagram.com/p/example1 hide the whole strip.',
+                  },
                   fields: [
                     { name: 'image', type: 'upload', relationTo: 'media', required: true },
-                    { name: 'url', type: 'text', admin: { description: 'Link to the Instagram post.' } },
+                    { name: 'url', type: 'text', admin: { description: 'Link to the Instagram post, e.g. https://www.instagram.com/p/AbC123xyz/' } },
                   ],
                 },
               ],
@@ -297,6 +368,73 @@ export const Settings: GlobalConfig = {
                 { name: 'blogPageTitle', type: 'text', admin: { description: 'Blog page H1 (the breadcrumb uses Blog pages → Heading).' } },
                 { name: 'reviewsHeading', type: 'text', defaultValue: 'Hear from our fireplace customers', admin: { description: 'Reviews heading under blog posts.' } },
                 { name: 'mapUrl', type: 'text', admin: { description: 'Google Maps link for "Get directions".' } },
+              ],
+            },
+          ],
+        },
+        {
+          label: 'Tracking & cookies',
+          description:
+            'Google Tag Manager, Google Analytics 4 and the Meta Pixel load only on the live site (SITE_INDEXABLE=true) or with ?debug-tracking=1. Google tags start with consent denied (Consent Mode v2); the Meta Pixel loads only after marketing consent.',
+          fields: [
+            {
+              type: 'row',
+              fields: [
+                { name: 'gtmId', type: 'text', label: 'Google Tag Manager ID', defaultValue: 'GTM-PS7G6BDM' },
+                { name: 'ga4Id', type: 'text', label: 'Google Analytics 4 ID', defaultValue: 'G-DT9H6PY4Z7' },
+                { name: 'metaPixelId', type: 'text', label: 'Meta Pixel ID', defaultValue: '1991365184844472' },
+              ],
+            },
+            {
+              name: 'consent',
+              type: 'group',
+              label: 'Cookie banner',
+              fields: [
+                { name: 'heading', type: 'text', defaultValue: 'We use cookies' },
+                {
+                  name: 'text',
+                  type: 'textarea',
+                  defaultValue:
+                    'We use essential cookies to make this site work. With your consent we also use analytics cookies to understand how the site is used, and marketing cookies to show you relevant adverts.',
+                },
+                {
+                  type: 'row',
+                  fields: [
+                    { name: 'acceptLabel', type: 'text', defaultValue: 'Accept all' },
+                    { name: 'rejectLabel', type: 'text', defaultValue: 'Reject all' },
+                    { name: 'manageLabel', type: 'text', defaultValue: 'Manage choices' },
+                    { name: 'saveLabel', type: 'text', defaultValue: 'Save choices' },
+                  ],
+                },
+                {
+                  type: 'row',
+                  fields: [
+                    { name: 'necessaryLabel', type: 'text', defaultValue: 'Essential' },
+                    { name: 'necessaryText', type: 'text', defaultValue: 'Needed for the site to work. Always on.' },
+                  ],
+                },
+                {
+                  type: 'row',
+                  fields: [
+                    { name: 'analyticsLabel', type: 'text', defaultValue: 'Analytics' },
+                    { name: 'analyticsText', type: 'text', defaultValue: 'Google Analytics, to see which pages are useful.' },
+                  ],
+                },
+                {
+                  type: 'row',
+                  fields: [
+                    { name: 'marketingLabel', type: 'text', defaultValue: 'Marketing' },
+                    { name: 'marketingText', type: 'text', defaultValue: 'Google Ads and Meta (Facebook/Instagram) adverts.' },
+                  ],
+                },
+                {
+                  type: 'row',
+                  fields: [
+                    { name: 'policyLabel', type: 'text', defaultValue: 'Privacy policy' },
+                    { name: 'policyUrl', type: 'text', defaultValue: '/privacy-policy' },
+                    { name: 'settingsLinkLabel', type: 'text', defaultValue: 'Cookie settings', admin: { description: 'Footer link that reopens the banner.' } },
+                  ],
+                },
               ],
             },
           ],

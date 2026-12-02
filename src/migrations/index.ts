@@ -7,6 +7,7 @@ import * as migration_20261202_130000_location_hero_assets from './20261202_1300
 import * as migration_20261202_140000_reupload_missing_blobs from './20261202_140000_reupload_missing_blobs';
 import * as migration_20261202_150000_gas_hero_tiles from './20261202_150000_gas_hero_tiles';
 import * as migration_20261202_160000_location_design_layouts from './20261202_160000_location_design_layouts';
+import * as migration_20261202_205626_audit_fields from './20261202_205626_audit_fields';
 
 export const migrations = [
   {
@@ -32,7 +33,7 @@ export const migrations = [
   {
     up: migration_20261202_120000_design_content.up,
     down: migration_20261202_120000_design_content.down,
-    name: '20261202_120000_design_content'
+    name: '20261202_120000_design_content',
   },
   {
     up: migration_20261202_130000_location_hero_assets.up,
@@ -53,5 +54,10 @@ export const migrations = [
     up: migration_20261202_160000_location_design_layouts.up,
     down: migration_20261202_160000_location_design_layouts.down,
     name: '20261202_160000_location_design_layouts',
+  },
+  {
+    up: migration_20261202_205626_audit_fields.up,
+    down: migration_20261202_205626_audit_fields.down,
+    name: '20261202_205626_audit_fields'
   },
 ];

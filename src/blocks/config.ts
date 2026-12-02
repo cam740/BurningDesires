@@ -343,10 +343,11 @@ export const LocationShowroom: Block = {
       type: 'row',
       fields: [
         { name: 'contactLabel', type: 'text', defaultValue: 'Contact us' },
-        { name: 'phone', type: 'text' },
-        { name: 'email', type: 'text' },
+        { name: 'phone', type: 'text', admin: { hidden: true } },
+        { name: 'email', type: 'text', admin: { hidden: true } },
       ],
     },
+    { name: 'contactNote', type: 'ui', admin: { components: { Field: '/components/admin/Note#SettingsNote' } } },
     link({ name: 'link', label: 'Button' }),
   ],
 }

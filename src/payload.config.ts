@@ -2,6 +2,7 @@ import path from 'path'
 import { fileURLToPath } from 'url'
 
 import { postgresAdapter } from '@payloadcms/db-postgres'
+import { resendAdapter } from '@payloadcms/email-resend'
 import { fields as formFields, formBuilderPlugin } from '@payloadcms/plugin-form-builder'
 import { nestedDocsPlugin } from '@payloadcms/plugin-nested-docs'
 import { redirectsPlugin } from '@payloadcms/plugin-redirects'
@@ -26,11 +27,28 @@ import { Settings } from './globals/Settings'
 import { withRowLabels } from './lib/withRowLabels'
 import { migrations } from './migrations'
 import { getServerURL } from './lib/serverURL'
+import { getSiteURL } from './lib/site'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
 
 const serverURL = getServerURL()
+
+/**
+ * Email: Resend when RESEND_API_KEY is set (enquiry notifications from the form builder).
+ * Without it Payload logs emails to the console instead of sending them.
+ */
+const fromAddress = process.env.EMAIL_FROM || 'noreply@burningdesires.co.uk'
+const email = process.env.RESEND_API_KEY
+  ? resendAdapter({ apiKey: process.env.RESEND_API_KEY, defaultFromAddress: fromAddress, defaultFromName: 'Burning Desires website' })
+  : undefined
+
+/** The visitor's email address from a submission (for Reply-To), if they gave one. */
+const submitterEmail = (data: unknown) => {
+  const rows = ((data as { submissionData?: { field?: string; value?: string }[] })?.submissionData || []) as { field?: string; value?: string }[]
+  const hit = rows.find((r) => /e-?mail/i.test(r.field || '') && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(r.value || ''))
+  return hit?.value
+}
 
 /** Form builder inputs get an optional placeholder, as on the original forms. */
 const withPlaceholder = (block: Block): Block => ({
@@ -56,6 +74,7 @@ export default buildConfig({
   collections: withRowLabels([Pages, Projects, Locations, Products, Posts, Categories, Reviews, Media, Users]),
   globals: withRowLabels([Header, Footer, Settings]),
   editor,
+  ...(email ? { email } : {}),
   db: postgresAdapter({
     // DATABASE_URI locally; on Vercel the Neon integration provides POSTGRES_URL / DATABASE_URL (pooled)
     pool: { connectionString: process.env.DATABASE_URI || process.env.POSTGRES_URL || process.env.DATABASE_URL || '' },
@@ -87,11 +106,12 @@ export default buildConfig({
       ],
       generateTitle: ({ doc }) => (doc?.title ? `${doc.title} | Burning Desires` : 'Burning Desires'),
       generateURL: ({ doc, collectionSlug }) => {
-        if (collectionSlug === 'posts') return `${serverURL}/blog/${doc?.slug}`
-        if (collectionSlug === 'projects') return `${serverURL}/projects/${doc?.slug}`
-        if (collectionSlug === 'locations') return `${serverURL}/locations/${doc?.slug}`
-        if (collectionSlug === 'products') return `${serverURL}/product/${doc?.slug}`
-        return `${serverURL}${doc?.path ?? ''}`
+        const site = getSiteURL()
+        if (collectionSlug === 'posts') return `${site}/blog/${doc?.slug}`
+        if (collectionSlug === 'projects') return `${site}/projects/${doc?.slug}`
+        if (collectionSlug === 'locations') return `${site}/locations/${doc?.slug}`
+        if (collectionSlug === 'products') return `${site}/product/${doc?.slug}`
+        return `${site}${doc?.path ?? ''}`
       },
     }),
     redirectsPlugin({
@@ -99,6 +119,12 @@ export default buildConfig({
       overrides: { admin: { group: 'Site' } },
     }),
     formBuilderPlugin({
+      // Each form's "Emails" tab sends the notification (see migration 20261203_100000_enquiry_emails);
+      // an empty "From" uses EMAIL_FROM and replies go to the visitor when they gave an email address.
+      beforeEmail: (emails, { data }) => {
+        const replyTo = submitterEmail(data)
+        return emails.map((e) => ({ ...e, from: e.from || `Burning Desires website <${fromAddress}>`, ...(replyTo ? { replyTo } : {}) }))
+      },
       fields: {
         payment: false,
         state: false,
