@@ -28,7 +28,7 @@ export function CategoryHero({ block, ctx, lead }: { block: PageHeaderBlock; ctx
     image: block.image,
     showRating: true,
     showHelpMeChoose: true,
-    textColor: 'light',
+    textColor: 'dark',
     overlay: true,
     firstStep: 'tiles',
   }

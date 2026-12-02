@@ -17,9 +17,12 @@ export async function LayoutDoc({ doc, crumbs, area }: { doc: Page | Project | L
       </SiteShell>
     )
   }
+  const first = doc.layout?.[0]
+  const category = !tpl && first?.blockType === 'pageHeader' && Boolean(first.heading) && !/^(locations|brands)$/i.test(first.heading!.trim())
   return (
     <SiteShell
       template={tpl}
+      chrome={category ? 'services' : undefined}
       hideHeaderFooter={'hideHeaderFooter' in doc ? Boolean(doc.hideHeaderFooter) : false}
       showLatestPosts={!tpl && doc.showLatestPosts}
       showInstagram={!tpl && doc.showInstagram}

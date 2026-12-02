@@ -734,3 +734,12 @@
   height: auto !important;
   aspect-ratio: var(--ar, auto);
 }
+
+/* Swapped heroes (location, service and category pages): the display line is a sentence,
+   not a two-word title, so it runs smaller than the template's H1 size. */
+.bd.bd .hero .hero-txt .hdisp.hdisp {
+  font-size: clamp(36px, 3.9vw, 56px);
+  line-height: 1.04;
+  max-width: 600px;
+  margin: 14px 0 18px;
+}
