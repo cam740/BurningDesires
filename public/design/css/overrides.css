@@ -20,3 +20,30 @@
   inset: auto !important;
   transform: none !important;
 }
+
+/* Area pages (/locations/*) built from the Location template's sections */
+
+/* Three cards fill the row instead of leaving the fourth column empty */
+@media (min-width: 1081px) {
+  .tpl-location .g4:has(> :nth-child(3):last-child) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+/* A heading inside the dark safety panel's text sits below the panel title in size */
+.tpl-location .dpanel > h3 ~ h3,
+.tpl-location .dpanel > h3 ~ h4 {
+  font-size: 24px;
+  margin: 20px 0 10px;
+}
+/* The page's map and contact card continue the showroom section above them */
+.tpl-location .show.area-contact {
+  padding-top: 0;
+}
+/* Sections whose page has no photo for them: the text takes the full width */
+.tpl-location .show-grid > .info:only-child,
+.tpl-location .besp-card > .besp-txt:only-child {
+  grid-column: 1 / -1;
+}
+.tpl-location .besp-card > .besp-txt:only-child {
+  padding: 48px;
+}

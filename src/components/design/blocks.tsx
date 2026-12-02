@@ -37,6 +37,20 @@ const formOf = (f: unknown) => (f && typeof f === 'object' && 'fields' in (f as 
 const two = (n: number) => String(n).padStart(2, '0')
 const px = (n: number) => `${n}px`
 
+/** A textarea with blank lines between paragraphs, as separate <p>s with the same props. */
+function Paras({ text, ...props }: { text?: string | null } & React.HTMLAttributes<HTMLParagraphElement>) {
+  if (!text) return null
+  return (
+    <>
+      {text.split(/\n\s*\n/).map((t, i) => (
+        <p key={i} {...props}>
+          {t}
+        </p>
+      ))}
+    </>
+  )
+}
+
 /* ------------------------------------------------------------------ */
 /* Shared pieces                                                       */
 /* ------------------------------------------------------------------ */
@@ -340,7 +354,7 @@ export function DCards({ block }: { block: DCardsBlock }) {
         <div className="wrap">
           <div className="sec-intro center">
             <h2 className="h2m">{block.heading}</h2>
-            {block.intro ? <p>{block.intro}</p> : null}
+            <Paras text={block.intro} />
           </div>
           <div className="g4" style={{ marginTop: 0 }}>
             {items.map((it, i) => (
@@ -636,7 +650,7 @@ export function DSteps({ block }: { block: DStepsBlock }) {
     <section className="why">
       <div className="wrap">
         <h2 className="h2m">{block.heading}</h2>
-        {block.intro ? <p className="why-sub">{block.intro}</p> : null}
+        <Paras text={block.intro} className="why-sub" />
         <div className="why4" style={{ '--n': items.length } as CSSProperties}>
           {items.map((it, i) => (
             <div key={it.id || i}>
@@ -660,7 +674,7 @@ export function DTimeline({ block }: { block: DTimelineBlock }) {
             <h2 className="h2" style={{ lineHeight: 1 }}>
               {block.heading}
             </h2>
-            {block.intro ? <p style={{ margin: '18px 0 0' }}>{block.intro}</p> : null}
+            <Paras text={block.intro} style={{ margin: '18px 0 0' }} />
           </div>
         </div>
         <div className="g75">
@@ -727,7 +741,7 @@ export function DRange({ block }: { block: DRangeBlock }) {
         <div className="range-top">
           <div className="range-intro">
             <h2 className="h2">{block.heading}</h2>
-            {block.lead ? <p className="lead">{block.lead}</p> : null}
+            <Paras text={block.lead} className="lead" />
           </div>
           {block.asideTitle ? (
             <div className="surr">
@@ -914,7 +928,7 @@ export function DShowroom({ block, ctx }: { block: DShowroomBlock; ctx: Ctx }) {
       <div className="wrap">
         <div className="show-head center">
           <h2 className="h2m">{block.heading}</h2>
-          {block.intro ? <p>{block.intro}</p> : null}
+          <Paras text={block.intro} />
         </div>
         <div className="show-grid">
           {map ? (

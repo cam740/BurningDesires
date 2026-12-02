@@ -11,6 +11,9 @@ import { DLink, DRich } from './ui'
 
 type Block = NonNullable<Location['layout']>[number]
 
+/** The "(redesign)" blocks (dHero, dFeature, dRange…). */
+const isDesign = (b: Block) => /^d[A-Z]/.test(b.blockType)
+
 /** Design markup needs the template's scope; the other blocks keep the site's own styles. */
 const Design = ({ children }: { children: React.ReactNode }) => (
   <div className="bd tpl-location area-sec">
@@ -19,9 +22,12 @@ const Design = ({ children }: { children: React.ReactNode }) => (
 )
 
 /**
- * Area pages (/locations/*) without a redesign template: the Location template's hero,
- * reviews, FAQs and quote panel around the page's own content. Hero settings are in
- * Site settings → Redesign → Area pages hero.
+ * Area pages (/locations/*) without a redesign template: the Location template's hero and
+ * quote panel around the page's own sections. Hero settings are in Site settings → Redesign →
+ * Area pages hero; the H1 and intro line come from the page's Hero block and the photo from its
+ * Showroom block. The page's "(redesign)" blocks render as the Location template's sections
+ * (see migration 20261202_160000_location_design_layouts); older blocks still render, with
+ * reviews and FAQs in the design's style.
  */
 export function AreaPage({ doc, crumbs, settings }: { doc: Location; crumbs: Crumb[]; settings: Setting }) {
   const layout = doc.layout || []
@@ -45,20 +51,37 @@ export function AreaPage({ doc, crumbs, settings }: { doc: Location; crumbs: Cru
   }
   const lead = hero?.blockType === 'hero' ? <DRich data={hero.subheading} className="hero-lead" /> : null
 
-  // Consecutive ordinary blocks render together; mapped blocks render as design sections
+  // Consecutive ordinary blocks render together, as do consecutive design ("(redesign)") blocks
   const out: React.ReactNode[] = []
   let run: Block[] = []
+  let design: Block[] = []
   const flush = () => {
     if (run.length) out.push(<RenderBlocks key={`r${out.length}`} blocks={run} crumbs={crumbs} settings={settings} title={doc.title} />)
+    if (design.length)
+      out.push(
+        <Design key={`d${out.length}`}>
+          <RenderBlocks blocks={design} crumbs={crumbs} settings={settings} title={doc.title} design swapHero />
+        </Design>,
+      )
     run = []
+    design = []
   }
-  for (const b of layout) {
-    if (b === hero) continue
+  const hasQuote = layout.some((b) => b.blockType === 'dQuote')
+  layout.forEach((b, i) => {
+    if (b === hero || b.blockType === 'dHero') return
+    if (isDesign(b)) {
+      if (run.length) flush()
+      design.push(b)
+      return
+    }
+    if (design.length) flush()
     if (b.blockType === 'locationShowroom') {
       flush()
+      // Straight after the showroom section it reads as that section's map and contact card
+      const follows = layout[i - 1]?.blockType === 'dShowroom'
       out.push(
         <Design key={b.id || `s${out.length}`}>
-          <section className="show">
+          <section className={follows ? 'show area-contact' : 'show'}>
             <div className="wrap">
               <div className="show-grid">
                 {b.mapEmbedUrl ? (
@@ -105,7 +128,7 @@ export function AreaPage({ doc, crumbs, settings }: { doc: Location; crumbs: Cru
         </Design>,
       )
     } else run.push(b)
-  }
+  })
   flush()
   return (
     <>
@@ -117,9 +140,11 @@ export function AreaPage({ doc, crumbs, settings }: { doc: Location; crumbs: Cru
       {out.map((n, i) => (
         <Fragment key={i}>{n}</Fragment>
       ))}
-      <Design>
-        <DQuote block={{ blockType: 'dQuote' }} ctx={ctx} />
-      </Design>
+      {hasQuote ? null : (
+        <Design>
+          <DQuote block={{ blockType: 'dQuote' }} ctx={ctx} />
+        </Design>
+      )}
     </>
   )
 }
