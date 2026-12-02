@@ -134,20 +134,7 @@ export function PageHeader({ block, crumbs, ctx }: { block: PageHeaderBlock; cru
     <CategoryHero
       block={block}
       ctx={ctx}
-      lead={
-        block.subheading || block.links?.length ? (
-          <>
-            {block.subheading ? <p className="hero-lead">{block.subheading}</p> : null}
-            {block.links?.length ? (
-              <div className="btns" style={{ marginTop: 24 }}>
-                {block.links.map((l, i) => (
-                  <CMSLink key={l.id || i} link={{ ...l.link, appearance: null }} variant="none" className={i === 0 ? 'btn' : 'btn btn-out'} />
-                ))}
-              </div>
-            ) : null}
-          </>
-        ) : null
-      }
+      lead={block.subheading ? <p className="hero-lead">{block.subheading}</p> : null}
     />
   ) : null
   return (
