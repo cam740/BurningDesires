@@ -24,7 +24,7 @@ export async function LayoutDoc({ doc, crumbs, area }: { doc: Page | Project | L
       showLatestPosts={!tpl && doc.showLatestPosts}
       showInstagram={!tpl && doc.showInstagram}
     >
-      <RenderBlocks blocks={doc.layout} crumbs={crumbs} settings={settings} title={doc.title} design={Boolean(tpl)} swapHero={Boolean(area)} />
+      <RenderBlocks blocks={doc.layout} crumbs={crumbs} settings={settings} title={doc.title} design={Boolean(tpl)} swapHero={Boolean(area) || tpl === 'services'} />
     </SiteShell>
   )
 }

@@ -50,7 +50,7 @@ export function RenderBlocks({
           case 'hero':
             return <Hero key={key} block={block} crumbs={crumbs} settings={settings} />
           case 'pageHeader':
-            return <PageHeader key={key} block={block} crumbs={crumbs} />
+            return <PageHeader key={key} block={block} crumbs={crumbs} ctx={design ? undefined : ctx} />
           case 'textBlock':
             return <TextBlock key={key} block={block} />
           case 'columns':

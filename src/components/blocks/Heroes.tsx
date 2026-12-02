@@ -2,6 +2,8 @@ import { CMSLink } from '@/components/CMSLink'
 import { Media } from '@/components/Media'
 import { hasContent, RichText } from '@/components/RichText'
 import type { HeroBlock, PageHeaderBlock, Setting } from '@/payload-types'
+import { CategoryHero } from '@/components/design/CategoryHero'
+import type { Ctx as DCtx } from '@/components/design/blocks'
 import { cn, media } from '@/lib/utils'
 
 import { FadeSlider } from './FadeSlider'
@@ -95,7 +97,7 @@ export function Hero({ block, crumbs, settings }: { block: HeroBlock; crumbs: Cr
  * Category page header (the redesign's Services hero): the banner image fills the hero
  * behind the breadcrumbs, title and buttons; sub-category cards follow as a card grid.
  */
-export function PageHeader({ block, crumbs }: { block: PageHeaderBlock; crumbs: Crumb[] }) {
+export function PageHeader({ block, crumbs, ctx }: { block: PageHeaderBlock; crumbs: Crumb[]; ctx?: DCtx }) {
   const cards = block.cards || []
   const hasImage = Boolean(media(block.image))
   const Card = ({ c }: { c: (typeof cards)[number] }) => (
@@ -128,9 +130,29 @@ export function PageHeader({ block, crumbs }: { block: PageHeaderBlock; crumbs: 
       ) : null}
     </div>
   )
+  const designHero = ctx && block.heading && !/^(locations|brands)$/i.test(block.heading.trim()) ? (
+    <CategoryHero
+      block={block}
+      ctx={ctx}
+      lead={
+        block.subheading || block.links?.length ? (
+          <>
+            {block.subheading ? <p className="hero-lead">{block.subheading}</p> : null}
+            {block.links?.length ? (
+              <div className="btns" style={{ marginTop: 24 }}>
+                {block.links.map((l, i) => (
+                  <CMSLink key={l.id || i} link={{ ...l.link, appearance: null }} variant="none" className={i === 0 ? 'btn' : 'btn btn-out'} />
+                ))}
+              </div>
+            ) : null}
+          </>
+        ) : null
+      }
+    />
+  ) : null
   return (
     <>
-      {hasImage ? (
+      {designHero ? designHero : hasImage ? (
         <section className="relative overflow-hidden bg-panel">
           <div className="absolute inset-0">
             <Media resource={block.image} fill priority sizes="100vw" className="object-cover" />
