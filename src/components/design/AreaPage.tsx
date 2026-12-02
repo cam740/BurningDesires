@@ -25,7 +25,7 @@ const Design = ({ children }: { children: React.ReactNode }) => (
  */
 export function AreaPage({ doc, crumbs, settings }: { doc: Location; crumbs: Crumb[]; settings: Setting }) {
   const layout = doc.layout || []
-  const ctx: Ctx = { settings, crumbs, title: doc.title }
+  const ctx: Ctx = { settings, crumbs, title: doc.title, swapHero: true }
   const ah = settings.areaHero
   const hero = layout.find((b) => b.blockType === 'hero')
   const showroom = layout.find((b) => b.blockType === 'locationShowroom')

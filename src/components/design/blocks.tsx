@@ -30,7 +30,8 @@ import { HelpMeChoose, type HmcCopy, QuoteForm } from './Forms'
 import { IArrow, IChev, IGoogle, IPin } from './icons'
 import { A, bgUrl, Br, DImg, DLink, DRich, starText, telOf } from './ui'
 
-export type Ctx = { settings: Setting; crumbs: Crumb[]; title: string }
+/** swapHero: location pages put the place name in a small H1 and the eyebrow line in the big display type. */
+export type Ctx = { settings: Setting; crumbs: Crumb[]; title: string; swapHero?: boolean }
 
 const formOf = (f: unknown) => (f && typeof f === 'object' && 'fields' in (f as Form) ? (f as Form) : null)
 const two = (n: number) => String(n).padStart(2, '0')
@@ -207,10 +208,21 @@ export function DHero({ block, ctx, lead }: { block: DHeroBlock; ctx: Ctx; lead?
       <div className="fx">
         <div className="hero-txt" style={{ left: 142, top: 136 }}>
           {!home && ctx.crumbs.length ? <Crumbs crumbs={ctx.crumbs} last={block.breadcrumbLabel} /> : null}
-          {block.eyebrow ? <p className="eyebrow">{block.eyebrow}</p> : null}
-          <h1>
-            <Br text={block.heading || ctx.title} />
-          </h1>
+          {ctx.swapHero && !home && block.eyebrow ? (
+            <>
+              <h1 className="eyebrow">{block.heading || ctx.title}</h1>
+              <p className="hdisp">
+                <Br text={block.eyebrow} />
+              </p>
+            </>
+          ) : (
+            <>
+              {block.eyebrow ? <p className="eyebrow">{block.eyebrow}</p> : null}
+              <h1>
+                <Br text={block.heading || ctx.title} />
+              </h1>
+            </>
+          )}
           {lead}
         </div>
         {block.showRating ? <GooglePill settings={ctx.settings} /> : null}

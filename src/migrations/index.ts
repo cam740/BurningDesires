@@ -4,6 +4,7 @@ import * as migration_20261202_093506_design_blocks from './20261202_093506_desi
 import * as migration_20261202_100004_area_hero from './20261202_100004_area_hero';
 import * as migration_20261202_120000_design_content from './20261202_120000_design_content';
 import * as migration_20261202_130000_location_hero_assets from './20261202_130000_location_hero_assets';
+import * as migration_20261202_140000_reupload_missing_blobs from './20261202_140000_reupload_missing_blobs';
 
 export const migrations = [
   {
@@ -35,5 +36,10 @@ export const migrations = [
     up: migration_20261202_130000_location_hero_assets.up,
     down: migration_20261202_130000_location_hero_assets.down,
     name: '20261202_130000_location_hero_assets',
+  },
+  {
+    up: migration_20261202_140000_reupload_missing_blobs.up,
+    down: migration_20261202_140000_reupload_missing_blobs.down,
+    name: '20261202_140000_reupload_missing_blobs',
   },
 ];

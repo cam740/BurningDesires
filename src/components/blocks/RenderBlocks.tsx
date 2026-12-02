@@ -31,6 +31,7 @@ export function RenderBlocks({
   settings,
   title = '',
   design,
+  swapHero,
 }: {
   blocks?: Block[] | null
   crumbs?: Crumb[]
@@ -38,9 +39,11 @@ export function RenderBlocks({
   title?: string
   /** Redesign pages: no rich-text wrapper styles around the design markup. */
   design?: boolean
+  /** Location pages: small H1 with the place name, eyebrow text in display type. */
+  swapHero?: boolean
 }) {
   if (!blocks?.length) return null
-  const ctx: D.Ctx = { settings, crumbs, title }
+  const ctx: D.Ctx = { settings, crumbs, title, swapHero }
   const out = blocks.map((block, i) => {
         const key = block.id || `${block.blockType}-${i}`
         switch (block.blockType) {
