@@ -110,7 +110,7 @@
   box-shadow: 0 0 0 2px #E4C49B !important;
 }
 .bd [data-surface='dark'] :is(a, button, summary, select, textarea, input, [tabindex]):focus-visible,
-.bd :is(.ft, .cookie, .cta, .hero.light, .diy, .dpanel) :is(a, button, summary, select, textarea, input, [tabindex]):focus-visible {
+.bd :is(.ft, .cookie, .cta, .hero.light, .diy, .diy2, .diy3, .dpanel) :is(a, button, summary, select, textarea, input, [tabindex]):focus-visible {
   outline-color: #E4C49B !important;
   box-shadow: 0 0 0 2px #1A1715 !important;
 }
@@ -124,10 +124,14 @@
 }
 .bd [data-surface='dark'] a:not(.btn):not(.btn-out):not(.pill):not(.chip),
 .bd .dpanel a:not(.btn):not(.btn-out),
-.bd .diy a:not(.btn):not(.btn-out) {
+.bd :is(.diy, .diy2, .diy3) a:not(.btn):not(.btn-out) {
   color: #E4C49B;
 }
 
+/* Footer: grows with the link groups (the home template fixes its height) */
+.bd .ft {
+  height: auto !important;
+}
 /* Footer: H2 headings styled as the design's H3s */
 .bd .ft .ft-h {
   font: 700 16px/1.3 'Plus Jakarta Sans', sans-serif;
