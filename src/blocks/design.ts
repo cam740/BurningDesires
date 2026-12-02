@@ -67,6 +67,33 @@ export const DHero: Block = {
     {
       type: 'row',
       fields: [
+        {
+          name: 'textColor',
+          type: 'select',
+          defaultValue: 'dark',
+          options: [
+            { label: 'Dark text', value: 'dark' },
+            { label: 'White text', value: 'light' },
+          ],
+        },
+        { name: 'overlay', type: 'checkbox', label: 'Tint the photo behind the text', defaultValue: false },
+        {
+          name: 'firstStep',
+          type: 'select',
+          label: '"Help me choose" first step',
+          defaultValue: 'default',
+          options: [
+            { label: 'As in Site settings', value: 'default' },
+            { label: 'Image tiles', value: 'tiles' },
+            { label: 'Dropdown', value: 'dropdown' },
+          ],
+        },
+      ],
+    },
+
+    {
+      type: 'row',
+      fields: [
         { name: 'showRating', type: 'checkbox', defaultValue: true, label: 'Google rating pill' },
         { name: 'showHelpMeChoose', type: 'checkbox', defaultValue: true, label: '"Help me choose" form' },
       ],

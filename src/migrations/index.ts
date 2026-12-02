@@ -1,7 +1,9 @@
 import * as migration_20261129_011046_initial from './20261129_011046_initial';
 import * as migration_20261202_084423_redesign_optional_fields from './20261202_084423_redesign_optional_fields';
 import * as migration_20261202_093506_design_blocks from './20261202_093506_design_blocks';
+import * as migration_20261202_100004_area_hero from './20261202_100004_area_hero';
 import * as migration_20261202_120000_design_content from './20261202_120000_design_content';
+import * as migration_20261202_130000_location_hero_assets from './20261202_130000_location_hero_assets';
 
 export const migrations = [
   {
@@ -17,11 +19,21 @@ export const migrations = [
   {
     up: migration_20261202_093506_design_blocks.up,
     down: migration_20261202_093506_design_blocks.down,
-    name: '20261202_093506_design_blocks'
+    name: '20261202_093506_design_blocks',
+  },
+  {
+    up: migration_20261202_100004_area_hero.up,
+    down: migration_20261202_100004_area_hero.down,
+    name: '20261202_100004_area_hero',
   },
   {
     up: migration_20261202_120000_design_content.up,
     down: migration_20261202_120000_design_content.down,
-    name: '20261202_120000_design_content',
+    name: '20261202_120000_design_content'
+  },
+  {
+    up: migration_20261202_130000_location_hero_assets.up,
+    down: migration_20261202_130000_location_hero_assets.down,
+    name: '20261202_130000_location_hero_assets',
   },
 ];

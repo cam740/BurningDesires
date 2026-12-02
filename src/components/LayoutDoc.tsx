@@ -3,12 +3,20 @@ import { getGlobals } from '@/lib/payload'
 
 import { RenderBlocks } from './blocks/RenderBlocks'
 import type { Crumb } from './blocks/shared'
+import { AreaPage } from './design/AreaPage'
 import { SiteShell } from './SiteShell'
 
 /** Renders a page, project or area page: its layout blocks inside the site shell. */
-export async function LayoutDoc({ doc, crumbs }: { doc: Page | Project | Location; crumbs: Crumb[] }) {
+export async function LayoutDoc({ doc, crumbs, area }: { doc: Page | Project | Location; crumbs: Crumb[]; area?: boolean }) {
   const { settings } = await getGlobals()
   const tpl = 'template' in doc && doc.template && doc.template !== 'none' ? doc.template : null
+  if (area && !tpl) {
+    return (
+      <SiteShell chrome="location">
+        <AreaPage doc={doc as Location} crumbs={crumbs} settings={settings} />
+      </SiteShell>
+    )
+  }
   return (
     <SiteShell
       template={tpl}

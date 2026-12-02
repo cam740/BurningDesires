@@ -2059,6 +2059,9 @@ export interface DHeroBlock {
    * CSS background position, e.g. "center" or "70% center".
    */
   imagePosition?: string | null;
+  textColor?: ('dark' | 'light') | null;
+  overlay?: boolean | null;
+  firstStep?: ('default' | 'tiles' | 'dropdown') | null;
   showRating?: boolean | null;
   showHelpMeChoose?: boolean | null;
   id?: string | null;
@@ -3639,6 +3642,9 @@ export interface DHeroBlockSelect<T extends boolean = true> {
   background?: T;
   image?: T;
   imagePosition?: T;
+  textColor?: T;
+  overlay?: T;
+  firstStep?: T;
   showRating?: T;
   showHelpMeChoose?: T;
   id?: T;
@@ -4792,6 +4798,21 @@ export interface Setting {
     callLabel?: string | null;
     note?: string | null;
   };
+  /**
+   * The hero on every /locations/* page that does not use a redesign template. The H1 is the page's own hero heading; the photo is the page's showroom image, or this default.
+   */
+  areaHero?: {
+    eyebrow?: string | null;
+    /**
+     * Default background photo.
+     */
+    image?: (number | null) | Media;
+    showRating?: boolean | null;
+    showHelpMeChoose?: boolean | null;
+    textColor?: ('dark' | 'light') | null;
+    overlay?: boolean | null;
+    firstStep?: ('tiles' | 'dropdown') | null;
+  };
   blogEyebrow?: string | null;
   /**
    * Blog page H1 (the breadcrumb uses Blog pages → Heading).
@@ -5031,6 +5052,17 @@ export interface SettingsSelect<T extends boolean = true> {
         form?: T;
         callLabel?: T;
         note?: T;
+      };
+  areaHero?:
+    | T
+    | {
+        eyebrow?: T;
+        image?: T;
+        showRating?: T;
+        showHelpMeChoose?: T;
+        textColor?: T;
+        overlay?: T;
+        firstStep?: T;
       };
   blogEyebrow?: T;
   blogPageTitle?: T;

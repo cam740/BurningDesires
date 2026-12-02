@@ -13,10 +13,12 @@ type Props = {
   excludePost?: number
   /** Redesign template: the page body is design markup styled by that template's CSS. */
   template?: Template | null
+  /** Template whose header styles to use on a page without a template (default: main). */
+  chrome?: Template
 }
 
 /** Header, page content, the optional blog/Instagram strips and the footer. */
-export async function SiteShell({ children, hideHeaderFooter, showLatestPosts, latestPostsHeading, showInstagram, excludePost, template }: Props) {
+export async function SiteShell({ children, hideHeaderFooter, showLatestPosts, latestPostsHeading, showInstagram, excludePost, template, chrome = 'main' }: Props) {
   if (hideHeaderFooter) return <main className="min-h-screen bg-cream">{children}</main>
   if (template) {
     return (
@@ -27,7 +29,7 @@ export async function SiteShell({ children, hideHeaderFooter, showLatestPosts, l
   }
   const { settings } = await getGlobals()
   return (
-    <DesignShell template="main" full={false}>
+    <DesignShell template={chrome} full={false}>
       <main className="min-h-[50vh] overflow-x-clip bg-cream">
         {children}
         {showLatestPosts ? <LatestPosts heading={latestPostsHeading || settings.latestPostsHeading} settings={settings} exclude={excludePost} /> : null}

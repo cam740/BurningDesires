@@ -64,8 +64,9 @@ export function hmcCopy(settings: Setting): HmcCopy | null {
   }
 }
 
-export function Hmc({ settings, className }: { settings: Setting; className?: string }) {
-  const copy = hmcCopy(settings)
+export function Hmc({ settings, className, firstStep }: { settings: Setting; className?: string; firstStep?: string | null }) {
+  const base = hmcCopy(settings)
+  const copy = base && (firstStep === 'tiles' || firstStep === 'dropdown') ? { ...base, firstStep: firstStep as HmcCopy['firstStep'] } : base
   const form = formOf(settings.helpMeChoose?.form)
   if (!copy || !form) return null
   return <HelpMeChoose form={form} copy={copy} phone={settings.phone} tel={telOf(settings.phone)} className={className} />
@@ -185,7 +186,7 @@ const reviewDate = (d?: string | null) =>
 /* Blocks                                                              */
 /* ------------------------------------------------------------------ */
 
-export function DHero({ block, ctx }: { block: DHeroBlock; ctx: Ctx }) {
+export function DHero({ block, ctx, lead }: { block: DHeroBlock; ctx: Ctx; lead?: React.ReactNode }) {
   const home = block.style === 'home'
   const fire = block.background === 'fire'
   const bg = !fire ? bgUrl(block.image) : null
@@ -194,7 +195,7 @@ export function DHero({ block, ctx }: { block: DHeroBlock; ctx: Ctx }) {
     ...(bg ? { backgroundImage: `url('${bg}')`, backgroundPosition: block.imagePosition || 'center' } : {}),
   } as CSSProperties
   return (
-    <section className={home ? 'hero h3 ' : 'hero short h3 '} style={style}>
+    <section className={[home ? 'hero h3' : 'hero short h3', block.overlay && 'ov', block.textColor === 'light' && 'light'].filter(Boolean).join(' ')} style={style}>
       {fire ? (
         <div className="hero-media" aria-hidden="true">
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -210,9 +211,10 @@ export function DHero({ block, ctx }: { block: DHeroBlock; ctx: Ctx }) {
           <h1>
             <Br text={block.heading || ctx.title} />
           </h1>
+          {lead}
         </div>
         {block.showRating ? <GooglePill settings={ctx.settings} /> : null}
-        {block.showHelpMeChoose ? <Hmc settings={ctx.settings} /> : null}
+        {block.showHelpMeChoose ? <Hmc settings={ctx.settings} firstStep={block.firstStep} /> : null}
       </div>
     </section>
   )
@@ -507,6 +509,12 @@ const paragraphs = (data: unknown) => {
   return root.children.map((c) => ({ root: { ...root, children: [c] } }))
 }
 
+/** Natural aspect ratio of a media item as a CSS variable (used by the Location template). */
+const ratio = (m: unknown): CSSProperties | undefined => {
+  const x = asMedia(m) as Media | null
+  return x?.width && x?.height ? ({ '--ar': `${x.width} / ${x.height}` } as CSSProperties) : undefined
+}
+
 /** Plain text of a rich text node. */
 const plain = (n: unknown): string => {
   const node = n as { text?: string; children?: unknown[]; type?: string }
@@ -565,7 +573,7 @@ export function DFeature({ block }: { block: DFeatureBlock }) {
     <section className={block.alt ? 'besp alt' : 'besp'}>
       <div className="wrap">
         <div className="besp-card">
-          <DImg resource={block.image} sizes="(min-width: 1240px) 580px, 100vw" />
+          <DImg resource={block.image} sizes="(min-width: 1240px) 580px, 100vw" style={ratio(block.image)} />
           <div className="besp-txt">
             <h2 className="h2">
               <Br text={block.heading} />

@@ -53,6 +53,13 @@ export const mediaAlt: Record<string, string> = {
   'range-bioethanol.jpg': 'Freestanding stove with soapstone sides beside a picture window',
   'teal-surround.jpg': 'White fireplace surround with an inset gas fire against a teal wall',
   'wood-insert.jpg': 'Double-sided wood-burning insert above a log store in a dining room',
+  '32840664ad9c84a5e8367565d846621c.webp': 'Kalfire gas fire in a dark feature wall in a Manchester home',
+  'f2234756d4cf58bbb07f3ed4dcfa3c64.webp': 'Media wall with an inset log-effect fire beneath a wall-mounted TV in a neutral living room',
+  '1e463130f563b71edc5c65d17c7b0129.jpg': 'Cast iron stove set in a classic white fireplace surround',
+  '52dfedee1d317db461fc21615bb61aea.jpg': 'Long electric fire with a log-effect fuel bed',
+  '2f0f8b8228775100fca860bd27c37dfc.jpg': 'Wood-burning stove',
+  'e0463bc2a529c2734d61b8fd63377360.jpg': 'Bioethanol fire',
+  '0d139717f52749fe635ba6996b0dff1e.jpg': 'Kalfire gas fire in a dark feature wall in a Manchester home',
   'map-fulwood.svg': 'Map showing Burning Desires on Garstang Road (A6), Fulwood, Preston',
   'gas-safe.png': 'Gas Safe registered',
   'hetas.png': 'HETAS registered',
@@ -387,12 +394,20 @@ const gasLayout = [
 /* ------------------------------------------------------------------ Manchester (Location.dc.html) */
 
 const manchesterLayout = [
-  hero({ eyebrow: 'Fireplace supply and installation', heading: 'Fireplaces Manchester', breadcrumbLabel: 'Fireplaces Manchester', image: m('hero-location.jpg') }),
+  hero({
+    eyebrow: 'Fireplace supply and installation',
+    heading: 'Fireplaces Manchester',
+    breadcrumbLabel: 'Fireplaces Manchester',
+    image: m('hero-location.jpg'),
+    textColor: 'light',
+    overlay: true,
+    firstStep: 'tiles',
+  }),
   {
     blockType: 'dFeature',
     style: 'card',
     alt: true,
-    image: ex('manchesterIntro'),
+    image: m('32840664ad9c84a5e8367565d846621c.webp'),
     heading: 'Manchester’s fireplace specialists for 35 years',
     content: h(
       '<p>Burning Desires has supplied and installed fireplaces in Manchester homes since 1991, from Didsbury and Cheadle Hulme to Worsley, Stockport and Oldham.</p><ul><li>We offer every type of fire under one roof, including gas, electric and bioethanol, along with bespoke media walls, stoves, and surrounds.</li><li>After your home survey, one in-house team handles supply, installation and aftercare, so you won’t need to juggle any other trades.</li><li>Not sure which fire suits your home? Compare more than 70 working fires side by side, with expert advice from the team at our Preston fireplaces showroom.</li></ul>',
@@ -407,15 +422,15 @@ const manchesterLayout = [
     lead: 'The right fire for a Manchester home depends on whether it has a chimney, a gas supply and, in a flat, what the building allows. Greater Manchester’s housing runs from Victorian villas to converted mills, so the answer varies more than most people expect.',
     asideTitle: 'Media walls and fireplace surrounds in Manchester',
     asideText: 'We design and build bespoke media walls and fit fireplace surrounds throughout Manchester, each one planned around the room and the fire it holds.',
-    asideImage: ex('manchesterMediaWall'),
+    asideImage: m('f2234756d4cf58bbb07f3ed4dcfa3c64.webp'),
     asideContent: h(
       '<p>A <a href="/media-wall-fireplace">media wall</a> brings the fire and the TV into one built-in feature, and usually houses an electric, gas or bioethanol fire. We set the wall depth, fire and screen positions, heat clearance and cable routes at survey, so nothing is built before the specification is confirmed.</p><p>For more traditional rooms, a marble or limestone <a href="/fireplaces-surrounds">fireplace surround</a> frames a gas fire or stove. Where an original period fireplace survives, our restoration specialist can bring it back into use.</p>',
     ),
     items: [
-      { image: ex('manchesterType0'), title: 'Gas fires for Victorian and Edwardian homes', text: h('<p>Most homes of this era still have their chimney breasts, which suit a gas fire set within a period surround. High ceilings and cornicing give room for a generous opening without the fire looking lost.</p>') },
-      { image: ex('manchesterType1'), title: 'Electric fires for homes without chimneys', text: h('<p>Many newer homes in Greater Manchester have no chimney, which makes an <a href="/electric-fires">electric fireplace</a> the simplest choice. It needs no flue or gas supply, so it suits new-build estates and city-centre homes, and fits neatly within a media wall.</p>') },
-      { image: ex('manchesterType2'), title: 'Wood-burning stoves for 1930s and post-war semis', text: h('<p>A chimney breast makes these 20th-century homes well suited to a <a href="/stoves">wood-burning stove</a>, adding character and charm to established homes.</p>') },
-      { image: ex('manchesterType3'), title: 'Bioethanol fires for apartments & conversions', text: h('<p>A <a href="/bioethanol-fires">bioethanol fire</a> needs no chimney, flue, gas or electrical connection, which suits flats and mill conversions where none of those are available.</p>') },
+      { image: m('1e463130f563b71edc5c65d17c7b0129.jpg'), title: 'Gas fires for Victorian and Edwardian homes', text: h('<p>Most homes of this era still have their chimney breasts, which suit a gas fire set within a period surround. High ceilings and cornicing give room for a generous opening without the fire looking lost.</p>') },
+      { image: m('52dfedee1d317db461fc21615bb61aea.jpg'), title: 'Electric fires for homes without chimneys', text: h('<p>Many newer homes in Greater Manchester have no chimney, which makes an <a href="/electric-fires">electric fireplace</a> the simplest choice. It needs no flue or gas supply, so it suits new-build estates and city-centre homes, and fits neatly within a media wall.</p>') },
+      { image: m('2f0f8b8228775100fca860bd27c37dfc.jpg'), title: 'Wood-burning stoves for 1930s and post-war semis', text: h('<p>A chimney breast makes these 20th-century homes well suited to a <a href="/stoves">wood-burning stove</a>, adding character and charm to established homes.</p>') },
+      { image: m('e0463bc2a529c2734d61b8fd63377360.jpg'), title: 'Bioethanol fires for apartments & conversions', text: h('<p>A <a href="/bioethanol-fires">bioethanol fire</a> needs no chimney, flue, gas or electrical connection, which suits flats and mill conversions where none of those are available.</p>') },
     ],
   },
   {
@@ -424,7 +439,7 @@ const manchesterLayout = [
     alt: true,
     heading: 'Where do we install fireplaces in Manchester?',
     intro: 'We install fireplaces across Greater Manchester and the surrounding areas, including:',
-    image: ex('manchesterWhere'),
+    image: m('0d139717f52749fe635ba6996b0dff1e.jpg'),
     cards: [
       {
         title: 'Greater Manchester',
@@ -822,6 +837,7 @@ export const content = {
       callLabel: 'Call',
       note: 'Free, no-obligation quote · Gas Safe & HETAS registered · Family business since 1991',
     },
+    areaHero: { eyebrow: 'Fireplace supply and installation', image: m('hero-location.jpg'), showRating: true, showHelpMeChoose: true, textColor: 'light', overlay: true, firstStep: 'tiles' },
     blogEyebrow: 'News and advice',
     blogPageTitle: 'Latest from the blog',
     mapUrl: MAP_URL,

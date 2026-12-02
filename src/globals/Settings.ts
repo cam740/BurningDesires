@@ -255,6 +255,42 @@ export const Settings: GlobalConfig = {
               ],
             },
             {
+              name: 'areaHero',
+              type: 'group',
+              label: 'Area pages hero',
+              admin: {
+                description:
+                  'The hero on every /locations/* page that does not use a redesign template. The H1 is the page\'s own hero heading; the photo is the page\'s showroom image, or this default.',
+              },
+              fields: [
+                {
+                  type: 'row',
+                  fields: [
+                    { name: 'eyebrow', type: 'text', defaultValue: 'Fireplace supply and installation' },
+                    { name: 'image', type: 'upload', relationTo: 'media', admin: { description: 'Default background photo.' } },
+                  ],
+                },
+                {
+                  type: 'row',
+                  fields: [
+                    { name: 'showRating', type: 'checkbox', defaultValue: true, label: 'Google rating pill' },
+                    { name: 'showHelpMeChoose', type: 'checkbox', defaultValue: true, label: '"Help me choose" panel' },
+                    { name: 'textColor', type: 'select', defaultValue: 'light', options: [{ label: 'Dark text', value: 'dark' }, { label: 'White text', value: 'light' }] },
+                    { name: 'overlay', type: 'checkbox', defaultValue: true, label: 'Tint the photo' },
+                    {
+                      name: 'firstStep',
+                      type: 'select',
+                      defaultValue: 'tiles',
+                      options: [
+                        { label: 'Image tiles', value: 'tiles' },
+                        { label: 'Dropdown', value: 'dropdown' },
+                      ],
+                    },
+                  ],
+                },
+              ],
+            },
+            {
               type: 'row',
               fields: [
                 { name: 'blogEyebrow', type: 'text', defaultValue: 'News and advice' },

@@ -37,7 +37,7 @@ export async function generateStaticParams() {
   }
 }
 
-async function resolveDoc(slug: string[]): Promise<{ doc: Page | Project | Location; crumbs: Crumb[] } | null> {
+async function resolveDoc(slug: string[]): Promise<{ doc: Page | Project | Location; crumbs: Crumb[]; area?: boolean } | null> {
   const path = toPath(slug)
   const page = await getPageByPath(path)
   if (page) {
@@ -57,9 +57,10 @@ async function resolveDoc(slug: string[]): Promise<{ doc: Page | Project | Locat
     if (doc) {
       const parent = await getPageByPath(`/${slug[0]}`)
       return {
+        area: collection === 'locations',
         doc: doc as Project | Location,
         crumbs: [
-          ...(parent ? [{ label: slug[0], url: `/${slug[0]}` }] : []),
+          ...(parent ? [{ label: parent.title || slug[0], url: `/${slug[0]}` }] : []),
           { label: doc.title, url: path },
         ],
       }
@@ -78,7 +79,7 @@ export async function generateMetadata({ params }: Args): Promise<Metadata> {
 export default async function CatchAll({ params }: Args) {
   const { slug } = await params
   const found = await resolveDoc(slug)
-  if (found) return <LayoutDoc doc={found.doc} crumbs={found.crumbs} />
+  if (found) return <LayoutDoc doc={found.doc} crumbs={found.crumbs} area={found.area} />
   await redirectIfListed(toPath(slug))
   notFound()
 }
