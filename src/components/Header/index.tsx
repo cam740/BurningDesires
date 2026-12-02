@@ -4,10 +4,9 @@ import { mediaUrl } from '@/lib/utils'
 
 import { HeaderClient, type NavItem } from './HeaderClient'
 
-export async function Header({ transparent }: { transparent: boolean }) {
+export async function Header() {
   const { header, settings } = await getGlobals()
   const logo = settings.logo as Media | null | undefined
-  const logoLight = settings.logoLight as Media | null | undefined
   const nav: NavItem[] = (header.navItems || []).map((n) => ({
     label: n.label,
     url: n.url || null,
@@ -19,10 +18,9 @@ export async function Header({ transparent }: { transparent: boolean }) {
   }))
   return (
     <HeaderClient
-      transparent={transparent}
       logo={logo?.url ? mediaUrl(logo.url) : '/theme/logo-scrolled.svg'}
-      logoLight={logoLight?.url ? mediaUrl(logoLight.url) : '/theme/logo.svg'}
       siteName={settings.siteName || 'Burning Desires'}
+      phone={settings.phone || null}
       topLinks={(header.topLinks || []).map((l) => ({ label: l.label, url: l.url || '#' }))}
       nav={nav}
       cta={header.ctaUrl ? { label: header.ctaLabel || '', url: header.ctaUrl } : null}
