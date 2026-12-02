@@ -9,10 +9,10 @@ export function LogoStrip({ block }: { block: LogoStripBlock }) {
   const logos = (block.logos || []).map((l) => ({ ...l, m: asMedia(l.image) })).filter((l) => l.m?.url)
   if (!block.heading && !logos.length) return null
   return (
-    <section className="sec-tight bg-cream">
-      <div className="wrap">
+    <section className="u-sec-tight bg-cream">
+      <div className="u-wrap">
         <div className="flex flex-col gap-8 border-t border-line pt-10 lg:flex-row lg:items-center lg:gap-14">
-          <Lines as="h2" text={block.heading} className="block t-h2 lg:max-w-[260px]" />
+          <Lines as="h2" text={block.heading} className="block u-t-h2 lg:max-w-[260px]" />
           <ul className="flex flex-1 flex-wrap items-center gap-x-12 gap-y-6">
             {logos.map((l, i) => {
               const img = (
@@ -32,7 +32,7 @@ export function LogoStrip({ block }: { block: LogoStripBlock }) {
               )
             })}
           </ul>
-          {block.link ? <CMSLink link={block.link} variant="none" className="btn-out self-start lg:self-auto" /> : null}
+          {block.link ? <CMSLink link={block.link} variant="none" className="u-btn-out self-start lg:self-auto" /> : null}
         </div>
       </div>
     </section>

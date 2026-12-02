@@ -15,8 +15,8 @@ const formOf = (f: unknown) => (f && typeof f === 'object' ? (f as Form) : null)
 export function FormBlock({ block }: { block: FormBlockType }) {
   const form = formOf(block.form)
   return (
-    <section className="panel-dark py-14 lg:py-[100px]" data-surface="dark">
-      <div className="wrap">
+    <section className="u-panel-dark py-14 lg:py-[100px]" data-surface="dark">
+      <div className="u-wrap">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-2 lg:gap-14">
           <div>
             <Lines as="h2" text={block.heading} className="block font-display text-[36px] leading-[1] text-white md:text-[49px]" />
@@ -33,11 +33,11 @@ export function FormBlock({ block }: { block: FormBlockType }) {
 export function ContactForm({ block }: { block: ContactFormBlock }) {
   const form = formOf(block.form)
   return (
-    <section className="sec bg-cream">
-      <div className="wrap">
+    <section className="u-sec bg-cream">
+      <div className="u-wrap">
         <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-14">
-          <Lines as="h1" text={block.heading} className="block t-h2" />
-          <div className="card p-6 md:p-10">
+          <Lines as="h1" text={block.heading} className="block u-t-h2" />
+          <div className="u-card p-6 md:p-10">
             {block.formHeading ? <h2 className="mb-6 font-display text-[30px] leading-[1.05] text-ink md:text-[36px]">{block.formHeading}</h2> : null}
             {form ? <FormRenderer form={form} /> : null}
           </div>
@@ -54,8 +54,8 @@ export function ContactDetails({ block, settings }: { block: ContactDetailsBlock
   const card = 'bg-panel px-6 py-7'
   const label = 'mb-3 text-[18px] font-bold leading-tight text-ink'
   return (
-    <section className="sec-tight bg-cream">
-      <div className="wrap">
+    <section className="u-sec-tight bg-cream">
+      <div className="u-wrap">
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <div className={`${card} flex items-center justify-center bg-white`}>
             <div className="relative h-[60px] w-full max-w-[200px]">
@@ -109,13 +109,13 @@ export function Appointment({ block, settings }: { block: AppointmentBlock; sett
   const form = formOf(block.form)
   return (
     <div className="min-h-screen bg-cream py-8 md:py-12">
-      <div className="wrap max-w-[1040px]">
-        <SmartLink href="/" className="lnk mb-8 text-[16px] md:mb-10">
+      <div className="u-wrap max-w-[1040px]">
+        <SmartLink href="/" className="u-lnk mb-8 text-[16px] md:mb-10">
           <ArrowLeft className="h-5 w-5" />
           <span>{block.backLabel || 'Back'}</span>
         </SmartLink>
-        <div className="card p-6 md:p-12 lg:p-16">
-          <Lines as="h1" text={block.heading} className="mb-10 block text-center t-h2 md:mb-14" />
+        <div className="u-card p-6 md:p-12 lg:p-16">
+          <Lines as="h1" text={block.heading} className="mb-10 block text-center u-t-h2 md:mb-14" />
           {form ? (
             <FormRenderer
               form={form}

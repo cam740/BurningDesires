@@ -12,13 +12,13 @@ export type LinkData = Parameters<typeof resolveHref>[0] & {
 /** Button styles from the redesign (see globals.css). Keys match the link "appearance" options. */
 export const buttonClass = {
   /** Outline (bronze border on white) */
-  outline: 'btn-out',
+  outline: 'u-btn-out',
   /** Solid ink */
-  dark: 'btn-ink',
+  dark: 'u-btn-ink',
   /** Gold, the main call to action */
-  primary: 'btn',
+  primary: 'u-btn',
   /** Sand outline on dark panels and images */
-  light: 'btn-out-dark',
+  light: 'u-btn-out-dark',
 }
 
 export const hrefOf = (link?: LinkData | null) => {

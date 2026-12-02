@@ -19,7 +19,7 @@ export async function Footer() {
   const colTitle = 'mb-4 text-[16px] font-bold leading-[1.3] text-white'
   return (
     <footer className="bg-ink text-[15px] text-footer-text" data-surface="dark">
-      <div className="wrap pt-14 md:pt-[72px]">
+      <div className="u-wrap pt-14 md:pt-[72px]">
         <div className="grid grid-cols-2 gap-x-8 gap-y-10 border-b border-footer-line pb-12 md:grid-cols-4 lg:grid-cols-[1.3fr_1fr_1fr_1.2fr_auto]">
           <div className="col-span-2 md:col-span-4 lg:col-span-1">
             <Image

@@ -23,11 +23,11 @@ const lgCols: Record<string, string> = {
 function ImageCard({ item, cols }: { item: Item; cols: string }) {
   if (item.style === 'content') {
     return (
-      <div className="card flex h-full flex-col items-start justify-center px-6 py-10 md:px-10">
-        <Lines as="h2" text={item.heading} className="block t-h2 mb-4" />
+      <div className="u-card flex h-full flex-col items-start justify-center px-6 py-10 md:px-10">
+        <Lines as="h2" text={item.heading} className="block u-t-h2 mb-4" />
         {item.subheading ? <p className="mb-4 font-serif text-[22px] italic text-bronze md:text-[26px]">{item.subheading}</p> : null}
         {hasContent(item.content) ? <RichText data={item.content} className="rt mb-6" /> : null}
-        {item.link ? <CMSLink link={item.link} variant="none" className="btn-out" /> : null}
+        {item.link ? <CMSLink link={item.link} variant="none" className="u-btn-out" /> : null}
       </div>
     )
   }
@@ -42,11 +42,11 @@ function ImageCard({ item, cols }: { item: Item; cols: string }) {
           sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
           className="object-cover transition-transform duration-500 group-hover:scale-105"
         />
-        {item.badge ? <span className="pill absolute left-4 top-4 z-10 !bg-ink !text-sand">{item.badge}</span> : null}
+        {item.badge ? <span className="u-pill absolute left-4 top-4 z-10 !bg-ink !text-sand">{item.badge}</span> : null}
       </span>
       <span className="block pt-4">
         <Lines as="h3" text={item.heading} className="block font-display text-[24px] leading-[1.08] text-ink transition-colors group-hover:text-bronze md:text-[28px]" />
-        {item.link?.label ? <span className="lnk mt-1 text-[15px]">{item.link.label}</span> : null}
+        {item.link?.label ? <span className="u-lnk mt-1 text-[15px]">{item.link.label}</span> : null}
       </span>
     </>
   )
@@ -83,7 +83,7 @@ function IconItem({ item }: { item: Item }) {
       <RichText data={item.content} className="rt-card mt-3 !text-[14px] !leading-[1.55]" />
       {item.link ? (
         <div className="mt-3">
-          <CMSLink link={item.link} variant="none" className="lnk text-[15px]" />
+          <CMSLink link={item.link} variant="none" className="u-lnk text-[15px]" />
         </div>
       ) : null}
     </div>
@@ -98,11 +98,11 @@ export function Columns({ block }: { block: ColumnsBlock }) {
 
   if (style === 'iconAside') {
     return (
-      <section className="bg-why sec">
-        <div className="wrap">
+      <section className="u-bg-why u-sec">
+        <div className="u-wrap">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] lg:gap-16">
             <div>
-              <Lines as="h2" text={block.heading} className="block t-h2" />
+              <Lines as="h2" text={block.heading} className="block u-t-h2" />
               {hasContent(block.content) ? <RichText data={block.content} className="rt mt-5" /> : null}
             </div>
             <div className="grid grid-cols-1 gap-x-6 gap-y-10 [counter-reset:col] sm:grid-cols-2">
@@ -118,9 +118,9 @@ export function Columns({ block }: { block: ColumnsBlock }) {
 
   if (style === 'icon') {
     return (
-      <section className="bg-why sec">
-        <div className="wrap">
-          <Lines as="h2" text={block.heading} className={cn('block t-h2', center && 'text-center')} />
+      <section className="u-bg-why u-sec">
+        <div className="u-wrap">
+          <Lines as="h2" text={block.heading} className={cn('block u-t-h2', center && 'text-center')} />
           {hasContent(block.content) ? (
             <RichText data={block.content} className={cn('rt mt-5 max-w-[760px]', center && 'mx-auto text-center')} />
           ) : null}
@@ -137,9 +137,9 @@ export function Columns({ block }: { block: ColumnsBlock }) {
   // Image cards are rendered twice (phone list or carousel, and the tablet/desktop grid), as before
   const cards = items.map((it, i) => <ImageCard key={it.id || i} item={it} cols={cols} />)
   return (
-    <section className={cn('bg-cream', block.removeBottomMargin ? 'pb-6 pt-14 lg:pt-[88px]' : 'sec')}>
-      <div className="wrap">
-        {block.heading ? <Lines as="h2" text={block.heading} className={cn('block t-h2 mb-4', center && 'text-center')} /> : null}
+    <section className={cn('bg-cream', block.removeBottomMargin ? 'pb-6 pt-14 lg:pt-[88px]' : 'u-sec')}>
+      <div className="u-wrap">
+        {block.heading ? <Lines as="h2" text={block.heading} className={cn('block u-t-h2 mb-4', center && 'text-center')} /> : null}
         {hasContent(block.content) ? <RichText data={block.content} className={cn('rt max-w-[760px]', center && 'mx-auto text-center')} /> : null}
         <div className="mt-8 md:mt-12">
           {block.carousel ? (

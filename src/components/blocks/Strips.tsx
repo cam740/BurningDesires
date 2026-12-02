@@ -35,7 +35,7 @@ export function PostCard({
       href={`/blog/${post.slug}`}
       className={cn(
         'group flex h-full flex-col overflow-hidden transition-shadow hover:shadow-[var(--shadow-card)]',
-        featured ? 'panel-dark md:grid md:grid-cols-2' : 'card',
+        featured ? 'u-panel-dark md:grid md:grid-cols-2' : 'u-card',
         className,
       )}
       data-surface={featured ? 'dark' : undefined}
@@ -57,7 +57,7 @@ export function PostCard({
           {post.title}
         </h3>
         <div className="col-start-2 row-start-2 self-end">
-          <span className="lnk text-[16px]">
+          <span className="u-lnk text-[16px]">
             {readMore}
             <ArrowSmall className="h-4 w-4" />
           </span>
@@ -71,9 +71,9 @@ export async function LatestPosts({ heading, settings, exclude }: { heading?: st
   const posts = await getLatestPosts(3, exclude)
   if (!posts.length) return null
   return (
-    <section className="sec bg-cream">
-      <div className="wrap">
-        {heading ? <h2 className="t-h2 mb-10 text-center md:mb-14">{heading}</h2> : null}
+    <section className="u-sec bg-cream">
+      <div className="u-wrap">
+        {heading ? <h2 className="u-t-h2 mb-10 text-center md:mb-14">{heading}</h2> : null}
         <div className="grid grid-cols-1 items-stretch gap-6 md:grid-cols-2 lg:grid-cols-3">
           {posts.map((p) => (
             <PostCard key={p.id} post={p} readMore={settings.blog?.readMoreLabel || 'Read more'} />
@@ -90,7 +90,7 @@ export function Instagram({ settings }: { settings: Setting }) {
   if (!ig?.heading && !images.length) return null
   return (
     <section className="bg-cream pb-16 pt-4 md:pb-[72px]">
-      <div className="wrap">
+      <div className="u-wrap">
         <h2 className="mb-6 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
           <span className="font-display text-[32px] leading-none text-ink md:text-[45px]">{ig?.heading}</span>{' '}
           {ig?.handle ? (

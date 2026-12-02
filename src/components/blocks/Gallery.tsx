@@ -11,8 +11,8 @@ export function Gallery({ block }: { block: GalleryBlock }) {
   const images = (block.images || []).filter((i) => i.image)
   const text = hasContent(block.intro) || block.link
   return (
-    <section className={cn('bg-cream', block.removeBottomMargin ? 'pb-6 pt-14 lg:pt-[88px]' : 'sec')}>
-      <div className="wrap">
+    <section className={cn('bg-cream', block.removeBottomMargin ? 'pb-6 pt-14 lg:pt-[88px]' : 'u-sec')}>
+      <div className="u-wrap">
         {block.style === 'slider' ? (
           <FadeSlider className="relative h-[300px] bg-panel md:h-[480px] lg:h-[600px]" autoplayMs={6000}>
             {images.map((img, i) => {

@@ -15,7 +15,7 @@ const internalDocToHref = ({ linkNode }: { linkNode: { fields: Record<string, un
   return docHref(doc.relationTo, doc.value as { slug?: string; path?: string })
 }
 
-const converters: JSXConvertersFunction = ({ defaultConverters }) => ({
+export const converters: JSXConvertersFunction = ({ defaultConverters }) => ({
   ...defaultConverters,
   ...LinkJSXConverter({ internalDocToHref }),
   link: (args) => {

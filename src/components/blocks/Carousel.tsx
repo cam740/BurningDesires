@@ -18,15 +18,15 @@ export function Carousel({ block }: { block: CarouselBlock }) {
   const slides = block.slides || []
   const large = block.style === 'large'
   return (
-    <section className="sec bg-cream">
-      <div className="wrap">
-        {block.heading ? <Lines as="h2" text={block.heading} className="block t-h2 mb-4" /> : null}
+    <section className="u-sec bg-cream">
+      <div className="u-wrap">
+        {block.heading ? <Lines as="h2" text={block.heading} className="block u-t-h2 mb-4" /> : null}
         {hasContent(block.content) ? <RichText data={block.content} className="rt max-w-[760px] [&_p]:mb-2" /> : null}
         <div className={cn('mt-8 grid grid-cols-1 gap-5 md:mt-12', gridCols(slides.length))}>
           {slides.map((s, i) => {
             const img = media(s.image)
             return (
-              <div key={s.id || i} className="card flex flex-col overflow-hidden">
+              <div key={s.id || i} className="u-card flex flex-col overflow-hidden">
                 {img ? (
                   <div className={cn('relative overflow-hidden bg-panel', large ? 'aspect-[4/5]' : 'aspect-[4/3]')}>
                     <Media resource={s.image} fill sizes="(min-width: 1024px) 290px, (min-width: 640px) 50vw, 100vw" className="object-cover" />
@@ -41,7 +41,7 @@ export function Carousel({ block }: { block: CarouselBlock }) {
                   <RichText data={s.content} className="rt-card mt-3 !text-[14px] !leading-[1.6]" />
                   {s.link ? (
                     <div className="mt-auto pt-5">
-                      <CMSLink link={s.link} variant="none" className="lnk text-[15px]" />
+                      <CMSLink link={s.link} variant="none" className="u-lnk text-[15px]" />
                     </div>
                   ) : null}
                 </div>

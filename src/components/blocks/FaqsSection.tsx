@@ -11,8 +11,8 @@ import { Lines } from './shared'
 export function Faqs({ block }: { block: FaqsBlock }) {
   const img = media(block.image)
   return (
-    <section className="sec bg-cream">
-      <div className="wrap">
+    <section className="u-sec bg-cream">
+      <div className="u-wrap">
         <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-12">
           <div>
             <Lines as="h2" text={block.heading} className="block font-serif text-[38px] font-semibold leading-[0.95] text-ink md:text-[60px]" />

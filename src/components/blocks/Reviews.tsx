@@ -17,7 +17,7 @@ const Card = ({ r }: { r: Review }) => (
     <span
       aria-hidden
       data-initial={(r.name || '?').trim().charAt(0).toUpperCase()}
-      className="avatar-initial col-start-1 row-span-2 row-start-1 flex h-[44px] w-[44px] items-center justify-center rounded-full bg-[#e6c9a0] text-[20px] font-semibold text-white"
+      className="u-avatar-initial col-start-1 row-span-2 row-start-1 flex h-[44px] w-[44px] items-center justify-center rounded-full bg-[#e6c9a0] text-[20px] font-semibold text-white"
     />
     <GoogleG className="absolute right-5 top-5 h-5 w-5" />
     <div className="col-start-2 row-start-2 mt-1 flex gap-[2px]" aria-label={`${r.rating || 5} out of 5 stars`} role="img">
@@ -37,9 +37,9 @@ export async function Reviews({ block }: { block: ReviewsBlock }) {
   const reviews = picked.length ? picked : await getReviews()
   if (!reviews.length) return null
   return (
-    <section className="sec bg-cream">
-      <div className="wrap">
-        <Lines as="h2" text={block.heading} className="block t-h2 mb-4" />
+    <section className="u-sec bg-cream">
+      <div className="u-wrap">
+        <Lines as="h2" text={block.heading} className="block u-t-h2 mb-4" />
         {hasContent(block.content) ? <RichText data={block.content} className="rt max-w-[760px]" /> : null}
         <div className="mt-8 md:mt-10">
           <TrackSlider perView={{ base: 1 }} gapPx={16} className="md:hidden">
@@ -55,7 +55,7 @@ export async function Reviews({ block }: { block: ReviewsBlock }) {
         </div>
         {block.link ? (
           <div className="mt-8">
-            <CMSLink link={block.link} variant="none" className="lnk" />
+            <CMSLink link={block.link} variant="none" className="u-lnk" />
           </div>
         ) : null}
       </div>

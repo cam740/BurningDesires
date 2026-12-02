@@ -58,19 +58,19 @@ export default async function ProductPage({ params }: Args) {
       <section className="bg-cream pt-6 md:pt-8">
         <Breadcrumbs crumbs={[{ label: 'Products', url: '/products' }, { label: product.title, url: `/product/${slug}` }]} />
       </section>
-      <section className="sec bg-cream !pt-8 md:!pt-12">
-        <div className="wrap">
+      <section className="u-sec bg-cream !pt-8 md:!pt-12">
+        <div className="u-wrap">
           <div className="grid grid-cols-1 items-start gap-10 md:grid-cols-2 lg:gap-16">
             <ProductGallery images={images.map((m) => ({ url: m.url || '', alt: m.alt || product.title, width: m.width || 1200, height: m.height || 900 }))} />
             <div className="flex flex-col">
-              <h1 className="t-hero !text-[clamp(42px,5vw,72px)]">{product.title}</h1>
+              <h1 className="u-t-hero !text-[clamp(42px,5vw,72px)]">{product.title}</h1>
               {product.price != null ? (
                 <div className="mt-5 font-display text-[30px] leading-none text-bronze">
                   <span>{formatPrice(product.price)}</span>
                 </div>
               ) : null}
               <div className="mb-10 mt-8 flex flex-wrap gap-3">
-                <SmartLink href={enquireUrl} className="btn min-w-[220px]">
+                <SmartLink href={enquireUrl} className="u-btn min-w-[220px]">
                   {s?.enquireLabel || 'Enquire Now'}
                 </SmartLink>
               </div>
@@ -81,14 +81,14 @@ export default async function ProductPage({ params }: Args) {
       </section>
 
       {others.docs.length ? (
-        <section className="sec bg-cream !pt-4">
-          <div className="wrap">
+        <section className="u-sec bg-cream !pt-4">
+          <div className="u-wrap">
             <div className="mb-8 flex flex-col gap-5 md:mb-10 md:flex-row md:items-end md:justify-between">
-              <h2 className="t-h2">{s?.rangeHeading}</h2>
+              <h2 className="u-t-h2">{s?.rangeHeading}</h2>
             </div>
             <div className="grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-6">
               {others.docs.map((o) => (
-                <SmartLink key={o.id} href={`/product/${o.slug}`} className="card group block overflow-hidden">
+                <SmartLink key={o.id} href={`/product/${o.slug}`} className="u-card group block overflow-hidden">
                   <span className="relative block aspect-[4/5] bg-white">
                     <Media resource={o.image} fill sizes="(min-width: 768px) 280px, 50vw" className="object-contain p-4 transition-transform duration-500 group-hover:scale-105" />
                   </span>
@@ -111,21 +111,21 @@ export default async function ProductPage({ params }: Args) {
       ) : null}
 
       {product.supportingHeading || product.benefits?.length ? (
-        <section className="sec bg-cream !pt-4">
-          <div className="wrap">
+        <section className="u-sec bg-cream !pt-4">
+          <div className="u-wrap">
             <div className="grid grid-cols-1 items-start gap-6 md:grid-cols-2">
-              <div className="card flex flex-col p-6 md:p-10">
-                <h2 className="t-h2 !text-[clamp(30px,3.2vw,44px)] mb-6">{product.supportingHeading}</h2>
+              <div className="u-card flex flex-col p-6 md:p-10">
+                <h2 className="u-t-h2 !text-[clamp(30px,3.2vw,44px)] mb-6">{product.supportingHeading}</h2>
                 <RichText data={product.supportingContent} className="product-rt" />
                 {product.supportingButtonLabel ? (
                   <div className="mt-8">
-                    <SmartLink href={enquireUrl} className="btn">
+                    <SmartLink href={enquireUrl} className="u-btn">
                       {product.supportingButtonLabel}
                     </SmartLink>
                   </div>
                 ) : null}
               </div>
-              <div className="panel-dark flex flex-col p-6 md:p-10" data-surface="dark">
+              <div className="u-panel-dark flex flex-col p-6 md:p-10" data-surface="dark">
                 {product.benefitsHeading ? <h3 className="mb-6 font-display text-[28px] leading-[1.1] text-white md:text-[36px]">{product.benefitsHeading}</h3> : null}
                 <ul className="grid grid-cols-1 gap-x-8 gap-y-3 sm:grid-cols-2">
                   {(product.benefits || []).map((b) => (
@@ -142,9 +142,9 @@ export default async function ProductPage({ params }: Args) {
       ) : null}
 
       {s?.benefits?.length ? (
-        <section className="bg-why sec">
-          <div className="wrap">
-            {s.benefitsHeading ? <h2 className="t-h2 mb-10 md:mb-12">{s.benefitsHeading}</h2> : null}
+        <section className="u-bg-why u-sec">
+          <div className="u-wrap">
+            {s.benefitsHeading ? <h2 className="u-t-h2 mb-10 md:mb-12">{s.benefitsHeading}</h2> : null}
             <div className="grid grid-cols-1 gap-x-6 gap-y-10 [counter-reset:col] sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
               {s.benefits.map((b) => (
                 <div key={b.id || b.title} className="border-t border-ink/30 pt-4 [counter-increment:col]">

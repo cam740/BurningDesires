@@ -178,7 +178,7 @@ export function FormRenderer({ form, variant = 'contact', privacyUrl = '/privacy
           <button
             type="submit"
             disabled={status === 'loading'}
-            className="btn group w-full disabled:opacity-50"
+            className="u-btn group w-full disabled:opacity-50"
           >
             <span>{status === 'loading' ? 'Sending…' : form.submitButtonLabel || 'Submit'}</span>
             <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
@@ -190,7 +190,7 @@ export function FormRenderer({ form, variant = 'contact', privacyUrl = '/privacy
           <button
             type="submit"
             disabled={status === 'loading'}
-            className={cn(dark ? 'btn-sand' : 'btn', 'w-full justify-between sm:w-auto sm:min-w-[268px] disabled:opacity-50')}
+            className={cn(dark ? 'u-btn-sand' : 'u-btn', 'w-full justify-between sm:w-auto sm:min-w-[268px] disabled:opacity-50')}
           >
             <span>{status === 'loading' ? 'Sending…' : form.submitButtonLabel || 'Submit'}</span>
             <ArrowRight className="w-4 h-4 ml-4" />

@@ -18,7 +18,7 @@ export function Breadcrumbs({ crumbs, className, dark }: { crumbs: Crumb[]; clas
   if (!crumbs.length) return null
   const all = [{ label: 'Home', url: '/' }, ...crumbs]
   return (
-    <nav aria-label="Breadcrumb" className={cn('wrap', className)}>
+    <nav aria-label="Breadcrumb" className={cn('u-wrap', className)}>
       <div className="overflow-x-auto scrollbar-hide">
         <ol className="flex min-w-max items-center gap-2 text-[13px] leading-[22px] md:text-[14px]">
           {all.map((c, i) => (
@@ -75,7 +75,7 @@ export function TrustBar({ settings, className, compact }: { settings: Setting; 
       </span>
     </span>
   )
-  const cell = cn('relative flex items-center justify-center px-4 py-4 text-center', !compact && 'trust-cell')
+  const cell = cn('relative flex items-center justify-center px-4 py-4 text-center', !compact && 'u-trust-cell')
   const points = settings.trustPoints || []
   return (
     <div className={cn('grid grid-cols-1 sm:grid-cols-2', !compact && points.length >= 3 && 'md:grid-cols-4', className)}>
@@ -117,7 +117,7 @@ export function SectionHead({
   if (!heading) return null
   return (
     <div className={cn(center && 'text-center', className)}>
-      <Lines as={as} text={heading} className={cn('block t-h2', headingClassName)} />
+      <Lines as={as} text={heading} className={cn('block u-t-h2', headingClassName)} />
     </div>
   )
 }

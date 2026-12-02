@@ -7,6 +7,7 @@ import { Appointment, ContactDetails, ContactForm, FormBlock } from './Forms'
 import { Gallery } from './Gallery'
 import { Hero, PageHeader } from './Heroes'
 import { LogoStrip } from './LogoStrip'
+import * as D from '@/components/design/blocks'
 import { Reviews } from './Reviews'
 import {
   CallToAction,
@@ -24,11 +25,23 @@ import type { Crumb } from './shared'
 
 type Block = NonNullable<Page['layout']>[number]
 
-export function RenderBlocks({ blocks, crumbs = [], settings }: { blocks?: Block[] | null; crumbs?: Crumb[]; settings: Setting }) {
+export function RenderBlocks({
+  blocks,
+  crumbs = [],
+  settings,
+  title = '',
+  design,
+}: {
+  blocks?: Block[] | null
+  crumbs?: Crumb[]
+  settings: Setting
+  title?: string
+  /** Redesign pages: no rich-text wrapper styles around the design markup. */
+  design?: boolean
+}) {
   if (!blocks?.length) return null
-  return (
-    <div className="flexible-content">
-      {blocks.map((block, i) => {
+  const ctx: D.Ctx = { settings, crumbs, title }
+  const out = blocks.map((block, i) => {
         const key = block.id || `${block.blockType}-${i}`
         switch (block.blockType) {
           case 'hero':
@@ -75,10 +88,41 @@ export function RenderBlocks({ blocks, crumbs = [], settings }: { blocks?: Block
             return <Appointment key={key} block={block} settings={settings} />
           case 'logoStrip':
             return <LogoStrip key={key} block={block} />
+          case 'dHero':
+            return <D.DHero key={key} block={block} ctx={ctx} />
+          case 'dReviews':
+            return <D.DReviews key={key} block={block} ctx={ctx} />
+          case 'dTrust':
+            return <D.TrustFlow key={key} settings={settings} />
+          case 'dCards':
+            return <D.DCards key={key} block={block} />
+          case 'dBrands':
+            return <D.DBrands key={key} block={block} />
+          case 'dProjects':
+            return <D.DProjects key={key} block={block} />
+          case 'dQuote':
+            return <D.DQuote key={key} block={block} ctx={ctx} />
+          case 'dFeature':
+            return <D.DFeature key={key} block={block} />
+          case 'dSteps':
+            return <D.DSteps key={key} block={block} />
+          case 'dTimeline':
+            return <D.DTimeline key={key} block={block} />
+          case 'dStory':
+            return <D.DStory key={key} block={block} />
+          case 'dRange':
+            return <D.DRange key={key} block={block} />
+          case 'dShowroom':
+            return <D.DShowroom key={key} block={block} ctx={ctx} />
+          case 'dFaq':
+            return <D.DFaq key={key} block={block} />
+          case 'dBlog':
+            return <D.DBlog key={key} block={block} ctx={ctx} />
+          case 'dInstagram':
+            return <D.DInstagram key={key} block={block} ctx={ctx} />
           default:
             return null
         }
-      })}
-    </div>
-  )
+      })
+  return design ? <>{out}</> : <div className="flexible-content">{out}</div>
 }
