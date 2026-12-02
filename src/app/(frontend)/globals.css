@@ -3,6 +3,15 @@
 @import '@fontsource/libre-caslon-display/400.css';
 @import '@fontsource/cormorant-garamond/600.css';
 @import '@fontsource-variable/plus-jakarta-sans';
+/* Static families named exactly as the redesign's CSS asks for them */
+@import '@fontsource/plus-jakarta-sans/400.css';
+@import '@fontsource/plus-jakarta-sans/500.css';
+@import '@fontsource/plus-jakarta-sans/600.css';
+@import '@fontsource/plus-jakarta-sans/700.css';
+@import '@fontsource/poppins/400.css';
+@import '@fontsource/poppins/500.css';
+@import '@fontsource/poppins/600.css';
+@import '@fontsource/cormorant-garamond/400-italic.css';
 
 /* ------------------------------------------------------------------ */
 /* Design tokens (2026 redesign)                                       */
@@ -76,84 +85,84 @@
 
 @layer components {
   /* Layout */
-  .wrap {
+  .u-wrap {
     width: 100%;
     max-width: 1240px;
     margin-inline: auto;
     padding-inline: 16px;
   }
   @media (min-width: 768px) {
-    .wrap {
+    .u-wrap {
       padding-inline: 40px;
     }
   }
-  .sec {
+  .u-sec {
     padding-block: 56px;
   }
   @media (min-width: 1024px) {
-    .sec {
+    .u-sec {
       padding-block: 88px;
     }
   }
-  .sec-tight {
+  .u-sec-tight {
     padding-block: 32px;
   }
   @media (min-width: 1024px) {
-    .sec-tight {
+    .u-sec-tight {
       padding-block: 48px;
     }
   }
 
   /* Type */
-  .t-hero {
+  .u-t-hero {
     font-family: var(--font-display);
     font-weight: 400;
     color: var(--color-ink);
     font-size: clamp(44px, 6.2vw, 90px);
     line-height: 0.86;
   }
-  .t-h2 {
+  .u-t-h2 {
     font-family: var(--font-display);
     font-weight: 400;
     color: var(--color-ink);
     font-size: clamp(34px, 4.1vw, 58px);
     line-height: 0.95;
   }
-  .t-h3 {
+  .u-t-h3 {
     font-family: var(--font-display);
     font-weight: 400;
     color: var(--color-ink);
     font-size: clamp(24px, 2.4vw, 32px);
     line-height: 1.08;
   }
-  .t-card {
+  .u-t-card {
     font-family: var(--font-display);
     font-weight: 400;
     color: var(--color-ink);
     font-size: 24px;
     line-height: 1.08;
   }
-  .t-lead {
+  .u-t-lead {
     font-size: 18px;
     line-height: 1.6;
     color: var(--color-body);
   }
-  .eyebrow {
+  .u-eyebrow {
     font: 700 14px/22.4px var(--font-sans);
     color: var(--color-bronze);
     text-transform: uppercase;
     letter-spacing: 0.02em;
   }
-  [data-surface='dark'] .eyebrow {
+  [data-surface='dark'] .u-eyebrow {
     color: var(--color-sand);
   }
 
   /* Buttons (design: 50px tall, 8px radius, Plus Jakarta 600 16px) */
-  .btn,
-  .btn-out,
-  .btn-ink,
-  .btn-sand,
-  .btn-out-dark {
+  .u-btn,
+  .u-btn-out,
+  .u-btn-ink,
+  .u-btn-sand,
+  .u-btn-out-dark {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -170,51 +179,51 @@
       border-color 0.2s,
       color 0.2s;
   }
-  .btn {
+  .u-btn {
     background: var(--color-gold);
     border-color: var(--color-gold);
     color: var(--color-ink);
   }
-  .btn:hover {
+  .u-btn:hover {
     background: var(--color-gold-dark);
     border-color: var(--color-gold-dark);
   }
-  .btn-ink {
+  .u-btn-ink {
     background: var(--color-ink);
     border-color: var(--color-ink);
     color: #fff;
   }
-  .btn-ink:hover {
+  .u-btn-ink:hover {
     background: #2e2824;
   }
-  .btn-out {
+  .u-btn-out {
     background: #fff;
     border-color: var(--color-bronze-2);
     color: var(--color-bronze-3);
   }
-  .btn-out:hover {
+  .u-btn-out:hover {
     background: var(--color-cream-2);
     color: var(--color-ink);
   }
-  .btn-sand {
+  .u-btn-sand {
     background: var(--color-sand);
     border-color: var(--color-sand);
     color: var(--color-ink);
   }
-  .btn-sand:hover {
+  .u-btn-sand:hover {
     background: var(--color-sand-dark);
     border-color: var(--color-sand-dark);
   }
-  .btn-out-dark {
+  .u-btn-out-dark {
     background: transparent;
     border-color: var(--color-sand);
     color: #fff;
   }
-  .btn-out-dark:hover {
+  .u-btn-out-dark:hover {
     background: #2e2824;
   }
   /* Underlined text link with arrow */
-  .lnk {
+  .u-lnk {
     display: inline-flex;
     align-items: center;
     gap: 8px;
@@ -224,16 +233,16 @@
     text-underline-offset: 3px;
     text-decoration-thickness: 1px;
   }
-  .lnk:hover {
+  .u-lnk:hover {
     color: var(--color-ink);
   }
-  [data-surface='dark'] .lnk {
+  [data-surface='dark'] .u-lnk {
     color: var(--color-sand);
   }
-  [data-surface='dark'] .lnk:hover {
+  [data-surface='dark'] .u-lnk:hover {
     color: #fff;
   }
-  .pill {
+  .u-pill {
     display: inline-flex;
     align-items: center;
     min-height: 28px;
@@ -245,26 +254,26 @@
   }
 
   /* Surfaces */
-  .card {
+  .u-card {
     background: #fff;
     border: 1px solid var(--color-line);
   }
-  .panel-dark {
+  .u-panel-dark {
     background: var(--color-ink);
     color: var(--color-on-dark);
   }
-  .panel-dark h2,
-  .panel-dark h3 {
+  .u-panel-dark h2,
+  .u-panel-dark h3 {
     color: #fff;
   }
-  .bg-why {
+  .u-bg-why {
     background:
       linear-gradient(rgb(230 220 205 / 0.35), rgb(230 220 205 / 0.35)),
       #e6dccd url('/design/why-bg.jpg') center / cover no-repeat;
   }
 
   /* Number badge (process steps, design's numbered timeline) */
-  .step-num {
+  .u-step-num {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -561,7 +570,7 @@
 
   /* Trust strip: short vertical rules between cells (desktop) */
   @media (min-width: 768px) {
-    .trust-cell + .trust-cell::before {
+    .u-trust-cell + .u-trust-cell::before {
       content: '';
       position: absolute;
       left: 0;
@@ -574,7 +583,7 @@
   }
 
   /* Review avatar initial, drawn by CSS so the page text is unchanged */
-  .avatar-initial::before {
+  .u-avatar-initial::before {
     content: attr(data-initial);
   }
 
@@ -619,4 +628,69 @@
       display: none;
     }
   }
+}
+
+/* Redesign: small additions to the ported template CSS (public/design/css) */
+.tpl-blogpost .prose > p:first-child {
+  font-size: 22px;
+  line-height: 1.5;
+  color: #1a1715;
+  font-weight: 500;
+}
+.bd .ok-msg p {
+  margin: 0 0 10px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.bd .ok-msg p:first-child {
+  margin: 0 0 4px;
+  font-weight: 700;
+  color: #1a1715;
+  font-size: 17px;
+}
+.bd .hm-err {
+  margin-top: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #b3261e;
+}
+.bd .cta .hm-err,
+.bd .qf3 .hm-err {
+  color: #ffb4a8;
+}
+.bd .pcard-txt p {
+  margin: 0;
+}
+.bd .show-note p,
+.bd .d3p p,
+.bd .diy2-txt p:last-child {
+  margin: 0;
+}
+
+/*
+ * The redesign's CSS was written against browser defaults. Undo Tailwind's preflight inside
+ * .bd (zero specificity, so the design's own rules still win).
+ */
+:where(.bd) :where(h1, h2, h3, h4, h5, h6, p, a, ul, ol, li, button, input, select, textarea, table, th, td, blockquote, figure, figcaption, hr, strong, b, summary, details, label, time) {
+  all: revert;
+}
+/* Not reverted (that would override their width/height/fill attributes); restore the inline default only */
+:where(.bd) :where(svg, video) {
+  display: inline;
+  vertical-align: baseline;
+}
+
+/* Contact template: the phone numbers styled as in the design's inline styles */
+.tpl-contact .icard p > a[href^='tel:'] {
+  font-weight: 700;
+  font-size: 22px;
+  color: #1a1715;
+  text-decoration: none;
+}
+.tpl-contact .besp-txt a[href^='tel:'] {
+  font: 700 16px/1.6 'Plus Jakarta Sans', sans-serif;
+  color: #7a5a33;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
 }

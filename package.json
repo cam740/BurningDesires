@@ -11,7 +11,8 @@
     "generate:types": "cross-env NODE_OPTIONS=--no-deprecation payload generate:types",
     "generate:importmap": "cross-env NODE_OPTIONS=--no-deprecation payload generate:importmap",
     "import:scrape": "python3 scripts/import/scrape.py",
-    "import:seed": "cross-env NODE_OPTIONS=--no-deprecation payload run scripts/import/seed.ts"
+    "import:seed": "cross-env NODE_OPTIONS=--no-deprecation payload run scripts/import/seed.ts",
+    "design:build": "cross-env NODE_ENV=production NODE_OPTIONS=--no-deprecation payload run scripts/design/build-content.ts"
   },
   "dependencies": {
     "@fontsource-variable/josefin-sans": "^5.2.0",
@@ -19,6 +20,8 @@
     "@fontsource/cormorant-garamond": "^5.2.0",
     "@fontsource/cormorant-infant": "^5.2.0",
     "@fontsource/libre-caslon-display": "^5.3.0",
+    "@fontsource/plus-jakarta-sans": "^5.3.0",
+    "@fontsource/poppins": "^5.3.0",
     "@payloadcms/db-postgres": "^3.94.1",
     "@payloadcms/live-preview-react": "^3.94.1",
     "@payloadcms/next": "^3.94.1",
