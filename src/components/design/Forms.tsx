@@ -2,9 +2,11 @@
 
 import { RichText as LexicalRichText } from '@payloadcms/richtext-lexical/react'
 import type { SerializedEditorState } from '@payloadcms/richtext-lexical/lexical'
-import { type CSSProperties, type FormEvent, useState } from 'react'
+import { type CSSProperties, type FormEvent, useEffect, useRef, useState } from 'react'
 
 import type { Form } from '@/payload-types'
+
+import { pushEvent } from '@/components/tracking/track'
 
 import { IArrow, ICheck, IPhone } from './icons'
 
@@ -25,11 +27,12 @@ async function submit(form: Form, values: Record<string, string>) {
     body: JSON.stringify({ form: form.id, submissionData }),
   })
   if (!res.ok) throw new Error((await res.json().catch(() => null))?.errors?.[0]?.message || 'Something went wrong. Please call us instead.')
+  pushEvent('form_submit', { form_name: form.title, form_id: form.id })
 }
 
-function Done({ form, again, againLabel }: { form: Form; again: () => void; againLabel: string }) {
+function Done({ form, again, againLabel, focusRef }: { form: Form; again: () => void; againLabel: string; focusRef?: React.Ref<HTMLDivElement> }) {
   return (
-    <div className="ok" role="status">
+    <div className="ok" role="status" ref={focusRef} tabIndex={-1}>
       <span className="okic">
         <ICheck />
       </span>
@@ -98,6 +101,7 @@ export function HelpMeChoose({ form, copy, phone, tel, className = 'qf3 hm' }: {
     setError(null)
     try {
       await submit(form, v)
+      pushEvent('help_me_choose_complete', { form_name: form.title, fuel: v.fuel, chimney: v.chimney, budget: v.budget, next_step: v.nextStep })
       setSent(true)
     } catch (err) {
       setError(err instanceof Error ? err.message : String(err))
@@ -105,6 +109,16 @@ export function HelpMeChoose({ form, copy, phone, tel, className = 'qf3 hm' }: {
       setBusy(false)
     }
   }
+  // On each step change, move focus to the new step's question (screen readers also hear the
+  // "2 of 3" status through the live region)
+  const qRef = useRef<HTMLParagraphElement>(null)
+  const shown = useRef(`${step}:${sent}`)
+  useEffect(() => {
+    const now = `${step}:${sent}`
+    if (shown.current === now) return // first render (and React's dev double-run): leave focus alone
+    shown.current = now
+    qRef.current?.focus()
+  }, [step, sent])
   const reset = () => {
     setSent(false)
     setStep(1)
@@ -114,14 +128,16 @@ export function HelpMeChoose({ form, copy, phone, tel, className = 'qf3 hm' }: {
     <div className={className}>
       <div className="hm-hd">
         <p className="hm-t">{copy.title}</p>
-        <p className="hm-s">{label}</p>
+        <p className="hm-s" aria-live="polite" aria-atomic="true">
+          {label}
+        </p>
       </div>
       <div className="hm-bar" aria-hidden="true">
         <span style={{ width: pct }} />
       </div>
       {!sent && step === 1 && fuel ? (
         <>
-          <p className="hm-q" id="hm-q1">
+          <p className="hm-q" id="hm-q1" ref={qRef} tabIndex={-1}>
             {fuel.label}
           </p>
           {copy.firstStep === 'tiles' ? (
@@ -168,7 +184,9 @@ export function HelpMeChoose({ form, copy, phone, tel, className = 'qf3 hm' }: {
       ) : null}
       {!sent && step === 2 ? (
         <>
-          <p className="hm-q">{copy.step2Title}</p>
+          <p className="hm-q" ref={qRef} tabIndex={-1}>
+            {copy.step2Title}
+          </p>
           {chips(chimney)}
           {chips(budget)}
           <button className={`btn hm-next${v.chimney && v.budget ? '' : ' dis'}`} type="button" aria-disabled={!(v.chimney && v.budget)} onClick={() => v.chimney && v.budget && setStep(3)}>
@@ -181,7 +199,9 @@ export function HelpMeChoose({ form, copy, phone, tel, className = 'qf3 hm' }: {
       ) : null}
       {!sent && step === 3 ? (
         <>
-          <p className="hm-q">{copy.step3Title}</p>
+          <p className="hm-q" ref={qRef} tabIndex={-1}>
+            {copy.step3Title}
+          </p>
           <form onSubmit={onSubmit}>
             {inputs.map((f) => (
               <input
@@ -211,7 +231,7 @@ export function HelpMeChoose({ form, copy, phone, tel, className = 'qf3 hm' }: {
           </button>
         </>
       ) : null}
-      {sent ? <Done form={form} again={reset} againLabel={copy.sendAnotherLabel} /> : null}
+      {sent ? <Done form={form} again={reset} againLabel={copy.sendAnotherLabel} focusRef={qRef as unknown as React.Ref<HTMLDivElement>} /> : null}
       {phone ? (
         <p className="qcall">
           {copy.callLabel}{' '}

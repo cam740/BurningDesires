@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation'
 import { type FormEvent, type ReactNode, useState } from 'react'
 
 import { ArrowRight, Mail, Phone } from '@/components/Icons'
+import { pushEvent } from '@/components/tracking/track'
 import type { Form } from '@/payload-types'
 import { cn } from '@/lib/utils'
 
@@ -56,6 +57,7 @@ export function FormRenderer({ form, variant = 'contact', privacyUrl = '/privacy
         body: JSON.stringify({ form: form.id, submissionData }),
       })
       if (!res.ok) throw new Error((await res.json().catch(() => null))?.errors?.[0]?.message || 'Something went wrong')
+      pushEvent('form_submit', { form_name: form.title, form_id: form.id })
       if (form.confirmationType === 'redirect' && form.redirect?.url) {
         router.push(form.redirect.url)
         return
