@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 
+import { Calendar, UserIcon } from '@/components/Icons'
 import { Media } from '@/components/Media'
 import { RichText } from '@/components/RichText'
 import { SiteShell } from '@/components/SiteShell'
@@ -43,46 +44,56 @@ export default async function PostPage({ params }: Args) {
   const date = post.publishedAt ? new Date(post.publishedAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) : null
   return (
     <SiteShell>
-      <Breadcrumbs crumbs={[{ label: settings.blog?.heading || 'Blog', url: '/blog' }, { label: post.title, url: `/blog/${slug}` }]} className="pt-2 md:pt-6 pb-0 md:pb-2" />
-      {post.featuredImage ? (
-        <section className="w-full mt-8 mb-8 md:mb-16">
-          <div className="container-custom">
-            <div className="relative w-full h-[350px] md:h-[600px] rounded-lg overflow-hidden">
-              <Media resource={post.featuredImage} fill priority sizes="(min-width: 1440px) 1360px, 100vw" className="object-cover" />
+      <section className="bg-cream pb-6 pt-6 md:pt-8">
+        <Breadcrumbs crumbs={[{ label: settings.blog?.heading || 'Blog', url: '/blog' }, { label: post.title, url: `/blog/${slug}` }]} />
+      </section>
+      <div className="flex flex-col">
+        {post.featuredImage ? (
+          <section className="order-2 bg-cream">
+            <div className="wrap">
+              <div className="relative h-[260px] w-full overflow-hidden bg-panel md:h-[560px]">
+                <Media resource={post.featuredImage} fill priority sizes="(min-width: 1240px) 1160px, 100vw" className="object-cover" />
+              </div>
             </div>
-          </div>
-        </section>
-      ) : null}
-      <section className="section-padding bg-white">
-        <div className="container-custom">
-          <article className="max-w-4xl">
-            <header className="mb-8 md:mb-12">
-              <h1 className="text-[30px] md:text-[50px] leading-[36px] md:leading-[60px] font-serif font-medium text-black uppercase mb-6 md:mb-8 text-center md:text-left">{post.title}</h1>
-              <div className="flex flex-col md:flex-row items-center md:items-start justify-center md:justify-start gap-4 md:gap-6 pb-6 md:pb-8 border-b border-[#E6E6E6]">
-                {post.author ? <span className="text-[14px] md:text-[16px] font-serif font-medium text-black">{post.author}</span> : null}
+          </section>
+        ) : null}
+        <section className="order-1 bg-cream pb-10 md:pb-14">
+          <div className="wrap">
+            <header className="max-w-[860px]">
+              <h1 className="t-hero !text-[clamp(40px,5.4vw,76px)] !leading-[0.95]">{post.title}</h1>
+              <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-[14px] text-muted">
+                {post.author ? (
+                  <span className="order-2 inline-flex items-center gap-[6px]">
+                    <UserIcon className="h-[14px] w-[14px] text-bronze" />
+                    {post.author}
+                  </span>
+                ) : null}
                 {date ? (
-                  <time dateTime={post.publishedAt || undefined} className="text-[14px] md:text-[16px] font-serif font-medium text-black">
+                  <time dateTime={post.publishedAt || undefined} className="order-1 inline-flex items-center gap-[6px]">
+                    <Calendar className="h-[14px] w-[14px] text-bronze" />
                     {date}
                   </time>
                 ) : null}
               </div>
             </header>
-            {post.excerpt ? (
-              <div className="mb-8 md:mb-12">
-                <p className="text-[18px] md:text-[24px] leading-[26px] md:leading-[34px] font-serif font-medium text-black italic text-center md:text-left">{post.excerpt}</p>
-              </div>
-            ) : null}
+          </div>
+        </section>
+      </div>
+      <section className="sec bg-cream">
+        <div className="wrap">
+          <article className="max-w-[760px]">
+            {post.excerpt ? <p className="mb-8 text-[20px] font-medium leading-[1.55] text-ink md:text-[22px]">{post.excerpt}</p> : null}
             <RichText data={post.content} className="post-body" />
           </article>
         </div>
       </section>
       {related.length ? (
-        <section className="section-padding bg-white">
-          <div className="container-custom">
-            <h2 className="text-[25px] md:text-[40px] font-serif font-medium text-black text-center mb-12 uppercase">{settings.blog?.relatedHeading || 'Related posts'}</h2>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
+        <section className="sec bg-cream !pt-0">
+          <div className="wrap">
+            <h2 className="t-h2 mb-10 text-center md:mb-14">{settings.blog?.relatedHeading || 'Related posts'}</h2>
+            <div className="grid grid-cols-1 items-stretch gap-6 md:grid-cols-2 lg:grid-cols-3">
               {related.map((p) => (
-                <PostCard key={p.id} post={p} dark={false} readMore={settings.blog?.readMoreLabel || 'Read more'} />
+                <PostCard key={p.id} post={p} readMore={settings.blog?.readMoreLabel || 'Read more'} />
               ))}
             </div>
           </div>

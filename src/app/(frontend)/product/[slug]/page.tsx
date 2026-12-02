@@ -2,7 +2,6 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 
 import { buttonClass, SmartLink } from '@/components/CMSLink'
-import { Heart, TagIcon } from '@/components/Icons'
 import { Media } from '@/components/Media'
 import { RichText } from '@/components/RichText'
 import { SiteShell } from '@/components/SiteShell'
@@ -56,20 +55,22 @@ export default async function ProductPage({ params }: Args) {
   const enquireUrl = s?.enquireUrl || '/contact-us'
   return (
     <SiteShell showInstagram showLatestPosts latestPostsHeading={s?.postsHeading}>
-      <Breadcrumbs crumbs={[{ label: 'Products', url: '/products' }, { label: product.title, url: `/product/${slug}` }]} className="pt-2 md:pt-6 pb-0" />
-      <section className="section-padding pt-4 pb-8 md:pt-6 md:pb-12">
-        <div className="container-custom">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-24 items-start">
+      <section className="bg-cream pt-6 md:pt-8">
+        <Breadcrumbs crumbs={[{ label: 'Products', url: '/products' }, { label: product.title, url: `/product/${slug}` }]} />
+      </section>
+      <section className="sec bg-cream !pt-8 md:!pt-12">
+        <div className="wrap">
+          <div className="grid grid-cols-1 items-start gap-10 md:grid-cols-2 lg:gap-16">
             <ProductGallery images={images.map((m) => ({ url: m.url || '', alt: m.alt || product.title, width: m.width || 1200, height: m.height || 900 }))} />
             <div className="flex flex-col">
-              <h1 className="text-[32px] md:text-[50px] font-serif font-medium uppercase leading-tight mb-2">{product.title}</h1>
+              <h1 className="t-hero !text-[clamp(42px,5vw,72px)]">{product.title}</h1>
               {product.price != null ? (
-                <div className="text-[20px] md:text-[24px] font-sans font-medium mb-8">
-                  <span className="text-black">{formatPrice(product.price)}</span>
+                <div className="mt-5 font-display text-[30px] leading-none text-bronze">
+                  <span>{formatPrice(product.price)}</span>
                 </div>
               ) : null}
-              <div className="flex flex-wrap gap-4 mb-10">
-                <SmartLink href={enquireUrl} className="inline-block px-8 py-1.5 bg-[#c29b7d] text-white uppercase font-serif font-bold text-sm hover:bg-[#b08a6c] transition-colors">
+              <div className="mb-10 mt-8 flex flex-wrap gap-3">
+                <SmartLink href={enquireUrl} className="btn min-w-[220px]">
                   {s?.enquireLabel || 'Enquire Now'}
                 </SmartLink>
               </div>
@@ -80,57 +81,60 @@ export default async function ProductPage({ params }: Args) {
       </section>
 
       {others.docs.length ? (
-        <div className="mt-24">
-          <section className="container-custom">
-            <h2 className="text-[25px] md:text-[40px] font-serif font-medium uppercase text-black mb-6">{s?.rangeHeading}</h2>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-10">
+        <section className="sec bg-cream !pt-4">
+          <div className="wrap">
+            <div className="mb-8 flex flex-col gap-5 md:mb-10 md:flex-row md:items-end md:justify-between">
+              <h2 className="t-h2">{s?.rangeHeading}</h2>
+            </div>
+            <div className="grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-6">
               {others.docs.map((o) => (
-                <SmartLink key={o.id} href={`/product/${o.slug}`} className="group block text-center">
-                  <div className="relative aspect-[4/5] border border-transparent group-hover:border-[#ded9d5] mb-4 bg-white">
-                    <Media resource={o.image} fill sizes="(min-width: 768px) 25vw, 50vw" className="object-contain" />
-                    <Heart className="absolute right-4 top-4 w-4 h-4 text-black" />
-                  </div>
-                  <h3 className="font-serif text-[16px] md:text-[18px] text-black">{o.title}</h3>
-                  {o.price != null ? <p className="font-sans text-[14px] text-black mt-1">{formatPrice(o.price)}</p> : null}
+                <SmartLink key={o.id} href={`/product/${o.slug}`} className="card group block overflow-hidden">
+                  <span className="relative block aspect-[4/5] bg-white">
+                    <Media resource={o.image} fill sizes="(min-width: 768px) 280px, 50vw" className="object-contain p-4 transition-transform duration-500 group-hover:scale-105" />
+                  </span>
+                  <span className="block border-t border-line px-4 pb-5 pt-4">
+                    <h3 className="font-display text-[20px] leading-[1.1] text-ink group-hover:text-bronze md:text-[22px]">{o.title}</h3>
+                    {o.price != null ? <p className="mt-2 text-[15px] font-semibold text-bronze">{formatPrice(o.price)}</p> : null}
+                  </span>
                 </SmartLink>
               ))}
             </div>
             {s?.viewAllUrl ? (
-              <div className="mt-8 text-center">
+              <div className="mt-10">
                 <SmartLink href={s.viewAllUrl} className={buttonClass.outline}>
                   {s.viewAllLabel}
                 </SmartLink>
               </div>
             ) : null}
-          </section>
-        </div>
+          </div>
+        </section>
       ) : null}
 
       {product.supportingHeading || product.benefits?.length ? (
-        <section className="section-padding bg-white">
-          <div className="container-custom">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-24 items-start border-t pt-16 md:pt-24 mt-16 md:mt-24">
-              <div className="flex flex-col">
-                <h2 className="text-[24px] md:text-[41px] font-serif font-medium uppercase leading-tight mb-8 max-w-lg">{product.supportingHeading}</h2>
-                <RichText data={product.supportingContent} className="product-rt font-light" />
+        <section className="sec bg-cream !pt-4">
+          <div className="wrap">
+            <div className="grid grid-cols-1 items-start gap-6 md:grid-cols-2">
+              <div className="card flex flex-col p-6 md:p-10">
+                <h2 className="t-h2 !text-[clamp(30px,3.2vw,44px)] mb-6">{product.supportingHeading}</h2>
+                <RichText data={product.supportingContent} className="product-rt" />
                 {product.supportingButtonLabel ? (
                   <div className="mt-8">
-                    <SmartLink href={enquireUrl} className="inline-block px-8 py-1.5 bg-black text-white uppercase text-sm font-serif font-bold hover:bg-gray-800 transition-colors">
+                    <SmartLink href={enquireUrl} className="btn">
                       {product.supportingButtonLabel}
                     </SmartLink>
                   </div>
                 ) : null}
               </div>
-              <div className="flex flex-col">
-                {product.benefitsHeading ? <h3 className="text-[20px] md:text-[41px] font-serif font-medium uppercase mb-8">{product.benefitsHeading}</h3> : null}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-4">
+              <div className="panel-dark flex flex-col p-6 md:p-10" data-surface="dark">
+                {product.benefitsHeading ? <h3 className="mb-6 font-display text-[28px] leading-[1.1] text-white md:text-[36px]">{product.benefitsHeading}</h3> : null}
+                <ul className="grid grid-cols-1 gap-x-8 gap-y-3 sm:grid-cols-2">
                   {(product.benefits || []).map((b) => (
-                    <div key={b.id || b.text} className="flex items-start gap-2 text-[#4a4a4a] font-sans font-light">
-                      <span className="text-gray-400 mt-1">•</span>
+                    <li key={b.id || b.text} className="flex items-start gap-3 text-[15px] leading-[1.5] text-on-dark">
+                      <span aria-hidden className="flex-none text-gold">•</span>
                       <span>{b.text}</span>
-                    </div>
+                    </li>
                   ))}
-                </div>
+                </ul>
               </div>
             </div>
           </div>
@@ -138,24 +142,26 @@ export default async function ProductPage({ params }: Args) {
       ) : null}
 
       {s?.benefits?.length ? (
-        <div className="mt-16">
-          <section className="section-padding pb-16 md:pb-20 bg-white">
-            <div className="container-custom">
-              {s.benefitsHeading ? <h2 className="text-[25px] md:text-[30px] font-serif font-medium text-black text-center mb-8 md:mb-12 uppercase">{s.benefitsHeading}</h2> : null}
-              <div className="max-w-md md:max-w-none mx-auto flex flex-wrap justify-center -mx-3 md:-mx-4">
-                {s.benefits.map((b) => (
-                  <div key={b.id || b.title} className="w-1/2 md:w-1/3 lg:w-1/5 px-3 md:px-4 mb-6 md:mb-8 text-center">
-                    <div className="w-16 h-16 mx-auto mb-1 lg:mb-4 flex items-center justify-center">
-                      {media(b.icon) ? <Media resource={b.icon} className="w-[30px] h-[30px] object-contain" /> : <TagIcon />}
+        <section className="bg-why sec">
+          <div className="wrap">
+            {s.benefitsHeading ? <h2 className="t-h2 mb-10 md:mb-12">{s.benefitsHeading}</h2> : null}
+            <div className="grid grid-cols-1 gap-x-6 gap-y-10 [counter-reset:col] sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+              {s.benefits.map((b) => (
+                <div key={b.id || b.title} className="border-t border-ink/30 pt-4 [counter-increment:col]">
+                  {media(b.icon) ? (
+                    <div className="mb-5 flex h-10 items-center">
+                      <Media resource={b.icon} className="h-[30px] w-[30px] object-contain" />
                     </div>
-                    <h3 className="text-[16px] md:text-[20px] font-medium font-serif mb-2 uppercase text-black">{b.title}</h3>
-                    {b.text ? <p className="text-[13px] font-sans">{b.text}</p> : null}
-                  </div>
-                ))}
-              </div>
+                  ) : (
+                    <div aria-hidden className="mb-5 text-[13px] font-semibold tracking-[0.04em] text-ink before:content-[counter(col,decimal-leading-zero)]" />
+                  )}
+                  <h3 className="font-display text-[23px] leading-[1.07] text-ink">{b.title}</h3>
+                  {b.text ? <p className="mt-3 text-[14px] leading-[1.55] text-body">{b.text}</p> : null}
+                </div>
+              ))}
             </div>
-          </section>
-        </div>
+          </div>
+        </section>
       ) : null}
     </SiteShell>
   )
