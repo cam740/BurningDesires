@@ -31,6 +31,20 @@ export function Br({ text }: { text?: string | null }) {
 }
 
 /** Payload media as an <img> with a responsive srcset (the design's CSS sizes the element). */
+/**
+ * Where a media image is loaded from. Local development without Vercel Blob (no
+ * BLOB_READ_WRITE_TOKEN) usually has a copy of the database but not the uploaded files, so the
+ * design images (Media with sourceUrl "design:<file>", uploaded by the design migrations from
+ * public/design/home) are served from that folder instead. Staging and production always use Media.
+ */
+const designSrc = (m: Media) => {
+  if (process.env.NODE_ENV !== 'production' && !process.env.BLOB_READ_WRITE_TOKEN && m.sourceUrl?.startsWith('design:')) {
+    const file = m.sourceUrl.slice('design:'.length)
+    if (/^[\w.-]+$/.test(file)) return `/design/home/${file}`
+  }
+  return mediaUrl(m.url)
+}
+
 export function DImg({
   resource,
   className,
@@ -48,7 +62,7 @@ export function DImg({
 }) {
   const m = asMedia(resource) as Media | null
   if (!m?.url) return null
-  const src = mediaUrl(m.url)
+  const src = designSrc(m)
   const altText = alt ?? m.alt ?? ''
   if (m.mimeType === 'image/svg+xml' || src.endsWith('.svg')) {
     // eslint-disable-next-line @next/next/no-img-element
@@ -63,7 +77,7 @@ export function DImg({
 export const bgUrl = (resource: unknown, width = 1920) => {
   const m = asMedia(resource) as Media | null
   if (!m?.url) return null
-  const src = mediaUrl(m.url)
+  const src = designSrc(m)
   if (src.endsWith('.svg')) return src
   return getImageProps({ src, alt: '', width: m.width || width, height: m.height || 1080, sizes: '100vw' }).props.src
 }
@@ -72,7 +86,7 @@ export const bgUrl = (resource: unknown, width = 1920) => {
 export const heroImg = (resource: unknown) => {
   const m = asMedia(resource) as Media | null
   if (!m?.url) return null
-  const src = mediaUrl(m.url)
+  const src = designSrc(m)
   if (src.endsWith('.svg')) return { src, fetchPriority: 'high' as const, loading: 'eager' as const }
   const { props } = getImageProps({
     src,

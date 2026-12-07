@@ -9,7 +9,7 @@ A rebuild of [burningdesires.co.uk](https://burningdesires.co.uk) on **Next.js 1
 | Framework | Next.js 16 (App Router, React 19) |
 | CMS | Payload 3 (admin, REST and GraphQL, Lexical rich text, drafts, live preview) |
 | Database | Postgres (`@payloadcms/db-postgres`) |
-| Media | Local disk in dev; Vercel Blob when `BLOB_READ_WRITE_TOKEN` is set |
+| Media | Local disk in dev; Vercel Blob when `BLOB_READ_WRITE_TOKEN` is set. In `next dev` without the token, design images (Media whose source is `design:<file>`) load from `public/design/home`, so a copied database shows them without the uploaded files |
 | Styling | Tailwind CSS v4 with the original site's colours (gold `#C79760`, sage, taupe), fonts (Cormorant Garamond, Plus Jakarta Sans, Josefin Sans, Cormorant Infant via `@fontsource`) and components |
 | Plugins | nested-docs (page hierarchy and URLs), SEO, form builder, redirects |
 
