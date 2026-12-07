@@ -118,6 +118,14 @@ The seven designed pages (home, `/gas-fires`, `/locations/manchester`, `/about`,
 - Content: `scripts/design/content.ts` → `npm run design:build` → `src/migrations/data/design-content.json`, loaded by the data migration `20261202_120000_design_content` (uploads the images to Media and updates the pages, post, reviews, forms and globals; safe to re-run). Edits made in /admin afterwards are not overwritten unless that migration is run again.
 - Other pages keep their content and blocks, inside the redesign header and footer.
 
+### Design v2 (December 2026)
+
+- CSS: `python3 scripts/design/port-css.py <boards>/ public/design/css/ HomeOriginal=main,Services=services,Location=location,About=about,Contact=contact,BlogHub=bloghub,BlogPost=blogpost` regenerates the template CSS from the boards (run on the first boards it reproduces the v1 files byte for byte). Hand-written rules stay in `overrides.css` (incl. the phone layout of the home page from the HomeMobileOriginal board) and `estimator.css`. Bump `CSS_VERSION` in `src/components/design/DesignShell.tsx` after any CSS change.
+- Fonts: Montserrat and Cormorant Garamond, self-hosted in `public/design/fonts`.
+- Header: menu items ticked **Show on the right** (Showroom) sit beside the **Contact** link and the phone number.
+- **Online estimate** (`Site → Online estimate` in the admin): the four fire-type tiles in the home and `/gas-fires` heroes (hero block → Form panel → "Online estimate") and in the "Online estimate band" (block, or the range block's tick box) open a full-screen flow: install or supply only → budget → setting (log burners: hearth) → new or existing → chimney (gas and log burners with installation only) → contact details → thank you. Every word is edited in that global; answers are saved to the form-builder form **Online estimate** (one field per answer) and use its Emails tab. Prices are off (`Show a price range` unticked, no price rows); when switched on, the thank-you screen shows the matching row's range. dataLayer: `estimate_start`, `estimate_step`, `form_submit`, `estimate_complete`.
+- Content: data migration `20261207_100000_design_v2_content` (forms "Online estimate" and "Ask our experts", header, new images, home page, `/gas-fires`; safe to re-run).
+
 ## Deploying (Vercel)
 
 The repo includes `vercel.json`, which builds with `scripts/vercel-build.sh` in the London region (`lhr1`). That script runs migrations, imports content when `SEED_ON_BUILD=1`, then runs `next build`.
@@ -142,7 +150,7 @@ The repo includes `vercel.json`, which builds with `scripts/vercel-build.sh` in 
 
 ### Enquiry emails
 
-Every form-builder form (Contact, Book a visit, Project enquiry, Quote request, Help me choose) has one notification email under **Forms → (form) → Emails**: To = the address from **Site settings → Enquiry notification email** at the time migration `20261203_100000_enquiry_emails` ran, subject "New enquiry: <form title>", and a table of every submitted field (`{{*:table}}`). Change the address on each form, or add more emails (cc, a copy to the visitor…), in the admin.
+Every form-builder form (Contact, Book a visit, Project enquiry, Quote request, Help me choose, and from `20261207_100000_design_v2_content` Online estimate and Ask our experts) has one notification email under **Forms → (form) → Emails**: To = the address from **Site settings → Enquiry notification email** at the time migration `20261203_100000_enquiry_emails` ran, subject "New enquiry: <form title>", and a table of every submitted field (`{{*:table}}`). Change the address on each form, or add more emails (cc, a copy to the visitor…), in the admin.
 
 ### Search engines and going live
 

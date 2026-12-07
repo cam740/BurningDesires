@@ -114,7 +114,11 @@ export function RenderBlocks({
           case 'dStory':
             return <D.DStory key={key} block={block} />
           case 'dRange':
-            return <D.DRange key={key} block={block} />
+            return <D.DRange key={key} block={block} ctx={ctx} />
+          case 'dEstimate':
+            return <D.DEstimate key={key} block={block} ctx={ctx} />
+          case 'dPanel':
+            return <D.DPanel key={key} block={block} />
           case 'dShowroom':
             return <D.DShowroom key={key} block={block} ctx={ctx} />
           case 'dFaq':

@@ -12,6 +12,8 @@ import * as migration_20261203_100000_enquiry_emails from './20261203_100000_enq
 import * as migration_20261203_110000_repair_overwritten_media from './20261203_110000_repair_overwritten_media';
 import * as migration_20261203_120000_restore_missing_pages from './20261203_120000_restore_missing_pages';
 import * as migration_20261203_130000_seo_content_fixes from './20261203_130000_seo_content_fixes';
+import * as migration_20261207_092633_design_v2_schema from './20261207_092633_design_v2_schema';
+import * as migration_20261207_100000_design_v2_content from './20261207_100000_design_v2_content';
 
 export const migrations = [
   {
@@ -62,7 +64,7 @@ export const migrations = [
   {
     up: migration_20261202_205626_audit_fields.up,
     down: migration_20261202_205626_audit_fields.down,
-    name: '20261202_205626_audit_fields'
+    name: '20261202_205626_audit_fields',
   },
   {
     up: migration_20261203_100000_enquiry_emails.up,
@@ -83,5 +85,15 @@ export const migrations = [
     up: migration_20261203_130000_seo_content_fixes.up,
     down: migration_20261203_130000_seo_content_fixes.down,
     name: '20261203_130000_seo_content_fixes',
+  },
+  {
+    up: migration_20261207_092633_design_v2_schema.up,
+    down: migration_20261207_092633_design_v2_schema.down,
+    name: '20261207_092633_design_v2_schema',
+  },
+  {
+    up: migration_20261207_100000_design_v2_content.up,
+    down: migration_20261207_100000_design_v2_content.down,
+    name: '20261207_100000_design_v2_content',
   },
 ];

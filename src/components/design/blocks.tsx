@@ -4,10 +4,12 @@ import type {
   DBlogBlock,
   DBrandsBlock,
   DCardsBlock,
+  DEstimateBlock,
   DFaqBlock,
   DFeatureBlock,
   DHeroBlock,
   DInstagramBlock,
+  DPanelBlock,
   DProjectsBlock,
   DQuoteBlock,
   DRangeBlock,
@@ -27,7 +29,9 @@ import { media as asMedia, instagramReady, mediaUrl } from '@/lib/utils'
 import type { Crumb } from '@/components/blocks/shared'
 
 import { HelpMeChoose, type HmcCopy, QuoteForm } from './Forms'
+import { EstimateEntry } from './EstimateEntry'
 import { HeroFireMedia } from './HeroFire'
+import { LgRefract } from './LgRefract'
 import { IArrow, IChev, IGoogle, IPin } from './icons'
 import { A, Br, DImg, DLink, DRich, heroImg, starText, telOf } from './ui'
 
@@ -80,12 +84,16 @@ export function hmcCopy(settings: Setting): HmcCopy | null {
   }
 }
 
-export function Hmc({ settings, className, firstStep }: { settings: Setting; className?: string; firstStep?: string | null }) {
+export function Hmc({ settings, className, firstStep, children }: { settings: Setting; className?: string; firstStep?: string | null; children?: React.ReactNode }) {
   const base = hmcCopy(settings)
   const copy = base && (firstStep === 'tiles' || firstStep === 'dropdown') ? { ...base, firstStep: firstStep as HmcCopy['firstStep'] } : base
   const form = formOf(settings.helpMeChoose?.form)
   if (!copy || !form) return null
-  return <HelpMeChoose form={form} copy={copy} phone={settings.phone} tel={telOf(settings.phone)} className={className} />
+  return (
+    <HelpMeChoose form={form} copy={copy} className={className}>
+      {children}
+    </HelpMeChoose>
+  )
 }
 
 export function GooglePill({ settings }: { settings: Setting }) {
@@ -134,10 +142,10 @@ const trustPos: { left: number; width: number; style?: CSSProperties; vStyle?: C
 ]
 const trustDiv = [390.44, 714.87, 1039.3]
 
-function TrustAbs({ settings }: { settings: Setting }) {
+function TrustAbs({ settings, top = 461 }: { settings: Setting; top?: number }) {
   const items = settings.trustStrip || []
   return (
-    <div className="tr3" style={{ top: 461 }}>
+    <div className="tr3" style={{ top }}>
       {items.map((t, i) => {
         const p = trustPos[i] || { left: 134 + i * 300, width: 260 }
         const style = { left: p.left, width: p.width, ...p.style }
@@ -207,6 +215,11 @@ export function DHero({ block, ctx, lead }: { block: DHeroBlock; ctx: Ctx; lead?
   const swap = Boolean(ctx.swapHero && !home && block.eyebrow)
   const fire = block.background === 'fire'
   const bg = !fire ? heroImg(block.image) : null
+  // The form panel: "Help me choose" or the online estimate's tiles. The Google rating sits in
+  // the panel (new design); without a panel it stays under the heading.
+  const panel = block.showHelpMeChoose ? (block.panel === 'estimate' ? 'estimate' : 'helpMeChoose') : null
+  const pill = block.showRating ? <GooglePill settings={ctx.settings} /> : null
+  const pillOutside = Boolean(pill && !panel)
   // The photo is an <img> (LCP: high fetch priority, responsive) behind the text, styled like the
   // template's cover background; the template's default CSS background is switched off.
   const style = {
@@ -219,9 +232,10 @@ export function DHero({ block, ctx, lead }: { block: DHeroBlock; ctx: Ctx; lead?
         // eslint-disable-next-line @next/next/no-img-element
         <img {...bg} alt="" aria-hidden="true" className="hero-bg" style={{ objectPosition: block.imagePosition || 'center' }} />
       ) : null}
-      {fire ? <HeroFireMedia poster="/design/home/hero-fire-poster.jpg" /> : null}
+      {fire ? <HeroFireMedia poster="/design/home/hero-fire-poster.jpg" posterSmall="/design/home/hero-fire-poster-zoom.jpg" /> : null}
+      {panel ? <LgRefract /> : null}
       <div className="fx">
-        <div className="hero-txt" style={{ left: 142, top: 136 }}>
+        <div className="hero-txt" style={{ left: 142, top: home ? 170 : 136 }}>
           {!home && ctx.crumbs.length ? <Crumbs crumbs={ctx.crumbs} last={block.breadcrumbLabel} /> : null}
           {swap ? (
             <>
@@ -238,15 +252,25 @@ export function DHero({ block, ctx, lead }: { block: DHeroBlock; ctx: Ctx; lead?
               </h1>
             </>
           )}
+          {block.subline ? (
+            <p className="hero-sub">
+              <Br text={block.subline} />
+            </p>
+          ) : null}
           {lead}
-          {swap && block.showRating ? (
+          {swap && pillOutside ? (
             <div className="gpill-flow">
               <GooglePill settings={ctx.settings} />
             </div>
           ) : null}
         </div>
-        {!swap && block.showRating ? <GooglePill settings={ctx.settings} /> : null}
-        {block.showHelpMeChoose ? <Hmc settings={ctx.settings} firstStep={block.firstStep} /> : null}
+        {!swap && pillOutside ? <GooglePill settings={ctx.settings} /> : null}
+        {panel === 'estimate' ? <EstimateEntry variant="card" idPrefix="est-hero" rating={pill} /> : null}
+        {panel === 'helpMeChoose' ? (
+          <Hmc settings={ctx.settings} firstStep={block.firstStep}>
+            {pill}
+          </Hmc>
+        ) : null}
       </div>
     </section>
   )
@@ -256,20 +280,34 @@ export async function DReviews({ block, ctx }: { block: DReviewsBlock; ctx: Ctx 
   const picked = visibleReviews((block.reviews || []).filter((r): r is Review => typeof r === 'object' && r !== null))
   const reviews = (picked.length ? picked : await getReviews()).slice(0, 3)
   const s = ctx.settings
-  // No review is ticked "Show on site": no reviews section (the trust strip stays on its own)
+  const eyebrow = block.eyebrow ? <p className="eyebrow s3-eyebrow">{block.eyebrow}</p> : null
+  // No review is ticked "Show on site": no reviews, just the eyebrow line and the trust strip
   if (!reviews.length)
-    return block.showTrust ? (
-      <section className="trust-only">
-        <TrustFlow settings={s} />
-      </section>
-    ) : null
+    return (
+      <>
+        {eyebrow ? (
+          // Sized so the next section's heading sits where the reviews heading would (46px under the eyebrow)
+          <section className="s3 rv3-none" style={{ height: 26, marginTop: 20 }}>
+            <div className="fx">{eyebrow}</div>
+          </section>
+        ) : null}
+        {block.showTrust ? (
+          <section className="trust-only">
+            <TrustFlow settings={s} />
+          </section>
+        ) : null}
+      </>
+    )
+  // With the eyebrow line above it (new design) the heading sits at 146 and the cards at 260
+  const top = eyebrow ? 79 : 0
   return (
-    <section className="s3" style={{ height: 559 }}>
+    <section className="s3" style={{ height: (eyebrow ? 523 : 480) + (block.showTrust ? 80 : 0), marginTop: eyebrow ? 20 : undefined }}>
       <div className="fx">
-        <h2 className="t3h" style={{ left: 132, top: 67, fontSize: 52, lineHeight: '38.88px', color: '#151616' }}>
+        {eyebrow}
+        <h2 className="t3h" style={{ left: 132, top: 67 + top, fontSize: 52, lineHeight: '58px', color: '#151616' }}>
           {block.heading}
         </h2>
-        <div className="rv3" style={{ left: 132.6, top: 133 }}>
+        <div className="rv3" style={{ left: 132.6, top: eyebrow ? 260 : 133 }}>
           {reviews.map((r) => (
             <figure className="rv3c" key={r.id}>
               <div className="rv3t">
@@ -296,7 +334,7 @@ export async function DReviews({ block, ctx }: { block: DReviewsBlock; ctx: Ctx 
           ))}
         </div>
         {block.showAllLink && s.googleReviewsUrl ? (
-          <A className="rv3all" style={{ left: 134.5, top: 347 }} href={s.googleReviewsUrl}>
+          <A className="rv3all" style={{ left: 134.5, top: 347 + top }} href={s.googleReviewsUrl}>
             <span>{s.reviewsLinkLabel}</span>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/design/home/google.svg" alt="Google" loading="lazy" />
@@ -305,32 +343,39 @@ export async function DReviews({ block, ctx }: { block: DReviewsBlock; ctx: Ctx 
             </span>
           </A>
         ) : null}
-        {block.showTrust ? <TrustAbs settings={s} /> : null}
+        <DLink className="br3-all" link={block.link} style={{ left: 134, right: 'auto', top: 498 }} arrow />
+        {block.showTrust ? <TrustAbs settings={s} top={eyebrow ? 560 : 461} /> : null}
       </div>
     </section>
   )
 }
 
 const homeCatPos: CSSProperties[] = [
-  { left: 136, top: 161 },
-  { left: 729, top: 161 },
-  { left: 136, top: 645, width: 560 },
-  { left: 729, top: 645 },
+  { left: 136, top: 214 },
+  { left: 729, top: 214 },
+  { left: 136, top: 1154, width: 562 },
+  { left: 729, top: 1154 },
 ]
 
 export function DCards({ block }: { block: DCardsBlock }) {
   const items = block.items || []
   if (block.style === 'homeCats') {
     return (
-      <section className="s3" style={{ height: 1173 }}>
+      <section className="s3" style={{ height: 214 + Math.ceil(items.length / 2) * 940 + 33, marginTop: 20 }}>
         <div className="fx">
-          <h2 className="t3h" style={{ left: 134, top: 67, fontSize: 52, lineHeight: '58px' }}>
+          <h2 className="t3h" style={{ left: 134, top: 100, fontSize: 52, lineHeight: '58px' }}>
             {block.heading}
           </h2>
           {items.map((it, i) => (
-            <A key={it.id || i} className="cat3" style={homeCatPos[i] || { left: 136 + (i % 2) * 593, top: 161 + Math.floor(i / 2) * 484 }} href={it.url}>
-              <DImg resource={it.image} sizes="(min-width: 1240px) 560px, 100vw" />
+            <A key={it.id || i} className="cat3" style={homeCatPos[i] || { left: 136 + (i % 2) * 593, top: 214 + Math.floor(i / 2) * 940 }} href={it.url}>
+              <DImg resource={it.image} sizes="(min-width: 1240px) 562px, 100vw" />
               <h3>{it.title}</h3>
+              {it.text ? (
+                <>
+                  <span className="cat3-rule" />
+                  <p className="cat3-d">{it.text}</p>
+                </>
+              ) : null}
             </A>
           ))}
         </div>
@@ -339,18 +384,20 @@ export function DCards({ block }: { block: DCardsBlock }) {
   }
   if (block.style === 'homeStyles') {
     return (
-      <section className="s3" style={{ height: 610 }}>
+      <section className="s3" style={{ height: 782, marginTop: 20 }}>
         <div className="fx">
-          <h2 className="t3h" style={{ left: 142, top: 0, fontSize: 60, lineHeight: '56px' }}>
+          <h2 className="t3h" style={{ left: 142, top: 100, fontSize: 52, lineHeight: '58px' }}>
             {block.heading}
           </h2>
-          {items.map((it, i) => (
-            <A key={it.id || i} className="sty3" style={{ left: 142 + i * 395 }} href={it.url}>
-              <DImg resource={it.image} sizes="(min-width: 1240px) 370px, 100vw" />
-              <h3>{it.title}</h3>
-              {it.text ? <p>{it.text}</p> : null}
-            </A>
-          ))}
+          <div className="row3">
+            {items.map((it, i) => (
+              <A key={it.id || i} className="sty3" style={{ left: 142 + i * 395, top: 214 }} href={it.url}>
+                <DImg resource={it.image} sizes="(min-width: 1240px) 370px, 262px" />
+                <h3>{it.title}</h3>
+                {it.text ? <p>{it.text}</p> : null}
+              </A>
+            ))}
+          </div>
         </div>
       </section>
     )
@@ -408,6 +455,42 @@ const logoPos: CSSProperties[] = [
 ]
 
 export function DBrands({ block }: { block: DBrandsBlock }) {
+  // New design: a heading, one row of logos and an underlined "Discover all our brands" link,
+  // straight under the product cards (the help bar has moved to the estimate band).
+  if (!block.helpTitle) {
+    return (
+      <section className="s3 br3" style={{ height: 176 }}>
+        <div className="fx">
+          <div className="br3-blk" style={{ top: 0 }}>
+            <h2 className="t3h br3-h">
+              <Br text={block.heading?.replace(/\s*\n\s*/g, ' ')} />
+            </h2>
+            <div className="br3-row">
+              {(block.logos || []).map((l, i) => {
+                const m = asMedia(l.image) as Media | null
+                const h = l.height || 44
+                return (
+                  <A key={l.id || i} className="logo3" href={l.url}>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={m?.url ? mediaUrl(m.url) : ''}
+                      alt={m?.alt || ''}
+                      width={m?.width || undefined}
+                      height={m?.height || undefined}
+                      style={{ height: h, width: 'auto' }}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </A>
+                )
+              })}
+            </div>
+            <DLink className="br3-all" link={block.link} arrow />
+          </div>
+        </div>
+      </section>
+    )
+  }
   return (
     <section className="s3 z2" style={{ height: 343 }}>
       <div className="fx">
@@ -431,13 +514,11 @@ export function DBrands({ block }: { block: DBrandsBlock }) {
           )
         })}
         <DLink className="btn-out" link={block.link} style={{ position: 'absolute', left: 1039, top: 109, width: 216 }} />
-        {block.helpTitle ? (
-          <div className="hb3" style={{ left: 132, top: 255 }}>
-            <h3 style={{ left: 21, top: 22, position: 'absolute' }}>{block.helpTitle}</h3>
-            {block.helpText ? <p style={{ left: 21, top: 53, position: 'absolute' }}>{block.helpText}</p> : null}
-            <DLink className="btn" link={block.helpLink} />
-          </div>
-        ) : null}
+        <div className="hb3" style={{ left: 132, top: 255 }}>
+          <h3 style={{ left: 21, top: 22, position: 'absolute' }}>{block.helpTitle}</h3>
+          {block.helpText ? <p style={{ left: 21, top: 53, position: 'absolute' }}>{block.helpText}</p> : null}
+          <DLink className="btn" link={block.helpLink} />
+        </div>
       </div>
     </section>
   )
@@ -485,21 +566,24 @@ export function DProjects({ block }: { block: DProjectsBlock }) {
   }
   const btn = block.links?.[0]?.link
   return (
-    <section className="s3" style={{ height: 1111 }}>
+    <section className="s3" style={{ height: block.panelTitle ? 1111 : 768, marginTop: 20 }}>
       <div className="fx">
-        <h2 className="t3h" style={{ left: 128.5, top: 171.4, fontSize: 60, lineHeight: '49.68px' }}>
+        <h2 className="t3h" style={{ left: 128.5, top: 100, fontSize: 52, lineHeight: '58px' }}>
           {block.heading}
         </h2>
-        <DLink className="btn-out" link={btn} style={{ position: 'absolute', left: 1123, top: 171, width: 132, padding: 0 }} />
-        {items.map((it, i) => (
-          <A className="pc3" key={it.id || i} style={{ left: [133, 431, 730, 1028][i] ?? 133 + i * 298 }} href={it.url}>
-            <DImg resource={it.image} sizes="(min-width: 1240px) 280px, 50vw" />
-            <span>
-              <h3>{it.title}</h3>
-              {it.text ? <p>{it.text}</p> : null}
-            </span>
-          </A>
-        ))}
+        <DLink className="br3-all" link={btn} style={{ top: 117 }} arrow />
+        {/* "display: contents" on desktop; a sideways-scrolling row on phones */}
+        <div className="row3">
+          {items.map((it, i) => (
+            <A className="pc3" key={it.id || i} style={{ left: [133, 431, 730, 1028][i] ?? 133 + i * 298, top: 214 }} href={it.url}>
+              <DImg resource={it.image} sizes="(min-width: 1240px) 280px, 244px" />
+              <span>
+                <h3>{it.title}</h3>
+                {it.text ? <p>{it.text}</p> : null}
+              </span>
+            </A>
+          ))}
+        </div>
         {block.panelTitle ? (
           <div className="diy3" style={{ left: 134, top: 845 }}>
             {block.panelEyebrow ? <p className="d3e">{block.panelEyebrow}</p> : null}
@@ -523,11 +607,11 @@ export function DQuote({ block, ctx }: { block: DQuoteBlock; ctx: Ctx }) {
   return (
     <section className="cta c3" data-surface="dark">
       <div className="fx">
-        <h2 className="fr" style={{ position: 'absolute', left: 132.5, top: 135.4 }}>
+        <h2 className="fr" style={{ position: 'absolute', left: 132.5, top: 112 }}>
           <Br text={heading} />
         </h2>
         {text ? (
-          <p className="c3p" style={{ left: 133, top: 261 }}>
+          <p className="c3p" style={{ left: 133, top: 238 }}>
             {text}
           </p>
         ) : null}
@@ -537,9 +621,9 @@ export function DQuote({ block, ctx }: { block: DQuoteBlock; ctx: Ctx }) {
             callLabel={q?.callLabel || ''}
             phone={ctx.settings.phone}
             tel={telOf(ctx.settings.phone)}
-            note={q?.note}
+            note={block.footnote || q?.note}
             againLabel={ctx.settings.helpMeChoose?.sendAnotherLabel || ''}
-            style={{ position: 'absolute', left: 740.5, top: 123, width: 552, padding: 0 }}
+            style={{ position: 'absolute', left: 740.5, top: 100, width: 552, padding: 0 }}
           />
         ) : null}
       </div>
@@ -745,7 +829,7 @@ export function DStory({ block }: { block: DStoryBlock }) {
   )
 }
 
-export function DRange({ block }: { block: DRangeBlock }) {
+export function DRange({ block, ctx }: { block: DRangeBlock; ctx: Ctx }) {
   const cats = block.cardStyle !== 'pcards'
   const asideParas = paragraphs(block.asideContent)
   return (
@@ -810,7 +894,9 @@ export function DRange({ block }: { block: DRangeBlock }) {
             ))}
           </div>
         )}
-        {block.helpTitle ? (
+        {block.showEstimate ? (
+          <EstimateEntry variant="band" idPrefix="est-range" className="ib3-flow" rating={<GooglePill settings={ctx.settings} />} />
+        ) : block.helpTitle ? (
           <div className="helpbar">
             <div>
               <div>
@@ -1079,6 +1165,34 @@ export function DInstagram({ block, ctx }: { block: DInstagramBlock; ctx: Ctx })
               </A>
             ))}
           </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+/** The online estimate band (fire-type tiles) with the trust strip under it (home page). */
+export function DEstimate({ block, ctx }: { block: DEstimateBlock; ctx: Ctx }) {
+  return (
+    <section className="s3 z2 est-sec" style={{ height: block.showTrust ? 500 : 420 }}>
+      <div className="fx">
+        <EstimateEntry variant="band" idPrefix="est-band" style={{ left: 132, top: 120 }} rating={<GooglePill settings={ctx.settings} />} />
+        {block.showTrust ? <TrustAbs settings={ctx.settings} top={440} /> : null}
+      </div>
+    </section>
+  )
+}
+
+/** A light feature panel with an eyebrow, linked title, text and an underlined link (DIY SOS). */
+export function DPanel({ block }: { block: DPanelBlock }) {
+  return (
+    <section className="s3 d3-sec" style={{ height: 283 }}>
+      <div className="fx">
+        <div className="diy3" style={{ left: 134, top: 0 }}>
+          {block.eyebrow ? <p className="d3e">{block.eyebrow}</p> : null}
+          <h3>{block.url ? <A href={block.url}>{block.title}</A> : block.title}</h3>
+          <DRich data={block.text} className="d3p" />
+          <DLink className="br3-all br3-all-light" link={block.link} arrow />
         </div>
       </div>
     </section>

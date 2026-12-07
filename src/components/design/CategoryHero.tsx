@@ -31,6 +31,8 @@ export function CategoryHero({ block, ctx, lead }: { block: PageHeaderBlock; ctx
     textColor: 'light',
     overlay: true,
     firstStep: 'tiles',
+    // The online estimate's first question (fire type) in the hero card
+    panel: 'estimate',
   }
   return (
     <>

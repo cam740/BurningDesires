@@ -8,7 +8,7 @@ import { useEffect, useRef } from 'react'
  * and never on small screens or for visitors who prefer reduced motion. The poster is the
  * page's LCP image and loads with high priority.
  */
-export function HeroFireMedia({ poster }: { poster: string }) {
+export function HeroFireMedia({ poster, posterSmall }: { poster: string; posterSmall?: string }) {
   const ref = useRef<HTMLVideoElement>(null)
   useEffect(() => {
     const v = ref.current
@@ -38,8 +38,11 @@ export function HeroFireMedia({ poster }: { poster: string }) {
   }, [])
   return (
     <div className="hero-media" aria-hidden="true">
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img className="hm-still" src={poster} alt="" fetchPriority="high" loading="eager" decoding="async" />
+      {/* Phones get a tighter crop of the fireplace (the design's mobile hero) */}
+      <picture>
+        {posterSmall ? <source media="(max-width: 760px)" srcSet={posterSmall} /> : null}
+        <img className="hm-still" src={poster} alt="" fetchPriority="high" loading="eager" decoding="async" />
+      </picture>
       <video className="hm-fire" ref={ref} muted loop playsInline preload="none" tabIndex={-1} />
     </div>
   )
