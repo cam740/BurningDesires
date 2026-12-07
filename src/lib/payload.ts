@@ -17,12 +17,13 @@ export const isDraft = async () => {
 
 export const getGlobals = cache(async () => {
   const payload = await getPayloadClient()
-  const [header, footer, settings] = await Promise.all([
+  const [header, footer, settings, estimator] = await Promise.all([
     payload.findGlobal({ slug: 'header', depth: 1 }),
     payload.findGlobal({ slug: 'footer', depth: 1 }),
     payload.findGlobal({ slug: 'settings', depth: 1 }),
+    payload.findGlobal({ slug: 'estimator', depth: 1 }),
   ])
-  return { header, footer, settings }
+  return { header, footer, settings, estimator }
 })
 
 export const getPageByPath = cache(async (path: string) => {

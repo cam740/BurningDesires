@@ -111,11 +111,13 @@ export interface Config {
     header: Header;
     footer: Footer;
     settings: Setting;
+    estimator: Estimator;
   };
   globalsSelect: {
     header: HeaderSelect<false> | HeaderSelect<true>;
     footer: FooterSelect<false> | FooterSelect<true>;
     settings: SettingsSelect<false> | SettingsSelect<true>;
+    estimator: EstimatorSelect<false> | EstimatorSelect<true>;
   };
   locale: null;
   widgets: {
@@ -192,6 +194,8 @@ export interface Page {
         | DFaqBlock
         | DBlogBlock
         | DInstagramBlock
+        | DEstimateBlock
+        | DPanelBlock
       )[]
     | null;
   /**
@@ -495,6 +499,8 @@ export interface Project {
         | DFaqBlock
         | DBlogBlock
         | DInstagramBlock
+        | DEstimateBlock
+        | DPanelBlock
       )[]
     | null;
   /**
@@ -669,6 +675,8 @@ export interface Location {
         | DFaqBlock
         | DBlogBlock
         | DInstagramBlock
+        | DEstimateBlock
+        | DPanelBlock
       )[]
     | null;
   /**
@@ -2051,6 +2059,10 @@ export interface DHeroBlock {
    */
   heading?: string | null;
   /**
+   * Optional line under the heading (home hero). Press Enter for a line break.
+   */
+  subline?: string | null;
+  /**
    * Last breadcrumb label (defaults to the page title).
    */
   breadcrumbLabel?: string | null;
@@ -2068,6 +2080,7 @@ export interface DHeroBlock {
   firstStep?: ('default' | 'tiles' | 'dropdown') | null;
   showRating?: boolean | null;
   showHelpMeChoose?: boolean | null;
+  panel?: ('helpMeChoose' | 'estimate') | null;
   id?: string | null;
   blockName?: string | null;
   blockType: 'dHero';
@@ -2077,6 +2090,10 @@ export interface DHeroBlock {
  * via the `definition` "DReviewsBlock".
  */
 export interface DReviewsBlock {
+  /**
+   * Small line above the heading (also shown when no review is visible).
+   */
+  eyebrow?: string | null;
   heading?: string | null;
   /**
    * Leave empty to show the first three reviews.
@@ -2084,6 +2101,33 @@ export interface DReviewsBlock {
   reviews?: (number | Review)[] | null;
   showAllLink?: boolean | null;
   showTrust?: boolean | null;
+  link?: {
+    type?: ('reference' | 'custom') | null;
+    newTab?: boolean | null;
+    reference?:
+      | ({
+          relationTo: 'pages';
+          value: number | Page;
+        } | null)
+      | ({
+          relationTo: 'posts';
+          value: number | Post;
+        } | null)
+      | ({
+          relationTo: 'projects';
+          value: number | Project;
+        } | null)
+      | ({
+          relationTo: 'locations';
+          value: number | Location;
+        } | null)
+      | ({
+          relationTo: 'products';
+          value: number | Product;
+        } | null);
+    url?: string | null;
+    label?: string | null;
+  };
   id?: string | null;
   blockName?: string | null;
   blockType: 'dReviews';
@@ -2141,6 +2185,10 @@ export interface DBrandsBlock {
          * e.g. /gas-fires, tel:… or https://…
          */
         url?: string | null;
+        /**
+         * Logo height in pixels in the logo row, to balance logos of different shapes. Empty: 44.
+         */
+        height?: number | null;
         id?: string | null;
       }[]
     | null;
@@ -2171,6 +2219,9 @@ export interface DBrandsBlock {
     url?: string | null;
     label?: string | null;
   };
+  /**
+   * Old help bar under the logos. Leave empty for the new layout (one row of logos with an underlined link).
+   */
   helpTitle?: string | null;
   helpText?: string | null;
   helpLink?: {
@@ -2319,6 +2370,10 @@ export interface DQuoteBlock {
   heading?: string | null;
   text?: string | null;
   form?: (number | null) | Form;
+  /**
+   * Small line under the form. Leave empty to use Site settings → Quote form → Note.
+   */
+  footnote?: string | null;
   id?: string | null;
   blockName?: string | null;
   blockType: 'dQuote';
@@ -2581,6 +2636,7 @@ export interface DRangeBlock {
         id?: string | null;
       }[]
     | null;
+  showEstimate?: boolean | null;
   helpTitle?: string | null;
   helpText?: string | null;
   helpLink?: {
@@ -2854,6 +2910,73 @@ export interface DInstagramBlock {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DEstimateBlock".
+ */
+export interface DEstimateBlock {
+  showTrust?: boolean | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'dEstimate';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DPanelBlock".
+ */
+export interface DPanelBlock {
+  eyebrow?: string | null;
+  title?: string | null;
+  /**
+   * e.g. /gas-fires, tel:… or https://…
+   */
+  url?: string | null;
+  text?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  link?: {
+    type?: ('reference' | 'custom') | null;
+    newTab?: boolean | null;
+    reference?:
+      | ({
+          relationTo: 'pages';
+          value: number | Page;
+        } | null)
+      | ({
+          relationTo: 'posts';
+          value: number | Post;
+        } | null)
+      | ({
+          relationTo: 'projects';
+          value: number | Project;
+        } | null)
+      | ({
+          relationTo: 'locations';
+          value: number | Location;
+        } | null)
+      | ({
+          relationTo: 'products';
+          value: number | Product;
+        } | null);
+    url?: string | null;
+    label?: string | null;
+  };
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'dPanel';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "users".
  */
 export interface User {
@@ -3092,6 +3215,8 @@ export interface PagesSelect<T extends boolean = true> {
         dFaq?: T | DFaqBlockSelect<T>;
         dBlog?: T | DBlogBlockSelect<T>;
         dInstagram?: T | DInstagramBlockSelect<T>;
+        dEstimate?: T | DEstimateBlockSelect<T>;
+        dPanel?: T | DPanelBlockSelect<T>;
       };
   slug?: T;
   path?: T;
@@ -3642,6 +3767,7 @@ export interface DHeroBlockSelect<T extends boolean = true> {
   style?: T;
   eyebrow?: T;
   heading?: T;
+  subline?: T;
   breadcrumbLabel?: T;
   background?: T;
   image?: T;
@@ -3651,6 +3777,7 @@ export interface DHeroBlockSelect<T extends boolean = true> {
   firstStep?: T;
   showRating?: T;
   showHelpMeChoose?: T;
+  panel?: T;
   id?: T;
   blockName?: T;
 }
@@ -3659,10 +3786,20 @@ export interface DHeroBlockSelect<T extends boolean = true> {
  * via the `definition` "DReviewsBlock_select".
  */
 export interface DReviewsBlockSelect<T extends boolean = true> {
+  eyebrow?: T;
   heading?: T;
   reviews?: T;
   showAllLink?: T;
   showTrust?: T;
+  link?:
+    | T
+    | {
+        type?: T;
+        newTab?: T;
+        reference?: T;
+        url?: T;
+        label?: T;
+      };
   id?: T;
   blockName?: T;
 }
@@ -3706,6 +3843,7 @@ export interface DBrandsBlockSelect<T extends boolean = true> {
     | {
         image?: T;
         url?: T;
+        height?: T;
         id?: T;
       };
   link?:
@@ -3786,6 +3924,7 @@ export interface DQuoteBlockSelect<T extends boolean = true> {
   heading?: T;
   text?: T;
   form?: T;
+  footnote?: T;
   id?: T;
   blockName?: T;
 }
@@ -3924,6 +4063,7 @@ export interface DRangeBlockSelect<T extends boolean = true> {
         url?: T;
         id?: T;
       };
+  showEstimate?: T;
   helpTitle?: T;
   helpText?: T;
   helpLink?:
@@ -4057,6 +4197,36 @@ export interface DInstagramBlockSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DEstimateBlock_select".
+ */
+export interface DEstimateBlockSelect<T extends boolean = true> {
+  showTrust?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DPanelBlock_select".
+ */
+export interface DPanelBlockSelect<T extends boolean = true> {
+  eyebrow?: T;
+  title?: T;
+  url?: T;
+  text?: T;
+  link?:
+    | T
+    | {
+        type?: T;
+        newTab?: T;
+        reference?: T;
+        url?: T;
+        label?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "projects_select".
  */
 export interface ProjectsSelect<T extends boolean = true> {
@@ -4102,6 +4272,8 @@ export interface ProjectsSelect<T extends boolean = true> {
         dFaq?: T | DFaqBlockSelect<T>;
         dBlog?: T | DBlogBlockSelect<T>;
         dInstagram?: T | DInstagramBlockSelect<T>;
+        dEstimate?: T | DEstimateBlockSelect<T>;
+        dPanel?: T | DPanelBlockSelect<T>;
       };
   slug?: T;
   sortOrder?: T;
@@ -4167,6 +4339,8 @@ export interface LocationsSelect<T extends boolean = true> {
         dFaq?: T | DFaqBlockSelect<T>;
         dBlog?: T | DBlogBlockSelect<T>;
         dInstagram?: T | DInstagramBlockSelect<T>;
+        dEstimate?: T | DEstimateBlockSelect<T>;
+        dPanel?: T | DPanelBlockSelect<T>;
       };
   slug?: T;
   sortOrder?: T;
@@ -4570,6 +4744,10 @@ export interface Header {
          * e.g. /gas-fires
          */
         url?: string | null;
+        /**
+         * For the "Showroom" dropdown. Hidden on smaller screens, so keep it in the mobile menu too.
+         */
+        right?: boolean | null;
         style?: ('list' | 'cards') | null;
         children?:
           | {
@@ -4588,6 +4766,9 @@ export interface Header {
         id?: string | null;
       }[]
     | null;
+  /**
+   * Header link on the right, before the phone number.
+   */
   ctaLabel?: string | null;
   ctaUrl?: string | null;
   /**
@@ -4931,6 +5112,138 @@ export interface Setting {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "estimator".
+ */
+export interface Estimator {
+  id: number;
+  /**
+   * The form that stores each estimate request ("Online estimate"). Its Emails tab sets who is notified.
+   */
+  form?: (number | null) | Form;
+  /**
+   * Title of the hero card and the estimate band.
+   */
+  cardTitle?: string | null;
+  typeQuestion?: string | null;
+  fires?: {
+    gas?: string | null;
+    electric?: string | null;
+    wood?: string | null;
+    bio?: string | null;
+  };
+  installQuestion?: string | null;
+  install?: {
+    label?: string | null;
+    text?: string | null;
+  };
+  supplyOnly?: {
+    label?: string | null;
+    text?: string | null;
+  };
+  tierQuestion?: string | null;
+  tierText?: string | null;
+  essential?: {
+    label?: string | null;
+    text?: string | null;
+  };
+  mid?: {
+    label?: string | null;
+    text?: string | null;
+  };
+  statement?: {
+    label?: string | null;
+    text?: string | null;
+  };
+  settingQuestion?: string | null;
+  mediaWall?: {
+    label?: string | null;
+    text?: string | null;
+  };
+  surround?: {
+    label?: string | null;
+    text?: string | null;
+  };
+  fireOnly?: {
+    label?: string | null;
+    text?: string | null;
+  };
+  /**
+   * Asked after Media wall or Surround.
+   */
+  newOrExistingQuestion?: string | null;
+  newMediaWall?: {
+    label?: string | null;
+    text?: string | null;
+  };
+  existingMediaWall?: {
+    label?: string | null;
+    text?: string | null;
+  };
+  newSurround?: {
+    label?: string | null;
+    text?: string | null;
+  };
+  existingSurround?: {
+    label?: string | null;
+    text?: string | null;
+  };
+  /**
+   * Log burners are asked this instead of the setting.
+   */
+  hearthQuestion?: string | null;
+  hearthText?: string | null;
+  chimneyQuestion?: string | null;
+  yes?: string | null;
+  no?: string | null;
+  notSure?: string | null;
+  gasNote?: string | null;
+  woodNote?: string | null;
+  detailsQuestion?: string | null;
+  firstNameLabel?: string | null;
+  phoneLabel?: string | null;
+  emailLabel?: string | null;
+  submitLabel?: string | null;
+  errorText?: string | null;
+  doneEyebrow?: string | null;
+  doneTitle?: string | null;
+  doneText?: string | null;
+  callTitle?: string | null;
+  /**
+   * Followed by the phone number from Site settings.
+   */
+  callText?: string | null;
+  bookTitle?: string | null;
+  bookText?: string | null;
+  bookUrl?: string | null;
+  backLabel?: string | null;
+  closeLabel?: string | null;
+  /**
+   * Name of the full-screen panel for screen readers.
+   */
+  dialogLabel?: string | null;
+  /**
+   * Only shown when a price row below matches the fire type and quality level. Until then visitors just get the thank-you message.
+   */
+  showPrices?: boolean | null;
+  priceLabel?: string | null;
+  priceNote?: string | null;
+  /**
+   * Supplied-and-fitted guide range per fire type and quality level (supply only uses the same rows).
+   */
+  prices?:
+    | {
+        fire: 'gas' | 'electric' | 'wood' | 'bio';
+        tier: 'essential' | 'mid' | 'statement';
+        low: number;
+        high: number;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "header_select".
  */
 export interface HeaderSelect<T extends boolean = true> {
@@ -4946,6 +5259,7 @@ export interface HeaderSelect<T extends boolean = true> {
     | {
         label?: T;
         url?: T;
+        right?: T;
         style?: T;
         children?:
           | T
@@ -5224,6 +5538,140 @@ export interface SettingsSelect<T extends boolean = true> {
         heading?: T;
         text?: T;
         buttonLabel?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "estimator_select".
+ */
+export interface EstimatorSelect<T extends boolean = true> {
+  form?: T;
+  cardTitle?: T;
+  typeQuestion?: T;
+  fires?:
+    | T
+    | {
+        gas?: T;
+        electric?: T;
+        wood?: T;
+        bio?: T;
+      };
+  installQuestion?: T;
+  install?:
+    | T
+    | {
+        label?: T;
+        text?: T;
+      };
+  supplyOnly?:
+    | T
+    | {
+        label?: T;
+        text?: T;
+      };
+  tierQuestion?: T;
+  tierText?: T;
+  essential?:
+    | T
+    | {
+        label?: T;
+        text?: T;
+      };
+  mid?:
+    | T
+    | {
+        label?: T;
+        text?: T;
+      };
+  statement?:
+    | T
+    | {
+        label?: T;
+        text?: T;
+      };
+  settingQuestion?: T;
+  mediaWall?:
+    | T
+    | {
+        label?: T;
+        text?: T;
+      };
+  surround?:
+    | T
+    | {
+        label?: T;
+        text?: T;
+      };
+  fireOnly?:
+    | T
+    | {
+        label?: T;
+        text?: T;
+      };
+  newOrExistingQuestion?: T;
+  newMediaWall?:
+    | T
+    | {
+        label?: T;
+        text?: T;
+      };
+  existingMediaWall?:
+    | T
+    | {
+        label?: T;
+        text?: T;
+      };
+  newSurround?:
+    | T
+    | {
+        label?: T;
+        text?: T;
+      };
+  existingSurround?:
+    | T
+    | {
+        label?: T;
+        text?: T;
+      };
+  hearthQuestion?: T;
+  hearthText?: T;
+  chimneyQuestion?: T;
+  yes?: T;
+  no?: T;
+  notSure?: T;
+  gasNote?: T;
+  woodNote?: T;
+  detailsQuestion?: T;
+  firstNameLabel?: T;
+  phoneLabel?: T;
+  emailLabel?: T;
+  submitLabel?: T;
+  errorText?: T;
+  doneEyebrow?: T;
+  doneTitle?: T;
+  doneText?: T;
+  callTitle?: T;
+  callText?: T;
+  bookTitle?: T;
+  bookText?: T;
+  bookUrl?: T;
+  backLabel?: T;
+  closeLabel?: T;
+  dialogLabel?: T;
+  showPrices?: T;
+  priceLabel?: T;
+  priceNote?: T;
+  prices?:
+    | T
+    | {
+        fire?: T;
+        tier?: T;
+        low?: T;
+        high?: T;
+        id?: T;
       };
   updatedAt?: T;
   createdAt?: T;

@@ -52,6 +52,7 @@ export const DHero: Block = {
     ], 'page'),
     text('eyebrow'),
     area('heading', 'The page H1. Press Enter for a line break.'),
+    area('subline', 'Optional line under the heading (home hero). Press Enter for a line break.'),
     text('breadcrumbLabel', 'Last breadcrumb label (defaults to the page title).'),
     {
       name: 'background',
@@ -95,7 +96,18 @@ export const DHero: Block = {
       type: 'row',
       fields: [
         { name: 'showRating', type: 'checkbox', defaultValue: true, label: 'Google rating pill' },
-        { name: 'showHelpMeChoose', type: 'checkbox', defaultValue: true, label: '"Help me choose" form' },
+        { name: 'showHelpMeChoose', type: 'checkbox', defaultValue: true, label: 'Form panel' },
+        {
+          name: 'panel',
+          type: 'select',
+          label: 'Form panel',
+          defaultValue: 'helpMeChoose',
+          options: [
+            { label: '"Help me choose" (Site settings → Redesign)', value: 'helpMeChoose' },
+            { label: 'Online estimate: fire type tiles (Online estimate settings)', value: 'estimate' },
+          ],
+          admin: { condition: (_, sibling) => Boolean(sibling?.showHelpMeChoose) },
+        },
       ],
     },
   ],
@@ -106,6 +118,7 @@ export const DReviews: Block = {
   interfaceName: 'DReviewsBlock',
   labels: { singular: 'Reviews + trust strip (redesign)', plural: 'Reviews (redesign)' },
   fields: [
+    text('eyebrow', 'Small line above the heading (also shown when no review is visible).'),
     text('heading'),
     {
       name: 'reviews',
@@ -121,6 +134,7 @@ export const DReviews: Block = {
         { name: 'showTrust', type: 'checkbox', defaultValue: true, label: 'Trust strip (Site settings)' },
       ],
     },
+    link({ name: 'link', label: 'Link under the reviews' }),
   ],
 }
 
@@ -155,9 +169,23 @@ export const DBrands: Block = {
   labels: { singular: 'Brand logos + help bar (redesign)', plural: 'Brand logos (redesign)' },
   fields: [
     area('heading'),
-    { name: 'logos', type: 'array', fields: [img(), url()] },
+    {
+      name: 'logos',
+      type: 'array',
+      fields: [
+        img(),
+        url(),
+        {
+          name: 'height',
+          type: 'number',
+          min: 12,
+          max: 120,
+          admin: { description: 'Logo height in pixels in the logo row, to balance logos of different shapes. Empty: 44.' },
+        },
+      ],
+    },
     link({ name: 'link', label: 'Button' }),
-    text('helpTitle'),
+    { name: 'helpTitle', type: 'text', admin: { description: 'Old help bar under the logos. Leave empty for the new layout (one row of logos with an underlined link).' } },
     { name: 'helpText', type: 'textarea' },
     link({ name: 'helpLink', label: 'Help bar button' }),
   ],
@@ -196,6 +224,7 @@ export const DQuote: Block = {
     area('heading', 'Leave empty to use Site settings → Quote form.'),
     { name: 'text', type: 'textarea' },
     { name: 'form', type: 'relationship', relationTo: 'forms' },
+    text('footnote', 'Small line under the form. Leave empty to use Site settings → Quote form → Note.'),
   ],
 }
 
@@ -286,6 +315,12 @@ export const DRange: Block = {
       admin: { initCollapsed: true },
       fields: [img(), text('title'), rich('text'), url()],
     },
+    {
+      name: 'showEstimate',
+      type: 'checkbox',
+      label: 'Online estimate band under the cards (replaces the help bar)',
+      defaultValue: false,
+    },
     text('helpTitle'),
     { name: 'helpText', type: 'textarea' },
     link({ name: 'helpLink', label: 'Help bar button' }),
@@ -364,6 +399,27 @@ export const DInstagram: Block = {
   fields: [text('heading', 'Images and handle come from Site settings → Blog & Instagram.')],
 }
 
+export const DEstimate: Block = {
+  slug: 'dEstimate',
+  interfaceName: 'DEstimateBlock',
+  labels: { singular: 'Online estimate band + trust strip (redesign)', plural: 'Online estimate bands (redesign)' },
+  fields: [
+    {
+      name: 'note',
+      type: 'ui',
+      admin: { components: { Field: '/components/admin/Note#EstimateNote' } },
+    },
+    { name: 'showTrust', type: 'checkbox', defaultValue: true, label: 'Trust strip under the band (Site settings)' },
+  ],
+}
+
+export const DPanel: Block = {
+  slug: 'dPanel',
+  interfaceName: 'DPanelBlock',
+  labels: { singular: 'Feature panel (DIY SOS, redesign)', plural: 'Feature panels (redesign)' },
+  fields: [text('eyebrow'), text('title'), url(), rich('text'), link({ name: 'link', label: 'Link' })],
+}
+
 export const designBlocks: Block[] = [
   DHero,
   DReviews,
@@ -381,4 +437,6 @@ export const designBlocks: Block[] = [
   DFaq,
   DBlog,
   DInstagram,
+  DEstimate,
+  DPanel,
 ]

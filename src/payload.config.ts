@@ -21,6 +21,7 @@ import { Locations, Projects } from './collections/Projects'
 import { Reviews } from './collections/Reviews'
 import { Users } from './collections/Users'
 import { editor } from './fields/richText'
+import { Estimator } from './globals/Estimator'
 import { Footer } from './globals/Footer'
 import { Header } from './globals/Header'
 import { Settings } from './globals/Settings'
@@ -72,7 +73,7 @@ export default buildConfig({
     },
   },
   collections: withRowLabels([Pages, Projects, Locations, Products, Posts, Categories, Reviews, Media, Users]),
-  globals: withRowLabels([Header, Footer, Settings]),
+  globals: withRowLabels([Header, Footer, Settings, Estimator]),
   editor,
   ...(email ? { email } : {}),
   db: postgresAdapter({

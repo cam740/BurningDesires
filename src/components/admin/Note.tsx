@@ -6,3 +6,12 @@ export function SettingsNote() {
     </p>
   )
 }
+
+/** Help text inside the online estimate band block. */
+export function EstimateNote() {
+  return (
+    <p style={{ margin: '0 0 1rem', opacity: 0.7 }}>
+      The band shows the first question of the online estimate. Its wording, the full-screen questions and the form are edited in <strong>Online estimate</strong> (under Site).
+    </p>
+  )
+}
