@@ -70,6 +70,49 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
+/* The Dec 2026 design fonts (self-hosted, latin subset; the layout preloads the ones above the fold):
+   Montserrat (variable 100–900) for text and buttons, Cormorant Garamond for headings. */
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('/design/fonts/montserrat-latin-wght-normal.woff2') format('woff2-variations'), url('/design/fonts/montserrat-latin-wght-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url('/design/fonts/cormorant-garamond-latin-400-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url('/design/fonts/cormorant-garamond-latin-500-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url('/design/fonts/cormorant-garamond-latin-600-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: italic;
+  font-display: swap;
+  font-weight: 400;
+  src: url('/design/fonts/cormorant-garamond-latin-400-italic.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 /* Skip link (first focusable element on every page) */
 .skip-link {
   position: absolute;
@@ -79,7 +122,7 @@
   padding: 12px 18px;
   background: #1A1715;
   color: #FFFFFF;
-  font: 700 15px/1.2 'Plus Jakarta Sans', sans-serif;
+  font: 700 15px/1.2 'Montserrat', sans-serif;
   text-decoration: underline;
 }
 .skip-link:focus {
@@ -127,6 +170,10 @@
 .bd :is(.diy, .diy2, .diy3) a:not(.btn):not(.btn-out) {
   color: #E4C49B;
 }
+/* The home page's DIY SOS panel is light in design v2 */
+.tpl-main main.v3 .diy3 a:not(.btn):not(.btn-out) {
+  color: #1A1715;
+}
 
 /* Footer: grows with the link groups (the home template fixes its height) */
 .bd .ft {
@@ -134,7 +181,7 @@
 }
 /* Footer: H2 headings styled as the design's H3s */
 .bd .ft .ft-h {
-  font: 700 16px/1.3 'Plus Jakarta Sans', sans-serif;
+  font: 700 16px/1.3 'Montserrat', sans-serif;
   color: #FFFFFF;
   margin: 0 0 16px;
   letter-spacing: 0;
@@ -183,7 +230,7 @@
 .bd .ft .ft-legal a,
 .bd .ft .ft-cookie {
   color: #E4C49B;
-  font: 400 14px/22px 'Plus Jakarta Sans', sans-serif;
+  font: 400 14px/22px 'Montserrat', sans-serif;
   text-decoration: underline;
   text-underline-offset: 3px;
   background: none;
@@ -217,7 +264,7 @@
   color: #CFC6BA;
   border: 1px solid #3A332D;
   box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
-  font: 400 15px/1.55 'Plus Jakarta Sans', sans-serif;
+  font: 400 15px/1.55 'Montserrat', sans-serif;
 }
 .bd .cookie:focus {
   outline: none;
@@ -237,7 +284,7 @@
 }
 .bd .cookie .cookie-h {
   margin: 0 0 6px;
-  font: 500 26px/1.1 'FreightBig Pro', 'freight-big-pro', 'Libre Caslon Display', Georgia, serif;
+  font: 500 26px/1.1 'Cormorant Garamond', 'EB Garamond', Georgia, serif;
   color: #FFFFFF;
 }
 .bd .cookie .cookie-lnk {
@@ -330,7 +377,7 @@
 
 /* Blog hub lead story: its title is an H2 now (was an H3 straight after the H1) */
 .tpl-bloghub .diy .diy-h {
-  font-family: 'FreightBig Pro', 'freight-big-pro', 'Libre Caslon Display', Georgia, serif;
+  font-family: 'Cormorant Garamond', 'EB Garamond', Georgia, serif;
   font-weight: 500;
   font-size: 42px;
   line-height: 1.08;
@@ -342,4 +389,271 @@
 /* Trust strip on its own when no review is shown */
 .bd .trust-only {
   padding: 48px 0;
+}
+
+/* ------------------------------------------------------------------ */
+/* Design v2 on phones (HomeMobileOriginal board)                      */
+/* ------------------------------------------------------------------ */
+
+/* Header: the phone number becomes an icon button beside the menu button */
+@media (max-width: 560px) {
+  .bd .hd-act .hd-call {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    order: 2;
+    color: #1A1715;
+  }
+  .bd .hd-act .hd-call .hd-num {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  .bd .hd-act .hd-call .ico {
+    width: 22px;
+    height: 22px;
+  }
+  .bd .hd-act .burger {
+    order: 3;
+  }
+}
+
+@media (max-width: 760px) {
+  /* Home hero: heading centred at the top of the photo, the estimate card at its foot, the
+     subline under the photo */
+  .tpl-main main.v3 > section.hero.h3:not(.short) {
+    height: 664px !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    margin-bottom: 100px;
+  }
+  .tpl-main main.v3 > section.hero.h3:not(.short) .hero-media {
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-width: 0 !important;
+    transform: none !important;
+    aspect-ratio: auto !important;
+    overflow: hidden;
+  }
+  .tpl-main main.v3 > section.hero.h3:not(.short) .hm-still {
+    object-position: 50% 40%;
+  }
+  .tpl-main main.v3 > section.hero.h3:not(.short) .fx {
+    position: relative !important;
+    height: 100%;
+    display: flex !important;
+    flex-direction: column;
+    padding: 16px 16px 16px !important;
+    gap: 0 !important;
+  }
+  .tpl-main main.v3 > section.hero.h3:not(.short) .hero-txt {
+    display: contents;
+  }
+  .tpl-main main.v3 > section.hero.h3:not(.short) .hero-txt h1 {
+    text-align: center !important;
+    font-size: 38px !important;
+    line-height: 40px !important;
+    margin: 0 auto !important;
+    font-weight: 400;
+  }
+  .tpl-main main.v3 > section.hero.h3:not(.short) .qf3.hm {
+    position: relative !important;
+    margin-top: auto !important;
+    max-width: none;
+    padding: 18px 18px 14px !important;
+    border-radius: 18px;
+  }
+  .tpl-main main.v3 > section.hero.h3:not(.short) .hero-sub {
+    position: absolute !important;
+    top: 100%;
+    left: 0;
+    right: 0;
+    margin: 0 !important;
+    padding: 36px 32px 0;
+    text-align: center !important;
+    white-space: normal;
+    font: 500 16px/25px 'Montserrat', sans-serif;
+    color: #322318;
+  }
+  .tpl-main .qf3.hm .hm-t {
+    font-size: 24px !important;
+  }
+  .tpl-main .qf3.hm .hm-prog {
+    display: none;
+  }
+  .tpl-main .qf3.hm .hm-q {
+    margin: 12px 0 10px !important;
+  }
+  .tpl-main .qf3.hm .hm-grid.hm-three .hm-opt {
+    min-height: 80px;
+  }
+
+  /* Eyebrow over the reviews / product cards */
+  .tpl-main .s3-eyebrow {
+    text-align: left;
+    padding: 0 20px;
+  }
+  .tpl-main .rv3-none {
+    padding-top: 8px;
+  }
+
+  /* Product cards */
+  .tpl-main .cat3 img {
+    aspect-ratio: 4 / 5 !important;
+  }
+  .tpl-main .cat3 h3 {
+    font-size: 30px;
+    line-height: 34px;
+    margin: 14px 0 0;
+  }
+  .tpl-main .cat3-rule {
+    width: 44px;
+    margin: 10px 0 12px;
+  }
+  .tpl-main .cat3-d {
+    margin: 0;
+    font-size: 14px;
+    line-height: 23px;
+  }
+
+  /* Brands: heading, link, then the logos three and two to a row */
+  .tpl-main .br3-blk {
+    gap: 0 !important;
+  }
+  .tpl-main .br3-blk .br3-all {
+    order: 1;
+    margin-top: 16px;
+  }
+  .tpl-main .br3-blk .br3-row {
+    order: 2;
+    display: grid !important;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 22px 12px;
+    margin: 28px 0 0;
+  }
+  .tpl-main .br3-row .logo3:nth-child(-n + 3) {
+    grid-column: span 2;
+  }
+  .tpl-main .br3-row .logo3:nth-child(n + 4) {
+    grid-column: span 3;
+  }
+  .tpl-main .br3-row .logo3 img {
+    width: 100% !important;
+    height: 44px !important;
+    object-fit: contain;
+  }
+
+  /* Estimate band: a dark card; the trust strip two by two with rules between */
+  .tpl-main .est-sec .ib3 {
+    padding: 20px 18px 16px !important;
+    border-radius: 14px !important;
+  }
+  .tpl-main .est-sec .ib3 .ib3-bar {
+    display: none;
+  }
+  .tpl-main .est-sec .ib3 .ib3-t {
+    font-size: 22px !important;
+    line-height: 1.14 !important;
+  }
+  .tpl-main .est-sec .ib3 .ib3-act {
+    justify-content: center;
+    width: 100%;
+  }
+  .tpl-main .est-sec .ib3 .ib3-act .gpill {
+    margin: 4px auto 0 !important;
+  }
+  .tpl-main .est-sec .tr3 {
+    gap: 0 !important;
+    margin: 28px 0 0 !important;
+  }
+  .tpl-main .est-sec .tr3 > * {
+    padding: 16px 6px;
+  }
+  .tpl-main .est-sec .tr3 > .trd {
+    display: none;
+  }
+  .tpl-main .est-sec .tr3 > :is(:nth-child(1), :nth-child(5)) {
+    border-right: 1px solid #CFC6BA;
+  }
+  .tpl-main .est-sec .tr3 > :not(.trd):nth-child(-n + 3) {
+    border-bottom: 1px solid #CFC6BA;
+  }
+  .tpl-main .est-sec .tr3 .ts-v {
+    font-size: 22px !important;
+    line-height: 26px !important;
+  }
+  .tpl-main .est-sec .tr3 .ts-l {
+    font-size: 10px !important;
+    line-height: 18px !important;
+    letter-spacing: 0.08em !important;
+  }
+
+  /* DIY SOS panel */
+  .tpl-main .d3-sec .diy3 {
+    padding: 28px 24px !important;
+  }
+  .tpl-main .d3-sec .diy3 h3 {
+    font-size: 44px !important;
+    line-height: 46px !important;
+  }
+
+  /* Projects and styles scroll sideways */
+  .tpl-main .row3 {
+    display: flex !important;
+    gap: 12px;
+    overflow-x: auto;
+    margin: 0 -20px;
+    padding: 0 20px 4px;
+    scroll-padding: 0 20px;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    width: auto !important;
+    max-width: none !important;
+  }
+  .tpl-main .row3::-webkit-scrollbar {
+    display: none;
+  }
+  .tpl-main .row3 > .pc3 {
+    flex: 0 0 244px;
+    width: 244px !important;
+    scroll-snap-align: start;
+  }
+  .tpl-main .row3 > .pc3 img {
+    height: 300px !important;
+    object-fit: cover;
+  }
+  .tpl-main .row3 > .pc3 h3 {
+    height: auto;
+    font-size: 23px;
+    line-height: 27px;
+  }
+  .tpl-main .row3 > .sty3 {
+    flex: 0 0 262px;
+    width: 262px !important;
+    scroll-snap-align: start;
+  }
+  .tpl-main .row3 > .sty3 img {
+    aspect-ratio: 4 / 3 !important;
+  }
+}
+/* Card rows: no box of their own on wider screens, so the cards keep the design's positions */
+@media (min-width: 761px) {
+  .bd .row3 {
+    display: contents;
+  }
+}
+@media (max-width: 1240px) {
+  /* Same as the template's ".v3 .fx > *" flow rules, for cards inside a row */
+  .tpl-main .v3 .row3 > * {
+    left: auto !important;
+    top: auto !important;
+    white-space: normal !important;
+    text-align: left !important;
+  }
 }

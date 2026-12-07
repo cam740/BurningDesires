@@ -37,9 +37,10 @@ export default async function FrontendLayout({ children }: { children: React.Rea
   return (
     <html lang="en-GB">
       <body>
-        {/* The two main fonts (declared in public/design/css/overrides.css); React hoists these into <head> */}
-        <link rel="preload" href="/design/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
-        <link rel="preload" href="/design/fonts/libre-caslon-display-latin-400-normal.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        {/* The design's text and heading fonts (declared in public/design/css/overrides.css); React hoists these into <head> */}
+        <link rel="preload" href="/design/fonts/montserrat-latin-wght-normal.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        <link rel="preload" href="/design/fonts/cormorant-garamond-latin-400-normal.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        <link rel="preload" href="/design/fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
         <TrackingScript settings={settings} />
         <a className="skip-link" href="#main">
           Skip to main content
