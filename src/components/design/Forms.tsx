@@ -8,7 +8,7 @@ import type { Form } from '@/payload-types'
 
 import { pushEvent } from '@/components/tracking/track'
 
-import { IArrow, ICheck, IPhone } from './icons'
+import { IArrow, ICheck } from './icons'
 
 type Field = NonNullable<Form['fields']>[number]
 type Opt = { label: string; value: string }
@@ -17,7 +17,8 @@ const byName = (form: Form, name: string) => (form.fields || []).find((f) => 'na
   | (Field & { name: string; label?: string | null; options?: Opt[]; placeholder?: string | null; defaultValue?: string | null; required?: boolean | null })
   | undefined
 
-async function submit(form: Form, values: Record<string, string>) {
+/** Posts a form-builder submission and records `form_submit` in the dataLayer. */
+export async function submitForm(form: Form, values: Record<string, string>) {
   const submissionData = Object.entries(values)
     .filter(([field]) => byName(form, field))
     .map(([field, value]) => ({ field, value }))
@@ -62,7 +63,7 @@ export type HmcCopy = {
 }
 
 /** The design's three-step "Help me choose" panel, posting to a form-builder form. */
-export function HelpMeChoose({ form, copy, phone, tel, className = 'qf3 hm' }: { form: Form; copy: HmcCopy; phone?: string | null; tel: string; className?: string }) {
+export function HelpMeChoose({ form, copy, className = 'qf3 hm', children }: { form: Form; copy: HmcCopy; className?: string; children?: React.ReactNode }) {
   const [step, setStep] = useState(1)
   const [sent, setSent] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -100,7 +101,7 @@ export function HelpMeChoose({ form, copy, phone, tel, className = 'qf3 hm' }: {
     setBusy(true)
     setError(null)
     try {
-      await submit(form, v)
+      await submitForm(form, v)
       pushEvent('help_me_choose_complete', { form_name: form.title, fuel: v.fuel, chimney: v.chimney, budget: v.budget, next_step: v.nextStep })
       setSent(true)
     } catch (err) {
@@ -128,7 +129,8 @@ export function HelpMeChoose({ form, copy, phone, tel, className = 'qf3 hm' }: {
     <div className={className}>
       <div className="hm-hd">
         <p className="hm-t">{copy.title}</p>
-        <p className="hm-s" aria-live="polite" aria-atomic="true">
+        {/* The design drops the visible "1 of 3"; screen readers still hear it */}
+        <p className="hm-s sr-only" aria-live="polite" aria-atomic="true">
           {label}
         </p>
       </div>
@@ -232,15 +234,7 @@ export function HelpMeChoose({ form, copy, phone, tel, className = 'qf3 hm' }: {
         </>
       ) : null}
       {sent ? <Done form={form} again={reset} againLabel={copy.sendAnotherLabel} focusRef={qRef as unknown as React.Ref<HTMLDivElement>} /> : null}
-      {phone ? (
-        <p className="qcall">
-          {copy.callLabel}{' '}
-          <a href={tel}>
-            <IPhone />
-            {phone}
-          </a>
-        </p>
-      ) : null}
+      {children}
     </div>
   )
 }
@@ -273,7 +267,7 @@ export function QuoteForm({
     setBusy(true)
     setError(null)
     try {
-      await submit(form, v)
+      await submitForm(form, v)
       setSent(true)
     } catch (err) {
       setError(err instanceof Error ? err.message : String(err))
@@ -286,19 +280,30 @@ export function QuoteForm({
       {!sent ? (
         <form onSubmit={onSubmit}>
           <div className="qf-grid">
-            {fields.map((f) => (
-              <div className="fld" key={f.name}>
-                <label htmlFor={`c-${f.name}`}>{f.label}</label>
-                <input
-                  id={`c-${f.name}`}
-                  type={/phone/i.test(f.name) ? 'tel' : f.blockType === 'email' ? 'email' : 'text'}
-                  autoComplete={/phone/i.test(f.name) ? 'tel' : /first/i.test(f.name) ? 'given-name' : undefined}
-                  required={Boolean(f.required)}
-                  value={v[f.name] || ''}
-                  onChange={(e) => setV((s) => ({ ...s, [f.name]: e.target.value }))}
-                />
-              </div>
-            ))}
+            {fields.map((f) => {
+              // Email and message fields span both columns once the form has more than two fields
+              const wide = fields.length > 2 && (f.blockType === 'textarea' || f.blockType === 'email' || (f as { width?: number | null }).width === 100)
+              const common = {
+                id: `c-${f.name}`,
+                required: Boolean(f.required),
+                value: v[f.name] || '',
+              }
+              return (
+                <div className={wide ? 'fld fld-wide' : 'fld'} key={f.name}>
+                  <label htmlFor={`c-${f.name}`}>{f.label}</label>
+                  {f.blockType === 'textarea' ? (
+                    <textarea {...common} rows={3} onChange={(e) => setV((s) => ({ ...s, [f.name]: e.target.value }))} />
+                  ) : (
+                    <input
+                      {...common}
+                      type={/phone/i.test(f.name) ? 'tel' : f.blockType === 'email' ? 'email' : 'text'}
+                      autoComplete={/phone/i.test(f.name) ? 'tel' : /first/i.test(f.name) ? 'given-name' : f.blockType === 'email' ? 'email' : undefined}
+                      onChange={(e) => setV((s) => ({ ...s, [f.name]: e.target.value }))}
+                    />
+                  )}
+                </div>
+              )
+            })}
           </div>
           <div className="btns">
             <button className="btn" type="submit" disabled={busy}>
