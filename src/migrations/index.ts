@@ -15,6 +15,7 @@ import * as migration_20261203_130000_seo_content_fixes from './20261203_130000_
 import * as migration_20261207_092633_design_v2_schema from './20261207_092633_design_v2_schema';
 import * as migration_20261207_100000_design_v2_content from './20261207_100000_design_v2_content';
 import * as migration_20261207_140000_home_reviews_link from './20261207_140000_home_reviews_link';
+import * as migration_20261207_160000_reupload_missing_blobs_v2 from './20261207_160000_reupload_missing_blobs_v2';
 
 export const migrations = [
   {
@@ -101,5 +102,10 @@ export const migrations = [
     up: migration_20261207_140000_home_reviews_link.up,
     down: migration_20261207_140000_home_reviews_link.down,
     name: '20261207_140000_home_reviews_link',
+  },
+  {
+    up: migration_20261207_160000_reupload_missing_blobs_v2.up,
+    down: migration_20261207_160000_reupload_missing_blobs_v2.down,
+    name: '20261207_160000_reupload_missing_blobs_v2',
   },
 ];
