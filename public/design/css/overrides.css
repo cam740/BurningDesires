@@ -179,12 +179,13 @@
 .bd .ft {
   height: auto !important;
 }
-/* Footer: H2 headings styled as the design's H3s */
+/* Footer: H2 headings styled as the design's H3s (v2: Cormorant 22px) */
 .bd .ft .ft-h {
-  font: 700 16px/1.3 'Montserrat', sans-serif;
+  font: 500 22px/26px 'Cormorant Garamond', 'EB Garamond', Georgia, serif;
+  font-variant-numeric: lining-nums;
   color: #FFFFFF;
   margin: 0 0 16px;
-  letter-spacing: 0;
+  letter-spacing: -0.005em;
   text-transform: none;
 }
 /* Footer link groups: all area pages and projects */
@@ -648,6 +649,19 @@
     display: contents;
   }
 }
+@media (min-width: 1241px) {
+  /* Same as the template's ".v3 .fx > *": the cards are placed absolutely, as in the design */
+  .tpl-main .v3 .fx > .row3 > * {
+    position: absolute;
+    margin: 0;
+  }
+}
+@media (min-width: 761px) and (max-width: 1240px) {
+  .tpl-main .v3 .fx > .row3 > * {
+    width: auto !important;
+    max-width: 100%;
+  }
+}
 @media (max-width: 1240px) {
   /* Same as the template's ".v3 .fx > *" flow rules, for cards inside a row */
   .tpl-main .v3 .row3 > * {
@@ -655,5 +669,464 @@
     top: auto !important;
     white-space: normal !important;
     text-align: left !important;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Design v2 on phones, continued (HomeMobileOriginal board)           */
+/* ------------------------------------------------------------------ */
+@media (max-width: 560px) {
+  /* Header: 52px bar, 92px logo, plain icon buttons */
+  .bd .hd .hd-in {
+    height: 52px;
+    padding: 0 8px 0 16px;
+  }
+  .bd .hd .hd-logo,
+  .bd .hd .hd-logo img {
+    width: 92px !important;
+    height: auto !important;
+  }
+  .bd .hd .hd-act {
+    gap: 0;
+  }
+  .bd .hd .hd-act .burger {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    color: #1A1715;
+  }
+  .bd .hd .hd-act .burger .ico {
+    width: 22px;
+    height: 22px;
+  }
+}
+@media (max-width: 760px) {
+  /* Section headings */
+  .tpl-main .v3 .fx > .t3h {
+    font-size: 38px !important;
+    line-height: 40px !important;
+  }
+  .tpl-main .v3 .br3-blk .br3-h {
+    font-size: 38px !important;
+    line-height: 40px !important;
+  }
+  .tpl-main main.v3 .qf3.hm .hm-t {
+    font-size: 24px !important;
+    line-height: 1.14 !important;
+  }
+  .tpl-main .v3 .c3 h2.fr,
+  .tpl-main .v3 .bs3 h2.fr,
+  .tpl-main .v3 .fx > .faq3h {
+    font-size: 40px !important;
+    line-height: 42px !important;
+    font-weight: 400;
+  }
+  .tpl-main .v3 :is(.bl3-sec, .ig3-sec) .fx {
+    padding-top: 48px !important;
+    padding-bottom: 48px !important;
+    gap: 0 !important;
+  }
+  .tpl-main .v3 .bl3-sec .fx > .t3h {
+    text-align: center !important;
+  }
+
+  /* Blog: cards scroll sideways, date and "Read more" on one line */
+  .tpl-main .v3 .bl3 {
+    display: flex !important;
+    gap: 12px;
+    overflow-x: auto;
+    margin: 24px -20px 0;
+    padding: 0 20px 4px;
+    scroll-padding: 0 20px;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    width: auto !important;
+    max-width: none !important;
+  }
+  .tpl-main .v3 .bl3::-webkit-scrollbar {
+    display: none;
+  }
+  .tpl-main .v3 .bl3 .bcard {
+    flex: 0 0 290px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0;
+    padding: 0 18px 18px;
+    scroll-snap-align: start;
+  }
+  .tpl-main .v3 .bl3 .bcard > img {
+    grid-column: 1 / -1;
+    max-width: none !important;
+    width: calc(100% + 36px) !important;
+    height: 170px !important;
+    margin: 0 -18px 16px;
+    background: #EDE5DB;
+  }
+  .tpl-main .v3 .bl3 .bcard > *:not(img) {
+    margin: 0 !important;
+  }
+  .tpl-main .v3 .bl3 .bcard > :is(.bnews, h3) {
+    grid-column: 1 / -1;
+  }
+  .tpl-main .v3 .bl3 .bcard .bnews {
+    font: 700 12px/18px 'Montserrat', sans-serif;
+  }
+  .tpl-main .v3 .bl3 .bcard h3 {
+    font-size: 23px;
+    line-height: 27px;
+    margin-top: 6px;
+  }
+  .tpl-main .v3 .bl3 .bcard time {
+    margin-top: 16px;
+    font-size: 13px;
+    color: #6B6B6B;
+  }
+  .tpl-main .v3 .bl3 .bcard .lnk {
+    margin-top: 16px;
+    font-size: 13px;
+    line-height: 20px;
+  }
+
+  /* Instagram: handle under the heading, one row of photos scrolling sideways */
+  .tpl-main .v3 .ig3-sec .ig3 {
+    margin-top: 8px;
+    font: 700 15px/24px 'Montserrat', sans-serif;
+    color: #7A5A33;
+  }
+  .tpl-main .v3 .ig3g {
+    margin: 24px -20px 0;
+    width: auto !important;
+    max-width: none !important;
+  }
+  .tpl-main .v3 .ig3g .insta {
+    display: flex !important;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 0 20px;
+    scrollbar-width: none;
+  }
+  .tpl-main .v3 .ig3g .insta::-webkit-scrollbar {
+    display: none;
+  }
+  .tpl-main .v3 .ig3g .insta a {
+    flex: 0 0 140px;
+    width: 140px;
+    height: 140px;
+  }
+
+  /* Footer: logo, then Menu and Quick links side by side, then contact, then the badges in a row */
+  .bd .ft {
+    padding: 48px 0 28px !important;
+  }
+  .bd .ft .wrap {
+    padding: 0 20px;
+  }
+  .bd .ft .ft-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+    gap: 32px 20px;
+    padding-bottom: 32px;
+  }
+  .bd .ft .ft-grid > :first-child,
+  .bd .ft .ft-grid > :nth-child(n + 4) {
+    grid-column: 1 / -1;
+  }
+  .bd .ft .ft-grid > :first-child img {
+    width: 160px !important;
+  }
+  .bd .ft .ft-grid > :first-child p:first-of-type {
+    font-size: 22px !important;
+    line-height: 28px !important;
+  }
+  .bd .ft .ft-grid > :first-child p:last-of-type {
+    font-weight: 400;
+    line-height: 22px !important;
+    color: #CFC6BA !important;
+  }
+  .bd .ft .ft-h {
+    margin-bottom: 14px;
+  }
+  .bd .ft .ft-grid > :nth-child(-n + 3) ul {
+    display: grid;
+    gap: 10px;
+  }
+  .bd .ft .badges {
+    display: flex !important;
+    flex-direction: row !important;
+    justify-content: flex-start !important;
+    align-items: center !important;
+    gap: 16px;
+    height: auto !important;
+    margin: -4px 0 0;
+  }
+  .bd .ft .badges > * {
+    position: static !important;
+    width: auto !important;
+    height: auto !important;
+    margin: 0 !important;
+  }
+  .bd .ft .badges img {
+    position: static !important;
+    width: auto !important;
+    height: 44px !important;
+  }
+  .bd .ft .badges a:has(.gstars) {
+    display: flex !important;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+  }
+  .bd .ft .badges a:has(.gstars) img {
+    height: 22px !important;
+  }
+
+  .bd .ft .wrap {
+    padding: 0 20px !important;
+  }
+  .bd .ft .ft-grid .ft-h {
+    font-size: 24px;
+    line-height: 28px;
+  }
+
+  /* Bespoke card: photo across the top, text and full-width buttons under it */
+  .tpl-main .v3 .bs3 {
+    padding: 0 0 32px !important;
+    gap: 0 !important;
+    background: #E8E0D4;
+  }
+  .tpl-main .v3 .bs3 > img {
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 4 / 3 !important;
+    object-fit: cover;
+  }
+  .tpl-main .v3 .bs3 > :not(img) {
+    margin-left: 24px !important;
+    margin-right: 24px !important;
+  }
+  .tpl-main .v3 .bs3 > h2.fr {
+    margin-top: 28px !important;
+  }
+  .tpl-main .v3 .bs3 > p {
+    margin-top: 14px !important;
+    font-size: 14px !important;
+    line-height: 23px !important;
+  }
+  .tpl-main .v3 .bs3 .btns {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    margin-top: 16px !important;
+  }
+  .tpl-main .v3 .bs3 .btns > * {
+    width: 100% !important;
+    justify-content: center;
+  }
+
+  /* Areas we serve */
+  .tpl-main .v3 .areas.a3 summary {
+    height: 52px;
+    font-size: 24px;
+    line-height: 30px;
+  }
+
+  /* Areas: two columns read down, smaller links */
+  .tpl-main .v3 .areas.a3 .towns {
+    display: block !important;
+    columns: 2;
+    column-gap: 20px;
+    margin-top: 8px;
+  }
+  .tpl-main .v3 .areas.a3 .towns li {
+    break-inside: avoid;
+    height: auto;
+    margin: 0 0 12px;
+    padding: 0;
+    line-height: 24px;
+  }
+  .tpl-main .v3 .areas.a3 .towns a {
+    display: inline-block;
+    font-size: 15px;
+    line-height: 24px;
+  }
+  .tpl-main .v3 .areas.a3 {
+    border-top: 1px solid #E7E0D6;
+    padding-top: 6px;
+  }
+
+  /* FAQ: heading, photo, then the questions with rules between */
+  .tpl-main .v3 section.faq3 {
+    display: flex;
+    flex-direction: column;
+    padding: 24px 20px 48px;
+  }
+  .tpl-main .v3 section.faq3 > .fx {
+    display: contents !important;
+  }
+  .tpl-main .v3 section.faq3 .faq3h {
+    order: 0;
+  }
+  .tpl-main .v3 section.faq3 > .faq3img {
+    order: 1;
+    display: block !important;
+    position: static !important;
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    margin-top: 24px;
+  }
+  .tpl-main .v3 section.faq3 .faq3l {
+    order: 2;
+    margin-top: 24px;
+  }
+  .tpl-main .v3 .faq3l .faq details {
+    padding: 0;
+    border-bottom: 1px solid #E7E0D6;
+  }
+  .tpl-main .v3 .faq3l .faq details:first-child {
+    border-top: 1px solid #E7E0D6;
+  }
+  .tpl-main .v3 .faq3l .faq summary {
+    height: auto !important;
+    min-height: 56px;
+    padding: 10px 0 !important;
+    gap: 12px;
+    font-size: 21px;
+    line-height: 26px;
+  }
+  .tpl-main .v3 .faq3l .faq .ans {
+    padding: 0 0 18px;
+    font-size: 14px;
+    line-height: 23px;
+  }
+
+  /* How it works */
+  .tpl-main .v3 .how3 .fx {
+    padding: 56px 20px !important;
+    gap: 0 !important;
+  }
+  .tpl-main .v3 .how3 .h3p {
+    margin-top: 14px !important;
+    font-size: 14px !important;
+    line-height: 23px !important;
+  }
+  .tpl-main .v3 .how3 .stp {
+    margin-top: 24px;
+  }
+  .tpl-main .v3 .how3 .stp:first-of-type {
+    margin-top: 28px;
+  }
+  .tpl-main .v3 .how3 .stp .stn {
+    font-size: 34px;
+    line-height: 38px;
+    padding-bottom: 6px;
+  }
+  .tpl-main .v3 .how3 .stp h3 {
+    font-size: 26px;
+    line-height: 30px;
+    margin-top: 14px !important;
+  }
+  .tpl-main .v3 .how3 .stp p {
+    font-size: 14px !important;
+    line-height: 23px !important;
+    margin-top: 8px !important;
+  }
+
+  /* Showroom: centred heading and intro, then the photo, button and cards */
+  .tpl-main .v3 section:has(> .fx > .sh3img) .fx {
+    padding: 56px 20px 40px !important;
+    gap: 0 !important;
+  }
+  .tpl-main .v3 .fx:has(> .sh3img) > :is(.t3h, .h3p) {
+    text-align: center !important;
+  }
+  .tpl-main .v3 .fx:has(> .sh3img) > .h3p {
+    margin-top: 14px;
+    font-size: 14px !important;
+    line-height: 24px !important;
+  }
+  .tpl-main .v3 .fx > .sh3img {
+    aspect-ratio: 743 / 495 !important;
+    margin-top: 28px;
+  }
+  .tpl-main .v3 .fx:has(> .sh3img) > .btn {
+    margin-top: 16px;
+  }
+  .tpl-main .v3 .sh3c {
+    margin-top: 12px;
+    padding: 20px 20px 22px !important;
+  }
+  .tpl-main .v3 .sh3c p {
+    margin-top: 6px;
+    font-size: 15px;
+    line-height: 24px;
+  }
+  .tpl-main .v3 .sh3c .lnk {
+    margin-top: 10px;
+    font-size: 15px;
+    line-height: 24px;
+  }
+  .tpl-main .v3 .fx:has(> .sh3img) > .areas.a3 {
+    margin-top: 36px;
+  }
+  .tpl-main .v3 .fx:has(> .sh3img) > .show-note {
+    margin-top: 24px !important;
+    font-size: 14px;
+    line-height: 24px;
+  }
+
+  /* Fire-type tiles in the hero card and the estimate band: 80px high, 8px apart */
+  .tpl-main main.v3 :is(.qf3.hm .hm-grid.hm-three, .est-sec .ib3 .hm-grid) {
+    gap: 8px !important;
+  }
+  .tpl-main main.v3 :is(.qf3.hm .hm-grid.hm-three, .est-sec .ib3 .hm-grid) .hm-opt {
+    height: 80px !important;
+    min-height: 80px !important;
+    padding: 8px 4px !important;
+    gap: 8px !important;
+  }
+  .tpl-main main.v3 :is(.qf3.hm .hm-grid.hm-three, .est-sec .ib3 .hm-grid) .hm-opt .hm-ic {
+    width: 34px !important;
+    height: 34px !important;
+  }
+  .tpl-main main.v3 .est-sec .ib3 {
+    gap: 0 !important;
+  }
+  .tpl-main main.v3 .est-sec .ib3 .ib3-t {
+    font-size: 22px !important;
+    line-height: 1.14 !important;
+  }
+  .tpl-main main.v3 .est-sec .ib3 .ib3-q {
+    margin: 12px 0 10px !important;
+    font-size: 13px !important;
+  }
+  .tpl-main main.v3 .est-sec .ib3 .ib3-act {
+    margin-top: 14px;
+  }
+  .tpl-main .v3 .fx > .row3 {
+    margin: 0 -20px !important;
+  }
+
+  /* Google rating under the tiles: one line, as in the hero card */
+  .tpl-main main.v3 .est-sec .ib3 .gpill .gp-t {
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 9px !important;
+  }
+  .tpl-main main.v3 .est-sec .ib3 .gpill .gp-g {
+    width: 24px !important;
+    height: 24px !important;
+  }
+  .tpl-main main.v3 .est-sec .ib3 .gpill .gp-stars {
+    font-size: 14px !important;
+    letter-spacing: 1.5px !important;
+  }
+  .tpl-main main.v3 .est-sec .ib3 .gpill .gp-l {
+    font: 600 14px/1 'Montserrat', sans-serif !important;
   }
 }

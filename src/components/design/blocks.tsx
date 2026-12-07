@@ -24,7 +24,7 @@ import type {
   Setting,
 } from '@/payload-types'
 import { getLatestPosts, getReviews, visibleReviews } from '@/lib/payload'
-import { media as asMedia, instagramReady, mediaUrl } from '@/lib/utils'
+import { media as asMedia, instagramReady, isInstagramPost, mediaUrl } from '@/lib/utils'
 
 import type { Crumb } from '@/components/blocks/shared'
 
@@ -36,7 +36,7 @@ import { IArrow, IChev, IGoogle, IPin } from './icons'
 import { A, Br, DImg, DLink, DRich, heroImg, starText, telOf } from './ui'
 
 /** swapHero: location pages put the place name in a small H1 and the eyebrow line in the big display type. */
-export type Ctx = { settings: Setting; crumbs: Crumb[]; title: string; swapHero?: boolean }
+export type Ctx = { settings: Setting; crumbs: Crumb[]; title: string; swapHero?: boolean; /** The page's design template (main = home). */ template?: string | null }
 
 const formOf = (f: unknown) => (f && typeof f === 'object' && 'fields' in (f as Form) ? (f as Form) : null)
 const two = (n: number) => String(n).padStart(2, '0')
@@ -103,7 +103,6 @@ export function GooglePill({ settings }: { settings: Setting }) {
       <IGoogle />
       <span className="gp-t">
         <span className="gp-r">
-          <b>{r.toFixed(1)}</b>
           <span className="gp-stars" role="img" aria-label={`${r.toFixed(1)} out of 5 stars`}>
             {starText(r)}
           </span>
@@ -676,9 +675,9 @@ export function DFeature({ block }: { block: DFeatureBlock }) {
   if (block.style === 'home') {
     const paras = paragraphs(block.content)
     return (
-      <section className="s3" style={{ height: 811 }}>
+      <section className="s3" style={{ height: 841 }}>
         <div className="fx">
-          <div className="bs3" style={{ left: 133, top: 94 }}>
+          <div className="bs3" style={{ left: 133, top: 100 }}>
             <DImg resource={block.image} sizes="(min-width: 1240px) 600px, 100vw" />
             <h2 className="fr" style={{ left: 631.5, top: 118.8 }}>
               <Br text={block.heading} />
@@ -722,18 +721,18 @@ export function DSteps({ block }: { block: DStepsBlock }) {
   const items = block.items || []
   if (block.style === 'home') {
     return (
-      <section className="s3 how3" style={{ height: 585 }}>
+      <section className="s3 how3" style={{ height: 632 }}>
         <div className="fx">
-          <h2 className="t3h" style={{ left: 132, top: 94, fontSize: 55, lineHeight: '60px' }}>
+          <h2 className="t3h" style={{ left: 132, top: 100, fontSize: 52, lineHeight: '58px' }}>
             {block.heading}
           </h2>
           {block.intro ? (
-            <p className="h3p" style={{ left: 132, top: 164, width: 1050 }}>
+            <p className="h3p" style={{ left: 132, top: 182, width: 1050 }}>
               {block.intro}
             </p>
           ) : null}
           {items.map((it, i) => (
-            <div className="stp" key={it.id || i} style={{ left: 132 + i * 395 }}>
+            <div className="stp" key={it.id || i} style={{ left: 132 + i * 395, top: 263 }}>
               <span className="stn">{two(i + 1)}</span>
               <h3>{it.title}</h3>
               <p>{it.text}</p>
@@ -969,23 +968,23 @@ function InfoCard({ c }: { c: Card }) {
 export function DShowroom({ block, ctx }: { block: DShowroomBlock; ctx: Ctx }) {
   const cards = block.cards || []
   if (block.style === 'home') {
-    const top = [411, 612]
+    const top = [389, 590]
     const height = [185, 172]
     return (
-      <section className="s3" style={{ height: 1400 }}>
+      <section className="s3" style={{ height: 1313 }}>
         <div className="fx">
-          <h2 className="t3h" style={{ left: 0, width: 1425, textAlign: 'center', top: 119.4, fontSize: 58, lineHeight: '49.68px' }}>
+          <h2 className="t3h" style={{ left: 0, width: 1425, textAlign: 'center', top: 100, fontSize: 52, lineHeight: '58px' }}>
             {block.heading}
           </h2>
           {block.intro ? (
-            <p className="h3p" style={{ left: 0, width: 1425, textAlign: 'center', top: 200.3, fontSize: 15, lineHeight: '28.8px' }}>
+            <p className="h3p" style={{ left: 0, width: 1425, textAlign: 'center', top: 182, fontSize: 15, lineHeight: '28.8px' }}>
               {block.intro}
             </p>
           ) : null}
-          <DImg resource={block.image} className="sh3img" style={{ left: 57, top: 289.3 }} sizes="(min-width: 1240px) 820px, 100vw" />
-          <DLink className="btn" link={block.link} style={{ position: 'absolute', left: 975, top: 318.3, width: 237 }} />
+          <DImg resource={block.image} className="sh3img" style={{ left: 57, top: 267 }} sizes="(min-width: 1240px) 820px, 100vw" />
+          <DLink className="btn" link={block.link} style={{ position: 'absolute', left: 975, top: 296, width: 237 }} />
           {cards.map((c, i) => (
-            <div className="sh3c" key={c.id || i} style={{ left: 896.5, top: top[i] ?? 411 + i * 200, height: height[i] ?? 172 }}>
+            <div className="sh3c" key={c.id || i} style={{ left: 896.5, top: top[i] ?? 389 + i * 200, height: height[i] ?? 172 }}>
               {c.title ? <h3>{c.title}</h3> : null}
               <DRich data={c.content} />
               {c.link ? (
@@ -996,7 +995,7 @@ export function DShowroom({ block, ctx }: { block: DShowroomBlock; ctx: Ctx }) {
             </div>
           ))}
           {block.areas?.length ? (
-            <details className="areas a3" open style={{ left: 132, top: 946 }}>
+            <details className="areas a3" open style={{ left: 132, top: 862 }}>
               <summary>
                 {block.areasTitle} <IChev />
               </summary>
@@ -1012,7 +1011,7 @@ export function DShowroom({ block, ctx }: { block: DShowroomBlock; ctx: Ctx }) {
             </details>
           ) : null}
           {block.note ? (
-            <div className="show-note" style={{ position: 'absolute', left: 132, top: 1278.5, margin: 0 }}>
+            <div className="show-note" style={{ position: 'absolute', left: 132, top: 1189, margin: 0 }}>
               <DRich data={block.note} />
             </div>
           ) : null}
@@ -1084,13 +1083,13 @@ export function DFaq({ block }: { block: DFaqBlock }) {
   const qs = block.questions || []
   if (block.style === 'home') {
     return (
-      <section className="s3 faq3" style={{ height: 911 }}>
-        <DImg resource={block.image} className="faq3img" style={{ top: 180 }} sizes="534px" />
+      <section className="s3 faq3" style={{ height: 1031 }}>
+        <DImg resource={block.image} className="faq3img" style={{ top: 280 }} sizes="534px" />
         <div className="fx">
-          <h2 className="faq3h" style={{ left: 133, top: 0 }}>
+          <h2 className="faq3h" style={{ left: 133, top: 100 }}>
             <Br text={block.heading} />
           </h2>
-          <div className="faq3l" style={{ left: 657.8, top: 0 }}>
+          <div className="faq3l" style={{ left: 657.8, top: 100 }}>
             <FaqList questions={qs} />
           </div>
         </div>
@@ -1117,13 +1116,15 @@ export const monthYear = (d?: string | null) => (d ? new Date(d).toLocaleDateStr
 export async function DBlog({ block, ctx, exclude }: { block: DBlogBlock; ctx: Ctx; exclude?: number }) {
   const posts = await getLatestPosts(3, exclude)
   const readMore = ctx.settings.blog?.readMoreLabel
+  // The home board (v2) spaces this section more loosely than the About and blog post boards
+  const home = ctx.template === 'main'
   return (
-    <section className="s3" style={{ height: 627 }}>
+    <section className="s3 bl3-sec" style={{ height: home ? 725 : 627 }}>
       <div className="fx">
-        <h2 className="t3h" style={{ left: 0, width: 1425, textAlign: 'center', top: 57, fontSize: 53, lineHeight: '49.68px' }}>
+        <h2 className="t3h" style={{ left: 0, width: 1425, textAlign: 'center', ...(home ? { top: 100, fontSize: 52, lineHeight: '58px' } : { top: 57, fontSize: 53, lineHeight: '49.68px' }) }}>
           {block.heading}
         </h2>
-        <div className="bl3" style={{ left: 133.5, top: 180 }}>
+        <div className="bl3" style={{ left: 133.5, top: home ? 214 : 180 }}>
           {posts.map((p) => {
             const cat = (p.categories || []).find((c) => typeof c === 'object')
             return (
@@ -1146,21 +1147,24 @@ export function DInstagram({ block, ctx }: { block: DInstagramBlock; ctx: Ctx })
   const ig = ctx.settings.instagram
   const images = (ig?.images || []).filter((i) => i.image && typeof i.image === 'object').slice(0, 7)
   if (!instagramReady(ig?.images)) return null
+  // The home board (v2) spaces this section more loosely than the About board
+  const home = ctx.template === 'main'
   return (
-    <section className="s3" style={{ height: 366 }}>
+    <section className="s3 ig3-sec" style={{ height: home ? 471 : 366 }}>
       <div className="fx">
-        <h2 className="t3h" style={{ left: 132, top: 71.5, fontSize: 45, lineHeight: '41.04px' }}>
+        <h2 className="t3h" style={{ left: 132, ...(home ? { top: 100, fontSize: 52, lineHeight: '58px' } : { top: 71.5, fontSize: 45, lineHeight: '41.04px' }) }}>
           {block.heading || ig?.heading}
         </h2>
         {ig?.handle ? (
-          <A className="ig3" style={{ left: 1151.6, top: 88.3 }} href={ig.url}>
+          <A className="ig3" style={{ left: 1151.6, top: home ? 117 : 88.3 }} href={ig.url}>
             {ig.handle}
           </A>
         ) : null}
-        <div className="ig3g" style={{ left: 132.5, top: 137 }}>
+        <div className="ig3g" style={{ left: 132.5, top: home ? 214 : 137 }}>
           <div className="insta">
             {images.map((img, i) => (
-              <A key={img.id || i} href={img.url || ig?.url}>
+              // Placeholder post links (instagram.com/p/example1…) go to the profile
+              <A key={img.id || i} href={isInstagramPost(img.url) ? img.url : ig?.url}>
                 <DImg resource={img.image} className="cover" sizes="160px" alt={(img.image as Media).alt || ''} />
               </A>
             ))}

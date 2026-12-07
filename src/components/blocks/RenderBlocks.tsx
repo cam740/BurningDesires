@@ -32,6 +32,7 @@ export function RenderBlocks({
   title = '',
   design,
   swapHero,
+  template,
 }: {
   blocks?: Block[] | null
   crumbs?: Crumb[]
@@ -41,9 +42,11 @@ export function RenderBlocks({
   design?: boolean
   /** Location pages: small H1 with the place name, eyebrow text in display type. */
   swapHero?: boolean
+  /** The page's design template (e.g. main for the home page). */
+  template?: string | null
 }) {
   if (!blocks?.length) return null
-  const ctx: D.Ctx = { settings, crumbs, title, swapHero }
+  const ctx: D.Ctx = { settings, crumbs, title, swapHero, template }
   const out = blocks.map((block, i) => {
         const key = block.id || `${block.blockType}-${i}`
         switch (block.blockType) {
