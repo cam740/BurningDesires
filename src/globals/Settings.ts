@@ -190,7 +190,7 @@ export const Settings: GlobalConfig = {
                   maxRows: 14,
                   admin: {
                     description:
-                      'The Instagram strip is only shown when EVERY row links to a real post (https://www.instagram.com/p/… or /reel/…). Placeholder links such as instagram.com/p/example1 hide the whole strip.',
+                      'Images that do not link to a real post (https://www.instagram.com/p/… or /reel/…), such as instagram.com/p/example1, link to the Instagram profile above instead.',
                   },
                   fields: [
                     { name: 'image', type: 'upload', relationTo: 'media', required: true },

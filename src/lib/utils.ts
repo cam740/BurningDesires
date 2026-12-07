@@ -76,6 +76,5 @@ export const mediaUrl = (url?: string | null) => {
 export const isInstagramPost = (url?: string | null) =>
   /^https:\/\/(www\.)?instagram\.com\/(p|reel|tv)\/[A-Za-z0-9_-]{5,}\/?(\?.*)?$/.test(url || '') && !/\/(p|reel|tv)\/example\d*\/?$/i.test(url || '')
 
-/** The Instagram strip shows only when it has images and every one links to a real post. */
-export const instagramReady = (images?: { url?: string | null; image?: unknown }[] | null) =>
-  Boolean(images?.length) && images!.every((i) => isInstagramPost(i.url))
+/** The Instagram strip shows when it has images. Images without a real post link go to the profile instead. */
+export const instagramReady = (images?: { url?: string | null; image?: unknown }[] | null) => Boolean(images?.some((i) => i.image))

@@ -5,7 +5,7 @@ import { ArrowSmall } from '@/components/Icons'
 import { Media } from '@/components/Media'
 import type { Media as MediaDoc, Post, Setting } from '@/payload-types'
 import { getLatestPosts } from '@/lib/payload'
-import { cn, instagramReady, mediaUrl } from '@/lib/utils'
+import { cn, instagramReady, isInstagramPost, mediaUrl } from '@/lib/utils'
 
 export const monthYear = (d?: string | null) =>
   d ? new Date(d).toLocaleDateString('en-GB', { month: 'long', year: 'numeric' }).toUpperCase() : ''
@@ -87,7 +87,7 @@ export async function LatestPosts({ heading, settings, exclude }: { heading?: st
 export function Instagram({ settings }: { settings: Setting }) {
   const ig = settings.instagram
   const images = (ig?.images || []).filter((i) => i.image && typeof i.image === 'object')
-  // Only with real post links (placeholder links hide the strip; see Site settings → Instagram)
+  // Placeholder post links (instagram.com/p/example1…) go to the profile instead
   if (!instagramReady(ig?.images)) return null
   return (
     <section className="bg-cream pb-16 pt-4 md:pb-[72px]">
@@ -104,7 +104,7 @@ export function Instagram({ settings }: { settings: Setting }) {
           {images.map((img, i) => {
             const m = img.image as MediaDoc
             return (
-              <a key={img.id || i} href={img.url || ig?.url || '#'} target="_blank" rel="noopener noreferrer" className="group relative aspect-square overflow-hidden bg-panel">
+              <a key={img.id || i} href={(isInstagramPost(img.url) ? img.url : ig?.url) || '#'} target="_blank" rel="noopener noreferrer" className="group relative aspect-square overflow-hidden bg-panel">
                 <Image src={mediaUrl(m.url)} alt={m.alt || ''} fill sizes="(min-width: 1024px) 160px, 33vw" className="object-cover transition-transform duration-500 group-hover:scale-105" />
               </a>
             )
