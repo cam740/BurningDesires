@@ -13,7 +13,7 @@ import { A, Br, starText, telOf } from './ui'
 export type Template = 'main' | 'services' | 'location' | 'about' | 'contact' | 'bloghub' | 'blogpost'
 
 /** Bump when public/design/css changes so browsers fetch the new file. */
-const CSS_VERSION = '10'
+const CSS_VERSION = '11'
 
 /** The design's stylesheet for one template (scoped to .tpl-<name>); React hoists it into <head>. */
 export function TemplateCss({ template }: { template: Template }) {
@@ -21,6 +21,7 @@ export function TemplateCss({ template }: { template: Template }) {
     <>
       <link rel="stylesheet" href={`/design/css/${template}.css?v=${CSS_VERSION}`} precedence="design" />
       <link rel="stylesheet" href={`/design/css/overrides.css?v=${CSS_VERSION}`} precedence="design-overrides" />
+      <link rel="stylesheet" href={`/design/css/estimator.css?v=${CSS_VERSION}`} precedence="design-overrides" />
     </>
   )
 }
@@ -31,6 +32,7 @@ async function headerProps() {
   const nav: DNav[] = (header.navItems || []).map((n) => ({
     label: n.label,
     url: n.url || '#',
+    right: Boolean(n.right),
     children: (n.children || []).map((c) => ({ label: c.label, url: c.url || '#' })),
   }))
   const mobileNav = (header.mobileNav?.length ? header.mobileNav : header.navItems || []).map((l) => ({ label: l.label, url: l.url || '#' }))

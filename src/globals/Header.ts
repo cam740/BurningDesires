@@ -33,6 +33,13 @@ export const Header: GlobalConfig = {
       fields: [
         ...navLink(),
         {
+          name: 'right',
+          type: 'checkbox',
+          label: 'Show on the right, beside Contact',
+          defaultValue: false,
+          admin: { description: 'For the "Showroom" dropdown. Hidden on smaller screens, so keep it in the mobile menu too.' },
+        },
+        {
           name: 'style',
           type: 'select',
           defaultValue: 'list',
@@ -56,8 +63,8 @@ export const Header: GlobalConfig = {
     {
       type: 'row',
       fields: [
-        { name: 'ctaLabel', type: 'text', defaultValue: 'Visit the showroom' },
-        { name: 'ctaUrl', type: 'text', defaultValue: '/book-a-visit' },
+        { name: 'ctaLabel', type: 'text', defaultValue: 'Contact', admin: { description: 'Header link on the right, before the phone number.' } },
+        { name: 'ctaUrl', type: 'text', defaultValue: '/contact-us' },
         { name: 'viewAllLabel', type: 'text', defaultValue: 'View all', admin: { description: 'Image-card button text.' } },
       ],
     },
